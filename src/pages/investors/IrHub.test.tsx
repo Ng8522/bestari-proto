@@ -109,6 +109,11 @@ describe('IR Home', () => {
   it('shows the hero, then the widgets, key figures and every section one tab at a time', async () => {
     const { user } = renderAt(IR_BASE)
     expect(screen.getByRole('heading', { level: 1, name: /going public/ })).toBeInTheDocument()
+    // A short hero: the supporting message carries the listing facts; the IPO figures are on the IPO Centre.
+    const hero = screen.getByRole('region', { name: /going public/ })
+    expect(within(hero).getByText('Main Market of Bursa Malaysia · Shariah-compliant')).toBeInTheDocument()
+    expect(within(hero).queryAllByRole('list')).toHaveLength(0)
+    expect(screen.queryByRole('heading', { name: 'IPO at a glance' })).toBeNull()
     const tabList = screen.getByRole('tablist', { name: 'Investor updates' })
     expect(within(tabList).getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Latest updates',

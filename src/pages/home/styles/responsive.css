@@ -3,7 +3,7 @@
 /* ---------- ≤1180px: the five header links still fit on one line until the menu folds at 900px ---------- */
 @media (max-width: 1180px) {
   .home {
-    --hdr-logo-h: 56px;
+    --hdr-logo-h: 68px;
   }
 
   .home .hdr .wrap {
@@ -21,11 +21,6 @@
 
 /* ---------- ≤900px: the design's single-column breakpoint ---------- */
 @media (max-width: 900px) {
-  .home .vgrid,
-  .home .lrow {
-    grid-template-columns: 1fr;
-  }
-
   /* The design hides the links here; they move into a hamburger-menu disclosure instead. */
   .home .hdr .wrap {
     gap: 16px;
@@ -41,19 +36,14 @@
     margin-left: auto;
     border: 0;
     background: transparent;
-    color: #fff;
+    color: var(--bestari-green);
     cursor: pointer;
   }
 
-  .home .hdr.solid .toggle,
-  .home .hdr.open .toggle {
-    color: var(--ink);
-  }
-
   .home .hdr.open {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(248, 244, 230, 0.97);
     backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 var(--line);
+    box-shadow: 0 1px 0 rgba(205, 157, 83, 0.5);
   }
 
   .home .hdr .menu {
@@ -64,8 +54,8 @@
     display: none;
     padding: 12px 20px 24px;
     background: var(--cream);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 20px 40px rgba(0, 103, 71, 0.1);
+    border-bottom: 1px solid rgba(205, 157, 83, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 98, 71, 0.1);
   }
 
   .home .hdr .menu[data-open='true'] {
@@ -82,7 +72,7 @@
     padding: 10px 0;
     border-radius: 0;
     font-size: var(--fs-sans-md);
-    color: var(--ink);
+    color: var(--bestari-green);
   }
 
   .home .hdr ul a:hover,
@@ -98,22 +88,6 @@
     display: inline-flex;
     margin-top: 12px;
     background: var(--brand);
-    color: #fff;
-  }
-}
-
-/* ---------- ≤600px: phone refinements (the design only roughed in mobile) ---------- */
-@media (max-width: 600px) {
-  .home .vids {
-    padding: 72px 0 24px;
-  }
-
-  .home .vi {
-    grid-template-columns: 96px 1fr;
-  }
-
-  .home .lc {
-    grid-template-columns: 100px 1fr;
-    gap: 16px;
+    color: var(--bestari-cream);
   }
 }

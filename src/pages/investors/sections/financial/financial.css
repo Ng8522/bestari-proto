@@ -24,7 +24,7 @@
 
 .ir .fin-switch .segmented {
   flex-wrap: wrap;
-  border-radius: 0;
+  border-radius: 999px;
 }
 
 .ir .fin-chart-note {

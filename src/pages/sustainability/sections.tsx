@@ -1,25 +1,39 @@
+import { DishScene } from '../../components/catalogue'
+import { PageHero } from '../../components/PageHero'
 import { COMMITMENT, CONTACT, HERO, PILLARS, REPORTS, REPORTS_SECTION, type SustainabilityReport } from './data'
 import { PillarRing } from './PillarRing'
 
-/** Photo on the left, brand-green panel on the right with the title and a jump to the reports. */
+/**
+ * The shared PageHero (tagline, title, supporting message, the dish and packs on the kitchen table), then
+ * the lead paragraph and the jumps to the reports and the pillars.
+ */
 export function HeroSection() {
   return (
-    <section className="sus-hero" aria-labelledby="sus-hero-title">
-      <img className="sus-hero__photo" src={HERO.image.src} alt={HERO.image.alt} />
-      <div className="sus-hero__panel">
-        <p className="eyebrow sus-hero__eyebrow">{HERO.eyebrow}</p>
-        <h1 id="sus-hero-title">{HERO.title}</h1>
-        <p className="sus-hero__lede">{HERO.lede}</p>
-        <div className="sus-hero__actions">
-          <a className="btn btn-saffron" href={`#${REPORTS_SECTION.id}`}>
+    <>
+      <PageHero
+        titleId="sus-hero-title"
+        title={HERO.title}
+        support={HERO.support}
+        image={
+          <DishScene
+            left={['p-spices.png', 'p-starch.png']}
+            right={['p-salt.png', 'p-custard.png']}
+            label="A plate of crispy fried chicken on the kitchen table, with Bestari spices, potato starch, Himalayan rock salt and custard powder beside it"
+          />
+        }
+      />
+      <div className="wrap page-lead">
+        <p className="page-lead__text">{HERO.lede}</p>
+        <div className="page-lead__actions">
+          <a className="btn btn-brand" href={`#${REPORTS_SECTION.id}`}>
             Our sustainability reporting <span className="arr" aria-hidden="true">↓</span>
           </a>
-          <a className="btn btn-ghost" href={`#${PILLARS[0].id}`}>
+          <a className="btn btn-outline" href={`#${PILLARS[0].id}`}>
             Explore our pillars
           </a>
         </div>
       </div>
-    </section>
+    </>
   )
 }
 

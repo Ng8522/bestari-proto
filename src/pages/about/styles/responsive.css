@@ -56,56 +56,6 @@
 }
 
 @media (max-width: 600px) {
-  .about .ah .sub {
-    bottom: 24px;
-  }
-
-  /* The title fills the width here, so the packs move to three above it and three below. */
-  .about .pk.a {
-    width: min(27vw, 120px);
-    left: 4%;
-    top: 5%;
-  }
-
-  .about .pk.e {
-    width: min(22vw, 100px);
-    left: 39%;
-    top: 12%;
-    bottom: auto;
-  }
-
-  .about .pk.c {
-    width: min(24vw, 108px);
-    right: 4%;
-    top: 4%;
-  }
-
-  .about .pk.b {
-    width: min(25vw, 112px);
-    left: 3%;
-    bottom: 14%;
-  }
-
-  .about .pk.f {
-    width: min(18vw, 84px);
-    left: 40%;
-    right: auto;
-    bottom: 15%;
-  }
-
-  .about .pk.d {
-    width: min(19vw, 86px);
-    right: 5%;
-    bottom: 13%;
-  }
-
-  .about .ah .sub .wrap {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    text-align: center;
-  }
-
   .about .origin .tx {
     padding: 64px 20px;
   }
@@ -140,8 +90,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about .pk,
-  .about .pk img,
   .about .ah .lr__ch {
     opacity: 1;
     transform: none;

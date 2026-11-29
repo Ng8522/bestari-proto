@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
+import { PageHero } from '../../components/PageHero'
 import { Ph } from '../../components/text'
 import { COMPANY, ROUTES } from '../../content/site'
 import { IR_BASE, IR_NAV, irPath, neighbours, sectionHref, type IrPageNav, type IrSectionNav } from '../../content/ir-nav'
@@ -38,8 +39,13 @@ interface BandProps {
 /** Green title band for every IR page but IR Home: breadcrumb, then the section name as the H1. */
 export function IrBand({ title, trail }: BandProps) {
   return (
-    <section className="ir-band" aria-labelledby="ir-band-title">
-      <div className="wrap wrap--wide">
+    <PageHero
+      className="pg-hero--compact ir-band"
+      titleId="ir-band-title"
+      title={title}
+      support="Investor Relations"
+      into="green"
+      crumbs={
         <nav className="crumbs" aria-label="Breadcrumb">
           <ol>
             <li>
@@ -55,10 +61,8 @@ export function IrBand({ title, trail }: BandProps) {
             ))}
           </ol>
         </nav>
-        <p className="eyebrow">Investor Relations</p>
-        <h1 id="ir-band-title">{title}</h1>
-      </div>
-    </section>
+      }
+    />
   )
 }
 

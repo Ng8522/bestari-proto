@@ -1,15 +1,15 @@
 /* Shop: page root, utility bar and shop nav (ShopHeader). */
 
 .shop {
-  background: #fff;
+  background: var(--cream);
   /* Safety net at phone widths; `clip` (unlike `hidden`) keeps the sticky nav working. */
   overflow-x: clip;
 }
 
 /* ---------- Utility bar ---------- */
 .shop .shop-util {
-  background: var(--brand-deep);
-  color: var(--brand-tint);
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
   font-size: var(--fs-sans-xs);
 }
 
@@ -38,15 +38,25 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(248, 244, 230, 0.95);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+}
+
+/* The gold hairline under the bar, as on the corporate pages. */
+.shop .shop-nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--bestari-gold-grad);
 }
 
 .shop .shop-nav__inner {
   display: flex;
   align-items: center;
-  height: 84px;
+  height: 100px;
   gap: 28px;
 }
 
@@ -55,7 +65,7 @@
 }
 
 .shop .shop-nav__logo img {
-  height: 58px;
+  height: 78px;
   width: auto;
 }
 
@@ -72,7 +82,7 @@
   gap: 10px;
   background: var(--cream);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 999px;
   height: 48px;
   padding: 0 20px;
   min-width: 0;
@@ -113,7 +123,7 @@
   font-size: var(--fs-mono-xs);
   color: var(--ink-2);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 6px;
   padding: 2px 6px;
 }
 
@@ -121,7 +131,7 @@
   flex: none;
   height: 48px;
   padding: 0 18px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
   font: inherit;
@@ -135,14 +145,14 @@
 
 .shop .shop-cartbtn {
   background: var(--brand);
-  color: #fff;
+  color: var(--bestari-cream);
   border: 0;
 }
 
 .shop .shop-cartbtn__count {
   background: var(--saffron);
   color: var(--ink);
-  border-radius: 0;
+  border-radius: 999px;
   min-width: 22px;
   height: 22px;
   display: grid;

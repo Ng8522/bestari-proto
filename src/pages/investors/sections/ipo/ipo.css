@@ -12,7 +12,7 @@
   display: grid;
   gap: 12px;
   padding: 18px 20px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
   color: var(--ink-2);
   font-size: var(--fs-sans-sm);
@@ -139,7 +139,7 @@
   gap: 6px;
   align-content: start;
   padding: 20px 22px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
 }
 

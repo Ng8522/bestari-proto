@@ -1,27 +1,8 @@
-/* Products (ProductsPage) and product pages (ProductDetailPage), in the handoff's visual language. */
+/* Products (ProductsPage) and product pages (ProductDetailPage). The hero is the shared PageHero. */
 
-/* ---------- Products: hero, category tabs, cards, where to buy ---------- */
-.prod__hero {
-  padding: 90px 0 30px;
-}
-
-.prod__hero h1 {
-  max-width: 15ch;
-  margin: 14px 0 18px;
-  font-size: var(--fs-serif-2xl);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  color: var(--brand);
-}
-
-.prod__lede {
-  max-width: 58ch;
-  font-size: var(--fs-sans-lg);
-  color: var(--ink-2);
-}
-
+/* ---------- Products: category tabs, cards, where to buy ---------- */
 .prod__range {
-  padding: 20px 0 80px;
+  padding: 32px 0 80px;
 }
 
 /* Category tabs (Tabs, pill variant). */
@@ -36,7 +17,7 @@
   height: 44px;
   padding: 0 18px;
   border: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: 999px;
   background: #fff;
   font: inherit;
   font-weight: 700;
@@ -52,11 +33,11 @@
 .prod .tabs button[aria-selected='true'] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .prod .tab-panel {
-  border-radius: 0;
+  border-radius: var(--radius);
 }
 
 .prod__cta {
@@ -65,7 +46,7 @@
   gap: 16px;
   margin-bottom: 90px;
   padding: 56px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--brand);
   color: var(--cream);
 }
@@ -100,12 +81,12 @@
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .prod-card:hover {
-  box-shadow: 0 20px 40px rgba(0, 103, 71, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 98, 71, 0.1);
   transform: translateY(-2px);
 }
 
@@ -125,9 +106,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 22px;
+  padding: 6px;
   object-fit: contain;
-  filter: drop-shadow(0 14px 18px rgba(0, 103, 71, 0.18));
+  filter: drop-shadow(0 14px 18px rgba(0, 98, 71, 0.18));
   transition: transform 0.3s var(--ease-out);
 }
 
@@ -252,7 +233,7 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream-2);
 }
 
@@ -261,9 +242,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: clamp(24px, 5vw, 56px);
+  padding: clamp(8px, 2vw, 24px);
   object-fit: contain;
-  filter: drop-shadow(0 22px 28px rgba(0, 103, 71, 0.2));
+  filter: drop-shadow(0 22px 28px rgba(0, 98, 71, 0.2));
 }
 
 .pd__media figcaption {
@@ -324,7 +305,7 @@
   height: 40px;
   padding: 0 16px;
   border: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: 999px;
   background: #fff;
   font-size: var(--fs-sans-sm);
   font-weight: 700;
@@ -338,7 +319,7 @@
 .pd__chip input:checked + span {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .pd__chip input:focus-visible + span {
@@ -351,7 +332,7 @@
   padding: 26px 28px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
 }
 
 .pd__spec h2 {
@@ -425,14 +406,6 @@
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 900px) {
-  .prod__hero {
-    padding: 56px 0 20px;
-  }
-
-  .prod__lede {
-    font-size: var(--fs-sans-md);
-  }
-
   .prod__range {
     padding-bottom: 56px;
   }
@@ -440,7 +413,7 @@
   .prod__cta {
     margin-bottom: 60px;
     padding: 36px 24px;
-    border-radius: 0;
+    border-radius: var(--radius);
   }
 
   .pd__main {
@@ -483,7 +456,7 @@
   }
 
   .prod-card {
-    border-radius: 0;
+    border-radius: var(--radius);
   }
 
   .prod-card__media img {

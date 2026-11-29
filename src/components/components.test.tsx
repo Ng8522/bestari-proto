@@ -1,11 +1,12 @@
 import { useRef } from 'react'
-import { describe, expect, it } from 'vitest'
-import { render, renderHook, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, renderHook, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../App'
 import { COMPANY, FOOTER_COLUMNS, ROUTES } from '../content/site'
 import { useInView, usePrefersReducedMotion, useScrollReveal } from './motion'
+import { PageHero } from './PageHero'
 import { LetterReveal, Ph } from './text'
 
 function renderAt(path: string) {
@@ -86,6 +87,65 @@ describe('Routes', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found.' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Back to home/ })).toHaveAttribute('href', ROUTES.home)
     expect(document.title).toBe('Page not found | Bestari Food Berhad')
+  })
+})
+
+describe('PageHero', () => {
+  it('follows the guideline layout: tagline, headline, supporting message, hero image, then the Signature Wave', () => {
+    const { container } = render(
+      <PageHero titleId="t" title="Find Bestari near you." support="Onsite outlets" image={<img src="pack.png" alt="A pack" />} />,
+    )
+    const hero = screen.getByRole('region', { name: 'Find Bestari near you.' })
+    const structure = [
+      within(hero).getByRole('img', { name: 'mudah dan sedap!' }),
+      within(hero).getByRole('heading', { level: 1 }),
+      within(hero).getByText('Onsite outlets'),
+      within(hero).getByRole('img', { name: 'A pack' }),
+      container.querySelector('svg.wave') as Element,
+    ]
+    structure.slice(1).forEach((element, index) => {
+      expect(structure[index].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    })
+    expect(hero).toHaveClass('pg-hero--into-cream')
+  })
+
+  it('leaves out the image slot when a page has none', () => {
+    render(<PageHero titleId="t" title="Page not found." support="Error 404" into="green" />)
+    const hero = screen.getByRole('region', { name: 'Page not found.' })
+    expect(hero).toHaveClass('pg-hero--bare', 'pg-hero--into-green')
+    expect(hero.querySelector('.pg-hero__image')).toBeNull()
+  })
+})
+
+describe('Layout', () => {
+  it('closes every inner page with the Signature Wave above the green footer', () => {
+    renderAt(ROUTES.about)
+    const footer = screen.getByRole('contentinfo')
+    expect(footer.previousElementSibling).toHaveClass('wave', 'wave--to-foot')
+    expect(within(screen.getByRole('banner')).getByRole('img', { name: 'Bestari Food Berhad' }).getAttribute('src')).toContain(
+      'brand/logo-chef.png',
+    )
+  })
+})
+
+describe('BackToTop', () => {
+  it('is on every page, even at the very top, and scrolls back to the top', () => {
+    for (const path of [ROUTES.home, ROUTES.about, ROUTES.products, ROUTES.shop, '/nowhere']) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[path]}>
+          <AppRoutes />
+        </MemoryRouter>,
+      )
+      expect(screen.getByRole('button', { name: 'Back to top' })).toBeVisible()
+      unmount()
+    }
+
+    const scrollTo = vi.fn()
+    vi.stubGlobal('scrollTo', scrollTo)
+    renderAt(ROUTES.about)
+    fireEvent.click(screen.getByRole('button', { name: 'Back to top' }))
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }))
+    vi.unstubAllGlobals()
   })
 })
 

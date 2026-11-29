@@ -27,7 +27,7 @@
   max-width: 420px;
   padding: 14px 20px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 10px;
   background: #fff;
   text-align: center;
 }
@@ -54,7 +54,7 @@
   padding: 18px 26px;
   border-color: var(--brand);
   background: var(--brand);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .oc-box--root b {
@@ -104,7 +104,7 @@
   gap: 10px;
   align-content: start;
   padding: 14px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
 }
 
@@ -144,7 +144,7 @@
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-left: 4px solid var(--saffron);
-  border-radius: 0;
+  border-radius: 10px;
   background: #fff;
 }
 

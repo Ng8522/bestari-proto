@@ -145,7 +145,7 @@
 .ir .pr-action {
   display: inline-block;
   padding: 5px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--brand);
   color: var(--brand);
   font-size: var(--fs-sans-xs);

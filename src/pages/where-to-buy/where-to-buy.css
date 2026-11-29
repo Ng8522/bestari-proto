@@ -1,24 +1,6 @@
-/* Onsite Outlets, in the handoff's visual language. Scoped under .wtb. */
-.wtb__hero {
-  padding: 90px 0 40px;
-}
-
-.wtb__hero h1 {
-  margin: 14px 0 18px;
-  font-size: var(--fs-serif-2xl);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  color: var(--brand);
-}
-
-.wtb__lede {
-  max-width: 56ch;
-  font-size: var(--fs-sans-lg);
-  color: var(--ink-2);
-}
-
+/* Onsite Outlets. Scoped under .wtb; the hero is the shared PageHero. */
 .wtb__list {
-  padding: 20px 0 80px;
+  padding: 32px 0 80px;
 }
 
 .wtb__tabs {
@@ -35,7 +17,7 @@
   height: 46px;
   padding: 0 20px;
   border: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: 999px;
   background: #fff;
   font-weight: 700;
   font-size: var(--fs-sans-sm);
@@ -50,7 +32,7 @@
 .wtb__tab[aria-selected='true'] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .wtb__count {
@@ -80,12 +62,12 @@
   padding: 26px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .wtb__card:hover {
-  box-shadow: 0 20px 40px rgba(0, 103, 71, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 98, 71, 0.1);
   transform: translateY(-2px);
 }
 
@@ -127,7 +109,7 @@
   gap: 16px;
   margin-bottom: 90px;
   padding: 56px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--brand);
   color: var(--cream);
 }
@@ -142,10 +124,6 @@
 }
 
 @media (max-width: 900px) {
-  .wtb__hero {
-    padding: 60px 0 24px;
-  }
-
   .wtb__cta {
     padding: 36px 26px;
   }

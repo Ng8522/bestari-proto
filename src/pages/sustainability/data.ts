@@ -9,13 +9,10 @@
 import { asset, COMPANY, type ImageAsset } from '../../content/site'
 
 export const HERO = {
-  eyebrow: 'Sustainability',
   title: 'Good food, made responsibly.',
+  /** The hero's supporting message. */
+  support: 'Growing Bestari, sustainably',
   lede: 'We’ve been making food in Malaysia since 2004, and we believe it should do good for the people and places we call home. Here’s how we’re growing Bestari, sustainably.',
-  image: {
-    src: asset('about-1.jpg'),
-    alt: 'Hands slicing fresh aubergine beside bowls of whole spices',
-  } satisfies ImageAsset,
 }
 
 export const COMMITMENT = {

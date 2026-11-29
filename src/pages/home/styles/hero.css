@@ -1,11 +1,11 @@
-/* Home: floating header (HomeHeader). The first screen is in hero-slider.css. */
+/* Home: floating header (HomeHeader). The first screen is in brand.css, the featured slider in hero-slider.css. */
 
 /* ---------- Floating header ---------- */
-/* Logo height and the header's top/bottom padding. hero-slider.css sizes the green band above the
-   banners from these, so the band always matches the header's height at the top of the page. */
+/* Logo height and the header's top/bottom padding. brand.css sizes the hero's top padding from these,
+   so the copy always clears the header at the top of the page. */
 .home {
-  --hdr-logo-h: 64px;
-  --hdr-pad: 16px;
+  --hdr-logo-h: 80px;
+  --hdr-pad: 14px;
 }
 
 .home .hdr {
@@ -15,23 +15,17 @@
   right: 0;
   z-index: 60;
   padding: var(--hdr-pad) 0;
-  transition: background 0.3s, padding 0.3s;
+  transition: background 0.3s, padding 0.3s, box-shadow 0.3s;
 }
 
-/* Scrolled but still over the hero: a green bar so the page slides under it instead of
-   through the white links. Must stay above .solid, which overrides it past the hero. */
-.home .hdr.scrolled {
-  background: rgba(0, 103, 71, 0.96);
-  backdrop-filter: blur(12px);
-  padding: 10px 0;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 103, 71, 0.18);
-}
-
+/* Scrolled: a warm cream bar with a gold hairline, so the page slides under the links. It stays the
+   same past the hero (.solid), where the green sections would otherwise show through. */
+.home .hdr.scrolled,
 .home .hdr.solid {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(248, 244, 230, 0.95);
   backdrop-filter: blur(12px);
-  padding: 10px 0;
-  box-shadow: 0 1px 0 var(--line);
+  padding: 8px 0;
+  box-shadow: 0 1px 0 rgba(205, 157, 83, 0.5), 0 10px 30px rgba(0, 98, 71, 0.08);
 }
 
 .home .hdr .wrap {
@@ -42,16 +36,27 @@
 }
 
 .home .hdr .logo {
-  background: var(--cream);
-  border-radius: 0;
-  padding: 6px 14px;
   display: block;
   flex: none;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* At the very top the hero's own logo + tagline lockup is the brand mark, so the header's logo waits
+   until the page scrolls (or the menu opens). Hidden, it also leaves the tab order. */
+.home .hdr:not(.scrolled):not(.solid):not(.open) .logo {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .home .hdr .logo img {
   height: var(--hdr-logo-h);
   width: auto;
+  transition: height 0.3s;
+}
+
+.home .hdr.scrolled .logo img,
+.home .hdr.solid .logo img {
+  height: calc(var(--hdr-logo-h) - 8px);
 }
 
 .home .hdr .menu {
@@ -60,7 +65,7 @@
 
 .home .hdr ul {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
   justify-content: center;
 }
@@ -68,35 +73,43 @@
 .home .hdr ul a {
   display: block;
   padding: 10px 16px;
-  border-radius: 0;
-  font-weight: 700;
+  border-radius: 999px;
+  font-weight: 600;
   font-size: var(--fs-sans-sm);
-  color: #fff;
+  color: var(--bestari-green);
   white-space: nowrap;
   transition: background 0.2s, color 0.2s;
 }
 
-.home .hdr ul a:hover {
-  background: rgba(255, 255, 255, 0.18);
+.home .hdr ul a:hover,
+.home .hdr.solid ul a:hover {
+  background: rgba(0, 98, 71, 0.08);
 }
 
 .home .hdr.solid ul a {
-  color: var(--ink);
+  color: var(--bestari-green);
 }
 
-.home .hdr.solid ul a:hover {
-  background: var(--cream-2);
+/* The Investor Relations dropdown shares the same green link and hover pill. */
+.home .hdr .dd .dd__row {
+  border-radius: 999px;
 }
 
-.home .hdr .shop {
-  background: #fff;
-  color: var(--ink);
-  height: 46px;
+.home .hdr .dd .dd__row:hover,
+.home .hdr.solid .dd .dd__row:hover {
+  background: rgba(0, 98, 71, 0.08);
 }
 
+.home .hdr .dd .dd__toggle,
+.home .hdr.solid .dd .dd__toggle {
+  color: var(--bestari-green);
+}
+
+.home .hdr .shop,
 .home .hdr.solid .shop {
-  background: var(--brand);
-  color: #fff;
+  height: 46px;
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
 }
 
 /* Mobile-only pieces (see the 900px query). */

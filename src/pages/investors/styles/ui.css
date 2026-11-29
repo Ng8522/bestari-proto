@@ -129,7 +129,7 @@
   display: grid;
   gap: 4px;
   padding: 16px 20px;
-  border-radius: 0;
+  border-radius: var(--radius);
   border-left: 4px solid var(--brand);
   background: var(--brand-tint);
   color: var(--ink);
@@ -161,7 +161,7 @@
 
 .ir .stat {
   padding: 18px 20px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
   border: 1px solid var(--line);
 }
@@ -196,7 +196,7 @@
 .ir .pending {
   display: inline-block;
   padding: 3px 10px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream-2);
   color: var(--ink-2);
   font-size: var(--fs-sans-xs);
@@ -259,7 +259,7 @@
 
 .ir .doc-actions a {
   padding: 5px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--brand);
   color: var(--brand);
   font-size: var(--fs-sans-xs);
@@ -278,7 +278,7 @@
   align-items: flex-end;
   gap: 12px 14px;
   padding: 16px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
 }
 
@@ -304,7 +304,7 @@
   height: 42px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   color: var(--ink);
@@ -317,7 +317,7 @@
 .ir .filter-reset {
   height: 42px;
   padding: 0 18px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--ink);
   background: transparent;
   font-weight: 600;
@@ -338,14 +338,14 @@
 .ir .segmented {
   display: inline-flex;
   padding: 4px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--cream-2);
 }
 
 .ir .segmented button {
   padding: 8px 16px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: transparent;
   font: inherit;
   font-size: var(--fs-sans-sm);
@@ -371,7 +371,7 @@
   min-width: 40px;
   height: 40px;
   padding: 0 12px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
   font: inherit;

@@ -1,4 +1,5 @@
 /** Lookups and formatting for the product catalogue in data.ts. */
+import type { LineupPack } from '../../components/catalogue'
 import { ROUTES } from '../../content/site'
 import { PRODUCT_CATEGORIES, PRODUCT_LINES, type Pack, type ProductCategoryId, type ProductLine } from './data'
 
@@ -80,4 +81,19 @@ export function missingSpecs(pack: Pack): readonly string[] {
 
 export function packCount(count: number): string {
   return `${count} ${count === 1 ? 'pack' : 'packs'}`
+}
+
+/** Packs of a product, by id, with the short names to print under them (for PackLineup). Packs without a photo are left out. */
+export function lineupPacks(slug: string, picks: readonly { id: string; name: string; size?: string }[]): LineupPack[] {
+  const line = PRODUCT_LINES.find((candidate) => candidate.slug === slug)
+  if (!line) return []
+  return picks.flatMap((pick) => {
+    const pack = line.packs.find((candidate) => candidate.id === pick.id)
+    return pack?.image ? [{ id: `${slug}-${pack.id}`, name: pick.name, size: pick.size ?? shortSize(pack.size), image: pack.image }] : []
+  })
+}
+
+/** The weight alone, for a size pill: "75 g (makes about 260 g of curry paste)" becomes "75 g". */
+export function shortSize(size: string): string {
+  return size.replace(/\s*\(.*\)$/, '')
 }

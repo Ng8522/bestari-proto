@@ -3,43 +3,50 @@
  * Page-specific styles live next to each page (src/pages/<page>/<page>.css), scoped under the page's root class.
  */
 :root {
-  /* Corporate colour: Pantone 342 C, for titles that carry the brand, buttons, links, rules and the green
-     bands. --brand-deep is its shade for hovers and deep bands, --brand-tint the soft text colour used on
-     brand-coloured sections. */
-  --brand: #006747;
-  --brand-deep: #004a33;
-  --brand-tint: #dcebe1;
-  /* The accent on green sections (the old saffron's job): a mint that keeps 4.7:1 against 342 C. */
-  --saffron: #a8e0c6;
-  --saffron-soft: #dcebe1;
-  /* Page grounds: white, and a light neutral for alternate bands and cards. */
-  --cream: #ffffff;
-  --cream-2: #efefea;
-  /* Reading text: a very deep 342 C green instead of black (about 13:1 on white). Long passages in the
-     bright 342 C itself tire the eyes, so it is kept for accents. --ink-2 is the green-grey for secondary text. */
-  --ink: #12352a;
-  --ink-2: #4a5852;
-  --line: rgba(0, 103, 71, 0.18);
-  /* Noto Sans SC sits behind each family for Chinese only: none of the three has Chinese glyphs, so without
-     it the product names fall to whatever system font the device has. Latin text never reaches it.
-     --serif keeps its name but is now the display family: Archivo, condensed and heavy (Bold & Big). */
-  /* One family for everything: Archivo. Roboto Flex comes first but is loaded with only "&" in it, because
-     Archivo's ampersand is a stylised Et shape; every other character falls through to Archivo. JetBrains
-     Mono is loaded only for the six symbols Archivo lacks (→ ← ↗ ↓ ● ✕); Noto Sans SC only draws Chinese. */
-  --serif: 'Roboto Flex', 'Archivo', 'JetBrains Mono', 'Noto Sans SC', 'Arial Narrow', sans-serif;
-  --display-weight: 800;
-  --display-stretch: 75%;
-  /* Display type at text sizes (small titles, card and product names): normal width and bold, in normal
-     case, because squeezed capitals blur together when they are small. */
+  /* The Bestari Brand Identity Guideline (kitchen) palette, and nothing else:
+     Bestari Green #006247 (Pantone 342 C), Secondary Green #2E705B (Pantone 348 C), Bestari Gold (a metallic
+     gradient, its stops taken from the swatch) and Warm Cream #F8F4E6 (Pantone 7499 C). Text is Bestari
+     Green on cream (6.7:1) and Warm Cream on green; secondary text is Secondary Green (5.3:1 on cream).
+     Gold is never small text on cream; on green, --bestari-gold-light (the swatch's highlight end) reads at 5.3:1. */
+  --bestari-green: #006247;
+  --bestari-green-2: #2e705b;
+  --bestari-gold: #cd9d53;
+  --bestari-gold-light: #f3dc9a;
+  --bestari-gold-grad: linear-gradient(100deg, #af7a34 0%, #fff1bd 28%, #cd9d53 52%, #fff1bd 74%, #af7a34 100%);
+  --bestari-cream: #f8f4e6;
+
+  /* The shared tokens every page uses, pointed at the palette. --cream is the page ground; --cream-2 is
+     white, for cards and the odd alternate band that must stand off the cream. */
+  --brand: var(--bestari-green);
+  --brand-deep: var(--bestari-green);
+  --brand-tint: var(--bestari-cream);
+  /* The accent on green sections: the light end of the gold. */
+  --saffron: var(--bestari-gold-light);
+  --saffron-soft: var(--bestari-gold-light);
+  --cream: var(--bestari-cream);
+  --cream-2: #ffffff;
+  --ink: var(--bestari-green);
+  --ink-2: var(--bestari-green-2);
+  --line: rgba(0, 98, 71, 0.16);
+
+  /* Type, as in the guideline's applications: Lora headlines in title or sentence case, Montserrat for
+     text and labels, and the guideline's own "mudah dan sedap!" lettering as an image (TAGLINE).
+     JetBrains Mono is loaded only for the six symbols Montserrat lacks (→ ← ↗ ↓ ● ✕); Noto Sans SC only
+     draws Chinese. */
+  --serif: 'Lora', 'JetBrains Mono', 'Noto Sans SC', Georgia, serif;
+  --display-weight: 700;
+  --display-stretch: 100%;
   --display-weight-text: 700;
   --display-stretch-text: 100%;
-  --sans: 'Roboto Flex', 'Archivo', 'JetBrains Mono', 'Noto Sans SC', system-ui, sans-serif;
-  /* Labels, eyebrows and figures use the same Archivo; the token keeps its name so the label rules
-     (and their tabular figures) need no change. */
+  --sans: 'Montserrat', 'JetBrains Mono', 'Noto Sans SC', system-ui, sans-serif;
   --mono: var(--sans);
 
-  /* Type scale. The whole site is set in Archivo: display (condensed, heavy), text and labels each keep
-     their own steps below. Serif steps of 28px and up are fluid, so they need no phone overrides. */
+  --radius: 16px;
+  /* The Signature Wave's height (SignatureWave.tsx). */
+  --wave-h: clamp(56px, 8vw, 128px);
+
+  /* Type scale: Lora display steps, Montserrat text and label steps. Serif steps of 28px and up are fluid,
+     so they need no phone overrides. */
   --fs-serif-4xl: clamp(96px, 16vw, 256px); /* giant display words */
   --fs-serif-3xl: clamp(72px, 9vw, 128px); /* display numbers and stacked words */
   --fs-serif-2xl: clamp(44px, 5.6vw, 80px); /* page titles */
@@ -57,7 +64,9 @@
   --fs-mono-lg: 20px; /* large data figures */
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --nav-h: 76px;
+  /* The sticky header's height; the logo inside it is --nav-logo-h tall. */
+  --nav-h: 96px;
+  --nav-logo-h: 78px;
 }
 
 * {
@@ -106,10 +115,10 @@ h4 {
   font-family: var(--serif);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  /* A little air between lines and letters, so stacked capitals never touch. */
-  line-height: 1.05;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  /* Serif headlines in title or sentence case, as in the guideline's applications. */
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  text-transform: none;
   text-wrap: balance;
 }
 
@@ -154,9 +163,9 @@ p {
   left: 8px;
   z-index: 200;
   padding: 10px 18px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
   font-weight: 700;
   transform: translateY(-160%);
 }
@@ -175,30 +184,43 @@ p {
   max-width: 1440px;
 }
 
+/* Eyebrows: spaced capitals after a short gold rule ("—— Our product range"). */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--mono);
+  font-weight: 600;
   font-size: var(--fs-mono-sm);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--brand);
 }
 
-/* Buttons */
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 32px;
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
+}
+
+/* Buttons: rounded pills, like the guideline's pills and circled icons. */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
-  padding: 0 26px;
-  border-radius: 0;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
   font-weight: 700;
-  font-size: var(--fs-sans-sm);
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 0;
   cursor: pointer;
   font-family: var(--sans);
-  transition: transform 0.2s, background 0.2s, color 0.2s;
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
   white-space: nowrap;
 }
 
@@ -207,22 +229,49 @@ p {
 }
 
 .btn-brand {
-  background: var(--brand);
-  color: #fff;
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
+  box-shadow: 0 10px 24px rgba(0, 98, 71, 0.18);
 }
 
 .btn-brand:hover {
-  background: var(--brand-deep);
+  background: var(--bestari-green-2);
 }
 
+/* Gold button for green grounds: the light half of the gold gradient, so Bestari Green text keeps 4.5:1. */
 .btn-saffron {
-  background: var(--saffron);
-  color: var(--ink);
+  background: linear-gradient(100deg, #e8c784 0%, #fff1bd 50%, #e8c784 100%);
+  color: var(--bestari-green);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
 }
 
 .btn-ghost {
   background: transparent;
   border: 1.5px solid currentColor;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--bestari-green);
+  box-shadow: inset 0 0 0 1.5px var(--bestari-green);
+}
+
+.btn-outline:hover {
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
+}
+
+/* On a phone a long label (an email address) wraps inside its pill instead of pushing the page sideways. */
+@media (max-width: 600px) {
+  .btn {
+    max-width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding-block: 12px;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .btn .arr {
@@ -237,8 +286,8 @@ p {
 /* It keeps the font, size and weight of the text around it, so the final copy can drop in without
    changing the look; only the striped box marks it. */
 .ph {
-  background: repeating-linear-gradient(135deg, rgba(242, 174, 46, 0.22) 0 6px, rgba(242, 174, 46, 0.1) 6px 12px);
-  border: 1px dashed rgba(0, 103, 71, 0.35);
+  background: repeating-linear-gradient(135deg, rgba(205, 157, 83, 0.22) 0 6px, rgba(205, 157, 83, 0.1) 6px 12px);
+  border: 1px dashed rgba(0, 98, 71, 0.35);
   padding: 1px 8px;
   border-radius: 4px;
   color: var(--brand-deep);
@@ -246,13 +295,24 @@ p {
 }
 
 /* Inner-page header (site.js nav) */
+/* A Warm Cream bar with the gold hairline under it, as on the home page once it scrolls. */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(248, 244, 230, 0.95);
   backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--brand);
+  box-shadow: 0 8px 24px rgba(0, 98, 71, 0.08);
+}
+
+.nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--bestari-gold-grad);
 }
 
 .nav__bar {
@@ -263,8 +323,12 @@ p {
   gap: 40px;
 }
 
+.nav__logo {
+  flex: none;
+}
+
 .nav__logo img {
-  height: 50px;
+  height: var(--nav-logo-h);
   width: auto;
 }
 
@@ -295,7 +359,7 @@ p {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: var(--brand);
+  background: var(--bestari-gold-grad);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s;
@@ -381,12 +445,60 @@ p {
   }
 }
 
-/* Footer */
+/* Footer: the guideline's catalogue back cover. Bestari Green lightening to Secondary Green behind the
+   centred brand block (kept off the top edge, where the Signature Wave's flat green meets it), then the
+   address and link columns. */
 .foot {
-  background: var(--brand);
-  color: var(--brand-tint);
-  padding: 56px 0 26px;
+  background:
+    radial-gradient(60% 34% at 50% 38%, rgba(46, 112, 91, 0.85) 0%, rgba(46, 112, 91, 0) 100%),
+    var(--bestari-green);
+  color: var(--bestari-cream);
+  padding: 40px 0 26px;
   font-size: var(--fs-sans-sm);
+}
+
+.foot__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 44px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid rgba(243, 220, 154, 0.3);
+  text-align: center;
+}
+
+.foot__logo {
+  width: auto;
+  height: clamp(72px, 8vw, 104px);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+}
+
+.foot__tagline {
+  width: clamp(180px, 18vw, 250px);
+  height: auto;
+  margin-top: -8px;
+}
+
+/* "GOOD FOOD BRINGS PEOPLE TOGETHER" in spaced capitals between gold rules. */
+.foot__support {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.foot__support::before,
+.foot__support::after {
+  content: '';
+  flex: none;
+  width: 40px;
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
 }
 
 .foot__grid {
@@ -400,9 +512,9 @@ p {
   font-size: var(--fs-mono-sm);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--saffron-soft);
+  color: var(--bestari-gold-light);
   margin-bottom: 18px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .foot__links {
@@ -412,20 +524,7 @@ p {
 }
 
 .foot a:hover {
-  color: #fff;
-}
-
-.foot__logo {
-  background: var(--cream);
-  display: inline-block;
-  padding: 10px 16px;
-  border-radius: 0;
-  margin-bottom: 20px;
-}
-
-.foot__logo img {
-  height: 52px;
-  width: auto;
+  color: var(--bestari-gold-light);
 }
 
 .foot__address {
@@ -435,14 +534,26 @@ p {
 
 .foot__certs {
   background: #fff;
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 14px 18px;
   margin-top: 22px;
   max-width: 420px;
 }
 
+@media (max-width: 600px) {
+  .foot__support {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+
+  .foot__support::before,
+  .foot__support::after {
+    width: 20px;
+  }
+}
+
 .foot__bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(243, 220, 154, 0.3);
   margin-top: 40px;
   padding-top: 24px;
   display: flex;
@@ -480,7 +591,42 @@ p {
   }
 }
 
+@media (max-width: 1180px) {
+  :root {
+    --nav-logo-h: 64px;
+  }
+
+  .nav__bar {
+    gap: 22px;
+  }
+
+  .nav__links {
+    gap: 18px;
+  }
+}
+
+/* Just above the 900px fold, the bar is at its tightest. */
+@media (max-width: 1000px) {
+  :root {
+    --nav-logo-h: 56px;
+  }
+
+  .nav__bar,
+  .nav__links {
+    gap: 14px;
+  }
+
+  .nav__bar > .nav__shop {
+    padding-inline: 18px;
+  }
+}
+
 @media (max-width: 900px) {
+  :root {
+    --nav-h: 80px;
+    --nav-logo-h: 62px;
+  }
+
   .wrap {
     padding: 0 20px;
   }
@@ -504,7 +650,7 @@ p {
     padding: 12px 20px 24px;
     background: var(--cream);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 20px 40px rgba(0, 103, 71, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 98, 71, 0.1);
   }
 
   .nav__menu[data-open='true'] {

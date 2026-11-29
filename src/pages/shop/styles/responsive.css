@@ -42,12 +42,12 @@
 
 @media (max-width: 600px) {
   .shop .shop-nav__inner {
-    height: 72px;
+    height: 80px;
     gap: 12px;
   }
 
   .shop .shop-nav__logo img {
-    height: 44px;
+    height: 58px;
   }
 
   .shop .banner {

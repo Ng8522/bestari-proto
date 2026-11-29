@@ -1,5 +1,6 @@
-/* Home: the one-message bands (bands.tsx). Each band is full width with one centred title, a line or two of
-   text, one button or one row of links, and one big visual; the grounds alternate white, light, 342C and deep green. */
+/* Home: sections 2 to 5 (bands.tsx). Each follows the guideline's layout structure: a centred headline, the
+   supporting message in spaced capitals between gold rules, then one big food or packaging image. The
+   grounds are Warm Cream and Bestari Green, from the brand palette. */
 .home .band {
   padding-block: clamp(72px, 9vw, 128px);
   text-align: center;
@@ -13,15 +14,31 @@
 }
 
 .home .band h2 {
-  max-width: 24ch;
-  font-size: var(--fs-serif-2xl);
+  max-width: 22ch;
+  font-size: clamp(36px, 4.4vw, 60px);
+  color: var(--bestari-green);
 }
 
-.home .band .lead {
-  max-width: 40em;
-  font-size: var(--fs-sans-lg);
-  line-height: 1.6;
-  color: var(--ink-2);
+/* The supporting message: spaced capitals between two gold rules, as under the hero's headline. */
+.home .support {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: -8px;
+  font-weight: 600;
+  font-size: clamp(13px, 1.1vw, 15px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.home .support::before,
+.home .support::after {
+  content: '';
+  flex: none;
+  width: clamp(28px, 5vw, 72px);
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
 }
 
 .home .band--white {
@@ -29,17 +46,24 @@
 }
 
 .home .band--light {
-  background: var(--cream-2);
+  background: var(--cream);
 }
 
+/* Green grounds keep their flat colour at the top edge, where a Signature Wave meets them, and lighten
+   softly towards the middle like the guideline's back cover. */
 .home .band--brand {
-  background: var(--brand);
-  color: #fff;
+  background: radial-gradient(70% 45% at 50% 55%, rgba(46, 112, 91, 0.7) 0%, rgba(46, 112, 91, 0) 100%), var(--bestari-green);
+  color: var(--bestari-cream);
 }
 
 .home .band--deep {
-  background: var(--brand-deep);
-  color: #fff;
+  background: radial-gradient(70% 45% at 50% 55%, rgba(46, 112, 91, 0.7) 0%, rgba(46, 112, 91, 0) 100%), var(--bestari-green);
+  color: var(--bestari-cream);
+}
+
+.home .band--brand h2,
+.home .band--deep h2 {
+  color: var(--bestari-cream);
 }
 
 .home .band--brand .eyebrow,
@@ -47,118 +71,394 @@
   color: var(--saffron);
 }
 
-.home .band--brand .lead,
-.home .band--deep .lead {
-  color: var(--brand-tint);
+.home .band--brand .support,
+.home .band--deep .support {
+  color: var(--bestari-cream);
 }
 
-/* ---------- 02 Intro ---------- */
-.home .band__photo {
+/* ---------- 02 About us: the guideline's social post, built as a card ---------- */
+/* The lockup and "Masak lebih mudah, lebih sedap" on the cream side, the dish on the kitchen table on the
+   other, the Signature Wave across the foot. */
+.home .masak {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: end;
   width: 100%;
   max-width: 1120px;
-  height: auto;
-  aspect-ratio: 1024 / 445;
-  margin-top: 16px;
-  object-fit: cover;
-}
-
-/* ---------- 03 Product ranges ---------- */
-.home .ranges {
-  width: 100%;
-  margin-top: 16px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  list-style: none;
-}
-
-.home .range {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 32px 20px 28px;
+  min-height: clamp(320px, 34vw, 470px);
+  margin-top: 24px;
+  border-radius: var(--radius);
   background: var(--cream);
-  transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+  box-shadow:
+    0 0 0 2px rgba(205, 157, 83, 0.55),
+    0 28px 60px rgba(0, 0, 0, 0.28);
+  text-align: left;
 }
 
-.home .range:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(0, 103, 71, 0.12);
-}
-
-.home .range img {
+.home .masak__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   width: 100%;
-  max-width: 260px;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 85%;
 }
 
-.home .range h3 {
-  font-size: var(--fs-serif-md);
+.home .masak::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(248, 244, 230, 0.96) 0%, rgba(248, 244, 230, 0.86) 40%, rgba(248, 244, 230, 0) 66%);
 }
 
-.home .range .go {
-  margin-top: auto;
-  font-size: var(--fs-sans-xs);
+.home .masak__copy {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 3.4vw, 48px);
+  padding-bottom: calc(var(--wave-h) + 8px);
+}
+
+.home .masak__lockup,
+.home .spread__lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.home .masak__lockup img:first-child,
+.home .spread__lockup img:first-child {
+  width: auto;
+  height: clamp(54px, 5.6vw, 80px);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+}
+
+.home .masak__lockup img:last-child,
+.home .spread__lockup img:last-child {
+  width: clamp(150px, 14vw, 200px);
+  height: auto;
+}
+
+.home .masak__title {
+  font-family: var(--serif);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand);
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.08;
+  color: var(--bestari-green);
 }
 
-/* ---------- 04 Promises ---------- */
-.home .promises {
-  width: 100%;
-  margin-top: 16px;
+.home .masak__dish {
+  position: relative;
+  z-index: 1;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin-bottom: calc(var(--wave-h) * 0.3);
+}
+
+.home .masak .wave--card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+}
+
+/* ---------- 03 The catalogue spread: "Fried Coating Range" ---------- */
+.home .spread {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  list-style: none;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(0, 98, 71, 0.16);
+  text-align: left;
 }
 
-.home .promises li {
+/* The fold between the two pages. */
+.home .spread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% * 0.85 / 2.2);
+  width: 48px;
+  margin-left: -24px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.07) 50%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+
+.home .spread__page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.6vw, 56px);
+}
+
+/* Left page: the kitchen, light at the top for the words, the table and the dish at the foot. */
+.home .spread__page--left {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.home .spread__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 100%;
+}
+
+.home .spread__page--left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 230, 0.95) 0%,
+    rgba(248, 244, 230, 0.88) 56%,
+    rgba(248, 244, 230, 0.2) 80%,
+    rgba(248, 244, 230, 0) 100%
+  );
+}
+
+.home .spread__kicker,
+.home .spread__product-kicker {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--bestari-green-2);
+}
+
+.home .spread__kicker {
+  margin-top: 16px;
+}
+
+.home .spread h2 {
+  max-width: none;
+  margin-top: 2px;
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.02;
+}
+
+.home .spread__caps {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.home .spread__text {
+  max-width: 36ch;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.home .spread .values {
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+.home .spread .values li:first-child {
+  padding-left: 0;
+}
+
+.home .spread__dish {
+  width: 118%;
+  max-width: none;
+  height: auto;
+  margin: 8px 0 0 -8%;
+}
+
+/* Right page: the product, its five flavours and its box packs on white turning to cream. */
+.home .spread__page--right {
+  background: linear-gradient(180deg, #fff 0%, var(--bestari-cream) 100%);
+}
+
+.home .spread__product-kicker,
+.home .spread h3,
+.home .spread__lead {
+  margin-right: clamp(110px, 10vw, 140px);
+}
+
+.home .spread h3 {
+  margin-top: 4px;
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1.08;
+  color: var(--bestari-green);
+}
+
+.home .spread__lead {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* "Same Great Taste Since 2004" in a gold ring, tilted like the catalogue's script stamp. */
+.home .spread__badge {
+  position: absolute;
+  top: clamp(24px, 3vw, 44px);
+  right: clamp(20px, 3vw, 44px);
+  display: grid;
+  place-content: center;
+  width: clamp(96px, 9vw, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid var(--bestari-gold);
+  box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(205, 157, 83, 0.5);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(12px, 1.1vw, 15px);
+  line-height: 1.15;
+  text-align: center;
+  color: #8f6427;
+  transform: rotate(-8deg);
+}
+
+.home .spread__badge span {
+  display: block;
+}
+
+.home .spread .lineup {
+  margin-top: 30px;
+}
+
+.home .spread h4 {
+  margin-top: 34px;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--bestari-green);
+}
+
+.home .spread__page--right .btn {
+  align-self: flex-start;
+  margin-top: 34px;
+}
+
+/* ---------- 04 Our Product Range ---------- */
+/* As in the guideline's range pages: the packs stand on the soft-focus kitchen table under a cream light
+   that keeps the titles clear. The Signature Wave that follows (.wave--to-brand) is pulled up over the
+   table's front edge, so the band leaves room for it. */
+.home .band--kitchen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: calc(clamp(48px, 6vw, 88px) + var(--wave-h));
+}
+
+.home .band__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.home .band--kitchen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 230, 0.96) 0%,
+    rgba(248, 244, 230, 0.88) 46%,
+    rgba(248, 244, 230, 0.4) 72%,
+    rgba(248, 244, 230, 0.1) 90%
+  );
+}
+
+/* "Our Product Range ———— Kitchen Essentials" */
+.home .range-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  width: 100%;
+  max-width: none;
+  font-size: clamp(28px, 3.4vw, 48px);
+}
+
+.home .range-title__rule {
+  flex: 1;
+  min-width: 32px;
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
+}
+
+.home .range-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 12px;
+}
+
+.home .range-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding-top: 24px;
-  border-top: 2px solid rgba(255, 255, 255, 0.4);
+  gap: 4px;
+  padding: clamp(22px, 3vw, 40px) clamp(10px, 1.6vw, 24px);
 }
 
-.home .promises b {
-  font-family: var(--serif);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
-  font-size: var(--fs-serif-lg);
-  font-variant-numeric: tabular-nums;
-  color: var(--saffron);
+.home .range-group:nth-child(odd) {
+  border-right: 1px solid rgba(205, 157, 83, 0.55);
 }
 
-.home .promises h3 {
-  font-size: var(--fs-serif-lg);
+.home .range-group:nth-child(n + 3) {
+  border-top: 1px solid rgba(205, 157, 83, 0.55);
 }
 
-.home .promises p {
-  max-width: 26em;
-  color: var(--brand-tint);
+.home .range-group h3 {
+  font-size: clamp(22px, 2vw, 28px);
+  color: var(--bestari-green);
 }
 
-.home .band .cert {
-  margin-top: 16px;
-  padding: 16px 24px;
-  background: #fff;
+.home .range-group__ms {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
-.home .band .cert img {
-  height: 56px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+.home .range-group .lineup {
+  width: 100%;
+  max-width: 600px;
 }
 
-/* ---------- 06 Going public ---------- */
+.home .range-group__go {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--bestari-green);
+}
+
+.home .range-group__go:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 05 Going public ---------- */
 .home .figures {
   width: 100%;
   margin-top: 16px;
@@ -173,17 +473,16 @@
   flex-direction: column-reverse;
   gap: 8px;
   padding-top: 20px;
-  border-top: 2px solid rgba(255, 255, 255, 0.4);
+  border-top: 1.5px solid rgba(205, 157, 83, 0.55);
 }
 
 .home .figures dd {
   font-family: var(--serif);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
+  font-weight: 700;
   font-size: var(--fs-serif-lg);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  text-transform: uppercase;
+  line-height: 1.1;
+  /* No tabular-nums here: Lora's tnum also widens the word space ("Up to"). */
+  color: var(--bestari-gold-light);
 }
 
 .home .figures dt {
@@ -195,42 +494,83 @@
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 900px) {
-  .home .ranges,
   .home .figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .home .promises {
+  .home .spread,
+  .home .range-groups {
     grid-template-columns: 1fr;
-    gap: 24px;
+  }
+
+  .home .spread::after {
+    display: none;
+  }
+
+  .home .spread__dish {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .home .range-group:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .home .range-group + .range-group {
+    border-top: 1px solid rgba(205, 157, 83, 0.55);
   }
 }
 
 @media (max-width: 600px) {
-  .home .ranges {
-    gap: 12px;
+  /* The supporting message wraps here, so one gold rule goes under it, as in the hero. */
+  .home .support {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
   }
 
-  .home .range {
-    padding: 20px 12px;
+  .home .support::before {
+    display: none;
   }
 
-  .home .range h3 {
-    font-size: var(--fs-serif-sm);
+  /* The social post: the words over the dish. */
+  .home .masak {
+    grid-template-columns: 1fr;
   }
 
-  .home .band .cert img {
-    height: auto;
-    max-height: 56px;
+  .home .masak::before {
+    background: linear-gradient(180deg, rgba(248, 244, 230, 0.96) 0%, rgba(248, 244, 230, 0.8) 45%, rgba(248, 244, 230, 0) 70%);
+  }
+
+  .home .masak__copy {
+    padding-bottom: 8px;
+  }
+
+  .home .masak__dish {
+    width: 100%;
+    margin-bottom: calc(var(--wave-h) * 0.4);
+  }
+
+  .home .range-title {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .home .range-title__rule {
+    flex: none;
+    width: 80px;
+  }
+
+  .home .spread__badge {
+    width: 84px;
+    font-size: 11px;
+  }
+
+  .home .spread__product-kicker,
+  .home .spread h3,
+  .home .spread__lead {
+    margin-right: 88px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home .range {
-    transition: none;
-  }
-
-  .home .range:hover {
-    transform: none;
-  }
-}

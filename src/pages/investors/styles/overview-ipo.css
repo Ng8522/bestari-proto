@@ -35,7 +35,7 @@
 
 .ir .card {
   background: #fff;
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 32px;
   border: 1px solid var(--line);
 }
@@ -75,7 +75,7 @@
 
 .ir .quote {
   background: var(--brand);
-  color: #fff;
+  color: var(--bestari-cream);
   border: 0;
   display: flex;
   flex-direction: column;
@@ -113,7 +113,7 @@
 .ir .alloc-bar {
   display: flex;
   height: 56px;
-  border-radius: 0;
+  border-radius: 999px;
   overflow: hidden;
   margin: 20px 0 18px;
 }
@@ -121,7 +121,7 @@
 .ir .alloc-bar > div {
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--bestari-cream);
   font-weight: 700;
   font-size: var(--fs-sans-sm);
 }
@@ -149,7 +149,7 @@
 .ir .swatch {
   width: 14px;
   height: 14px;
-  border-radius: 0;
+  border-radius: 4px;
 }
 
 .ir .legend b {
@@ -203,7 +203,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--cream-2);
   white-space: nowrap;
 }
@@ -222,7 +222,7 @@
 }
 
 .ir .use {
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 22px;
   background: var(--cream);
 }

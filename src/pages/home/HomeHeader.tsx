@@ -2,14 +2,14 @@ import { useCallback, useId, useRef, useState } from 'react'
 import { MenuIcon, useDismiss } from '../../components/chrome'
 import { NavDropdown } from '../../components/NavDropdown'
 import { SmartLink } from '../../components/routing'
-import { LOGO, SHOP_CTA } from '../../content/site'
-import { HEADER_LINKS, HEADER_SCRIM_OFFSET_PX, HEADER_SOLID_RATIO } from './data'
+import { SHOP_CTA } from '../../content/site'
+import { HEADER_LINKS, HEADER_SCRIM_OFFSET_PX, HEADER_SOLID_RATIO, HOME_LOGO } from './data'
 import { useScrolledPast } from './useHomeMotion'
 
 /**
- * The home page's own fixed header: transparent on the hero slider's green band, a green bar
- * once the page starts scrolling (so the page slides under the links), and solid white past 85%
- * of the viewport. At 900px and below the links fold into a hamburger-menu disclosure.
+ * The home page's own fixed header: transparent on the hero's cream, a warm cream bar with a gold
+ * hairline once the page starts scrolling (so the page slides under the links), and the same bar past
+ * 85% of the viewport. At 900px and below the links fold into a hamburger-menu disclosure.
  */
 export function HomeHeader() {
   const isScrolled = useScrolledPast(0, HEADER_SCRIM_OFFSET_PX)
@@ -29,7 +29,7 @@ export function HomeHeader() {
     <header className={className} ref={headerRef}>
       <div className="wrap">
         <a className="logo" href="#top" onClick={closeMenu}>
-          <img src={LOGO.src} alt={LOGO.alt} width="77" height="46" />
+          <img src={HOME_LOGO.src} alt={HOME_LOGO.alt} width="289" height="147" />
         </a>
         <button
           type="button"

@@ -69,7 +69,7 @@
   display: inline-block;
   width: 12px;
   height: 12px;
-  border-radius: 0;
+  border-radius: 3px;
   margin-right: 6px;
   vertical-align: -1px;
 }
@@ -80,9 +80,9 @@
 }
 
 .ir .kpi {
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 26px;
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .kpi--deep {
@@ -190,7 +190,7 @@
 
 .ir .owners li {
   background: var(--cream);
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 14px;
 }
 

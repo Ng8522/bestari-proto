@@ -79,7 +79,7 @@
 /* Also used by the News Centre's announcement filters. */
 .ir .range-error {
   padding: 10px 14px;
-  border-radius: 0;
+  border-radius: 10px;
   border-left: 4px solid var(--saffron);
   background: var(--saffron-soft);
   color: var(--ink);

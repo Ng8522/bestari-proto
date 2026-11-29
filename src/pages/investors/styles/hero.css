@@ -1,111 +1,8 @@
-/* Investors: placeholder colours, hero and sticky sub-nav. */
+/* Investors: placeholder colours and the sticky sub-nav. The heroes are the shared PageHero. */
 
 /* Placeholders take the colour of their context on this page. */
 .ir .ph {
   color: inherit;
-}
-
-/* ---------- Hero ---------- */
-.ir .irh {
-  background: var(--brand-deep);
-  color: #fff;
-  padding: 70px 0 0;
-}
-
-.ir .irh-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 60px;
-  align-items: end;
-}
-
-.ir .irh-copy {
-  padding-bottom: 70px;
-}
-
-.ir .irh .eyebrow {
-  color: var(--saffron);
-}
-
-.ir .irh h1 {
-  font-size: var(--fs-serif-2xl);
-  margin: 14px 0 20px;
-}
-
-.ir .irh-lede {
-  color: var(--brand-tint);
-  font-size: var(--fs-sans-lg);
-  max-width: 560px;
-}
-
-.ir .badges {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 26px 0 0;
-  list-style: none;
-}
-
-.ir .badges li {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: var(--fs-mono-sm);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0;
-  padding: 7px 14px;
-}
-
-.ir .badges .is-highlight {
-  background: var(--saffron);
-  color: var(--ink);
-  border-color: var(--saffron);
-}
-
-.ir .glance {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 0;
-  border-radius: 0;
-  padding: 32px 34px;
-}
-
-.ir .glance-title {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-mono-sm);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--saffron);
-  margin-bottom: 20px;
-}
-
-.ir .glance-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px 24px;
-}
-
-.ir .glance dt {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: var(--fs-mono-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.7;
-  margin-bottom: 6px;
-}
-
-.ir .glance dd {
-  font-size: var(--fs-sans-lg);
-  font-weight: 700;
-}
-
-.ir .glance .ph {
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0 6px, rgba(255, 255, 255, 0.06) 6px 12px);
-  border-color: rgba(255, 255, 255, 0.35);
 }
 
 /* ---------- Sticky sub-nav ---------- */
@@ -130,7 +27,7 @@
   font-weight: 600;
   font-size: var(--fs-sans-sm);
   padding: 8px 16px;
-  border-radius: 0;
+  border-radius: 999px;
   color: var(--ink-2);
   transition: all 0.2s;
 }
@@ -142,5 +39,5 @@
 
 .ir .subnav a[aria-current] {
   background: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
 }

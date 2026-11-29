@@ -1,0 +1,44 @@
+/*
+ * The Bestari Signature Wave (SignatureWave.tsx), from the brand guideline: Warm Cream above, a gold line,
+ * and two greens under it. Secondary Green sits under the gold line and Bestari Green below it; the lower
+ * green is the next section's ground, so the wave and that section read as one shape.
+ */
+.wave {
+  display: block;
+  width: 100%;
+  height: var(--wave-h);
+  pointer-events: none;
+}
+
+.wave__hi {
+  fill: var(--wave-hi, var(--bestari-green-2));
+}
+
+.wave__lo {
+  fill: var(--wave-lo, var(--bestari-green));
+}
+
+.wave__gold {
+  stroke-width: clamp(4px, 0.55vw, 8px);
+}
+
+/* A cream page into the green footer (Layout, the shop and the home page). */
+.wave--to-foot {
+  background: var(--cream);
+  margin-bottom: -1px;
+}
+
+/* A thin gold line where a green section meets cream again, echoing the wave's gold. */
+.gold-edge {
+  position: relative;
+}
+
+.gold-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--bestari-gold-grad);
+}

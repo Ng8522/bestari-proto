@@ -3,9 +3,9 @@
  * Every rule is scoped under .home because other pages reuse names like .hero; keyframes use the home- prefix.
  */
 
-/* Split by section to keep each file under 800 lines. Order matters: responsive.css (breakpoints and reduced motion) must stay last. */
+/* Split by section to keep each file under 800 lines. Order matters: brand.css (the brand guideline's
+   tokens, type, buttons, wave and hero) comes first, and responsive.css (breakpoints and reduced motion) stays last. */
+@import './styles/brand.css';
 @import './styles/hero.css';
-@import './styles/hero-slider.css';
 @import './styles/bands.css';
-@import './styles/stories.css';
 @import './styles/responsive.css';

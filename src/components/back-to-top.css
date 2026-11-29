@@ -1,0 +1,42 @@
+/* BackToTop.tsx: fixed in the bottom-right corner on every page, above the page and the headers but under
+   the shop's cart drawer (z-index 90 and up) and toasts. */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
+  box-shadow:
+    0 0 0 3px var(--bestari-gold),
+    0 12px 28px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+
+.to-top:hover {
+  background: var(--bestari-green-2);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top:hover {
+    transform: none;
+  }
+}

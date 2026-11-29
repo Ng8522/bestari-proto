@@ -1,5 +1,6 @@
 import { useCallback, useId, useRef, useState } from 'react'
 import { useDocumentTitle } from '../../components/routing'
+import { SignatureWave } from '../../components/SignatureWave'
 import { findVariant } from './browse'
 import { itemCount, productLine, type NewCartItem } from './cart'
 import { Bundles } from './Bundles'
@@ -82,6 +83,7 @@ export function ShopPage() {
         <Bundles onAdd={handleAdd} />
         <TradeBand />
       </main>
+      <SignatureWave className="wave--to-foot" />
       <ShopFooter />
       <CartDrawer
         id={drawerId}

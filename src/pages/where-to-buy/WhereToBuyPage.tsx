@@ -1,11 +1,14 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { useScrollReveal } from '../../components/motion'
+import { DishScene } from '../../components/catalogue'
+import { PageHero } from '../../components/PageHero'
 import { useDocumentTitle } from '../../components/routing'
 import { DISTRIBUTOR_GROUPS, type Distributor, type DistributorGroup } from '../../content/catalogue'
 import { COMPANY } from '../../content/site'
 import './where-to-buy.css'
 
 type GroupId = DistributorGroup['id']
+
 
 const KEY_STEPS: Record<string, (index: number, count: number) => number> = {
   ArrowRight: (index, count) => (index + 1) % count,
@@ -34,15 +37,23 @@ export function WhereToBuyPage() {
 
   return (
     <div className="wtb" ref={rootRef}>
-      <section className="wtb__hero">
-        <div className="wrap">
-          <p className="eyebrow reveal">Onsite Outlets</p>
-          <h1 className="reveal">Find Bestari near you.</h1>
-          <p className="wtb__lede reveal">
-            Bestari reaches shops and kitchens through distributors across Malaysia and abroad. Choose how you buy.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        titleId="wtb-hero-title"
+        title="Find Bestari near you."
+        support="Onsite outlets across Malaysia and abroad"
+        image={
+          <DishScene
+            left={['p-flour-garlic-1kg.png', 'p-flour-kawkaw-1kg.png']}
+            right={['p-flour-mala-520g.png', 'p-saltedegg-800g.png']}
+            label="A plate of crispy fried chicken on the kitchen table, with Bestari Multipurpose Crispy Frying Flour Mix in garlic, kaw kaw and mala, and golden salted egg seasoning beside it"
+          />
+        }
+      />
+      <div className="wrap page-lead">
+        <p className="page-lead__text reveal">
+          Bestari reaches shops and kitchens through distributors across Malaysia and abroad. Choose how you buy.
+        </p>
+      </div>
 
       <section className="wtb__list" aria-label="Distributors">
         <div className="wrap">

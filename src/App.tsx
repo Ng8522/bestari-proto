@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { BackToTop } from './components/BackToTop'
 import { Layout } from './components/chrome'
 import { ScrollManager } from './components/routing'
 import { ROUTES } from './content/site'
@@ -15,7 +16,7 @@ import { ShopPage } from './pages/shop/ShopPage'
 import { SustainabilityPage } from './pages/sustainability/SustainabilityPage'
 import { WhereToBuyPage } from './pages/where-to-buy/WhereToBuyPage'
 
-/** Route table only, so tests can render it inside a MemoryRouter. */
+/** Route table only, so tests can render it inside a MemoryRouter. The back-to-top button is on every page. */
 export function AppRoutes() {
   return (
     <>
@@ -40,6 +41,7 @@ export function AppRoutes() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      <BackToTop />
     </>
   )
 }

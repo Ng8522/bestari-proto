@@ -31,7 +31,45 @@ export const ROUTES = {
   sustainability: '/sustainability',
 } as const
 
-export const LOGO: ImageAsset = { src: asset('logo.png'), alt: 'Bestari Food Berhad' }
+/** The guideline's logo, with its chef mascot on a transparent ground (289 × 147). */
+export const LOGO: ImageAsset = { src: asset('brand/logo-chef.png'), alt: 'Bestari Food Berhad' }
+export const LOGO_SIZE = { width: 289, height: 147 } as const
+
+/** The guideline's own "mudah dan sedap!" lettering, lifted from the PDF and coloured Bestari Green (555 × 105). */
+export const TAGLINE: ImageAsset = { src: asset('brand/tagline-green.png'), alt: 'mudah dan sedap!' }
+
+/** The guideline's soft-focus kitchen: a wooden table in warm daylight, resized up to fill a hero (1600 × 900). */
+export const KITCHEN_BACKDROP: ImageAsset = { src: asset('brand/kitchen-backdrop.jpg'), alt: '' }
+
+/**
+ * The guideline's hero dish, cropped from its kitchen photo with the edges faded out (536 × 270), so it can
+ * stand on any kitchen table with garlic and black pepper beside it.
+ */
+export const HERO_DISH: ImageAsset = {
+  src: asset('brand/hero-dish.png'),
+  alt: 'A plate of crispy fried chicken with broccoli and peppers, garlic and black pepper beside it',
+}
+
+export type BrandValueId = 'quality' | 'flavour' | 'kitchen' | 'easy'
+
+export interface BrandValue {
+  id: BrandValueId
+  label: string
+}
+
+/** The three circled values on the guideline's catalogue cover and back cover. */
+export const BRAND_VALUES: readonly BrandValue[] = [
+  { id: 'quality', label: 'Quality Ingredients' },
+  { id: 'flavour', label: 'Delicious Flavours' },
+  { id: 'kitchen', label: 'For Every Kitchen' },
+]
+
+/** The values on the catalogue's product pages, where the third one is how easy the product is. */
+export const PRODUCT_VALUES: readonly BrandValue[] = [
+  { id: 'quality', label: 'Quality Ingredients' },
+  { id: 'flavour', label: 'Delicious Flavours' },
+  { id: 'easy', label: 'Easy to Prepare' },
+]
 
 export const CERT_STRIP: ImageAsset = {
   src: asset('about-cert.jpg'),

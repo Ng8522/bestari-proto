@@ -22,7 +22,7 @@ describe('Sustainability page', () => {
 
     expect(document.title).toBe('Sustainability | Bestari Food Berhad')
     expect(screen.getByRole('heading', { level: 1, name: HERO.title })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: HERO.image.alt })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /plate of crispy fried chicken on the kitchen table/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Our sustainability reporting/ })).toHaveAttribute(
       'href',
       `#${REPORTS_SECTION.id}`,

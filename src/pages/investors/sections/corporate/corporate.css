@@ -77,7 +77,7 @@
   column-gap: 8px;
   padding: 12px 14px;
   border-left: 4px solid var(--saffron);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
   counter-increment: activity;
 }

@@ -4,23 +4,6 @@
  */
 import { ROUTES, type LinkItem } from '../../content/site'
 
-export type HeroPackId = 'a' | 'b' | 'c' | 'd' | 'e' | 'f'
-
-/** Floating packshot in the hero. Its position, size and tilt come from `.pk.<id>` in about.css. */
-export interface HeroPack {
-  id: HeroPackId
-  file: string
-}
-
-export const HERO_PACKS: readonly HeroPack[] = [
-  { id: 'a', file: 'p-flour-original-1kg.png' },
-  { id: 'b', file: 'p-curry-meat.png' },
-  { id: 'c', file: 'p-saltedegg-800g.png' },
-  { id: 'd', file: 'p-chickenstock-1kg.png' },
-  { id: 'e', file: 'p-tempura-500g.png' },
-  { id: 'f', file: 'p-banana-1kg.png' },
-]
-
 export const HERO_LINES = { first: 'We are', second: 'Bestari.' } as const
 
 export const HERO_CAPTIONS: readonly string[] = ['About us', 'Mudah dan sedap · Since 2004', 'Let’s makan together']

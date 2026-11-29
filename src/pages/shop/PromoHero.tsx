@@ -1,11 +1,18 @@
-import { asset } from '../../content/site'
+import { asset, TAGLINE } from '../../content/site'
 import { PERKS } from './data'
+
+/** The tagline lettering in Warm Cream, for the green banner. */
+const TAGLINE_CREAM = asset('brand/tagline-cream.png')
 
 interface PromoHeroProps {
   onAddPromo: () => void
 }
 
-/** Green Mala banner (2fr) with two side tiles (1fr), then the trust strip. */
+/**
+ * Green Mala banner (2fr) with two side tiles (1fr), then the trust strip. The banner follows the
+ * guideline's structure under the shop's logo: the cream "mudah dan sedap!" lettering, headline,
+ * supporting message and the packs.
+ */
 export function PromoHero({ onAddPromo }: PromoHeroProps) {
   return (
     <section className="phero" aria-label="Featured">
@@ -14,6 +21,7 @@ export function PromoHero({ onAddPromo }: PromoHeroProps) {
           <div className="banner">
             <div className="banner__sun" aria-hidden="true" />
             <div className="banner__copy">
+              <img className="banner__tagline" src={TAGLINE_CREAM} alt={TAGLINE.alt} lang="ms" width={555} height={105} />
               <p className="eyebrow">New flavour · Mala</p>
               <h1>Crispy, spicy, numbing. Sedap!</h1>
               <p className="banner__lede">

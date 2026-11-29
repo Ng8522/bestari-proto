@@ -23,7 +23,7 @@
   font: inherit;
   font-size: var(--fs-sans-sm);
   height: 44px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--line);
   padding: 0 16px;
   background: #fff;
@@ -43,7 +43,7 @@
   font-weight: 600;
   height: 42px;
   padding: 0 18px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
   cursor: pointer;
@@ -56,7 +56,7 @@
 
 .shop .filters button.on {
   background: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
   border-color: var(--ink);
 }
 
@@ -68,7 +68,7 @@
 }
 
 .shop .pc {
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--cream);
   overflow: hidden;
   display: flex;
@@ -79,7 +79,7 @@
 
 .shop .pc:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 103, 71, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 98, 71, 0.1);
 }
 
 /* A fixed square every packshot fits inside, whatever its shape. The image is taken out of flow
@@ -94,7 +94,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 18px;
+  padding: 6px;
   object-fit: contain;
   transition: transform 0.4s;
 }
@@ -114,14 +114,14 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 5px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--saffron);
   z-index: 2;
 }
 
 .shop .pc__badge--n {
   background: var(--brand);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .shop .pc__bd {
@@ -158,7 +158,7 @@
   font-weight: 700;
   font-size: var(--fs-mono-sm);
   padding: 5px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
   cursor: pointer;
@@ -173,7 +173,7 @@
 .shop .sizes__chip.on {
   border-color: var(--brand);
   background: var(--brand);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .shop .pc__row {
@@ -201,7 +201,7 @@
   border-radius: 50%;
   border: 0;
   background: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
   font-size: var(--fs-sans-lg);
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;

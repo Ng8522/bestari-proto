@@ -1,13 +1,16 @@
 import { SiteFooter } from '../../components/chrome'
 import { useDocumentTitle } from '../../components/routing'
+import { SignatureWave } from '../../components/SignatureWave'
+import { BrandHero } from './BrandHero'
+import { FeatureSpread, IntroBand, IpoBand, ProductRanges } from './bands'
 import { HomeHeader } from './HomeHeader'
-import { RecipeVideos } from './RecipeVideos'
-import { IntroBand, IpoBand, ProductRanges, PromiseBand } from './bands'
-import { Latest } from './sections'
-import { HeroSlider } from './HeroSlider'
 import './home.css'
 
-/** Home, ported from "Bestari Corporate & IPO.html". It draws its own header instead of using Layout. */
+/**
+ * Home, in five sections, each laid out like the Brand Identity Guideline's layout structure (headline,
+ * supporting message, one big food or packaging image, the Signature Wave): the brand hero, about us,
+ * the Fried Coating Range spread, Our Product Range and going public. It draws its own header.
+ */
 export function HomePage() {
   useDocumentTitle()
 
@@ -18,13 +21,12 @@ export function HomePage() {
       </a>
       <HomeHeader />
       <main id="main">
-        <HeroSlider />
+        <BrandHero />
         <IntroBand />
+        <FeatureSpread />
         <ProductRanges />
-        <PromiseBand />
-        <RecipeVideos />
+        <SignatureWave className="wave--to-brand" />
         <IpoBand />
-        <Latest />
       </main>
       <SiteFooter />
     </div>

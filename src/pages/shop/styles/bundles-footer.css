@@ -31,7 +31,7 @@
 
 .shop .bc {
   background: #fff;
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 28px;
   border: 1px solid var(--line);
   display: flex;
@@ -85,9 +85,9 @@
 }
 
 .shop .trade__box {
-  border-radius: 0;
-  background: var(--ink);
-  color: #f3e6d8;
+  border-radius: var(--radius);
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
   padding: 60px;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -97,7 +97,7 @@
 
 .shop .trade h2 {
   font-size: var(--fs-serif-xl);
-  color: #fff;
+  color: var(--bestari-cream);
   margin: 0 0 16px;
 }
 
@@ -115,7 +115,7 @@
   display: flex;
   gap: 14px;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(243, 220, 154, 0.3);
   padding-bottom: 14px;
 }
 
@@ -129,8 +129,8 @@
 
 /* ---------- Footer ---------- */
 .shop .shop-foot {
-  background: var(--brand);
-  color: var(--brand-tint);
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
   padding: 30px 0;
   font-size: var(--fs-sans-sm);
 }
@@ -144,5 +144,5 @@
 }
 
 .shop .shop-foot a:hover {
-  color: #fff;
+  color: var(--bestari-gold-light);
 }

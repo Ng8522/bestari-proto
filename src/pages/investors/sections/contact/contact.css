@@ -7,7 +7,6 @@
   font-family: var(--serif);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  text-transform: uppercase;
   font-size: var(--fs-serif-lg);
   margin-top: 8px;
 }
@@ -30,17 +29,17 @@
 
 .ir .contact-details dd {
   margin-top: 2px;
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .contact-details a {
-  color: #fff;
+  color: var(--bestari-cream);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .ir .contact-details .ph {
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .enquiry-form label {
@@ -53,10 +52,10 @@
   font: inherit;
   font-size: var(--fs-sans-sm);
   border: 0;
-  border-radius: 0;
+  border-radius: 10px;
   padding: 14px 16px;
   background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .contact select option {
@@ -73,6 +72,6 @@
 @media (max-width: 560px) {
   .ir .contact {
     padding: 28px 22px;
-    border-radius: 0;
+    border-radius: var(--radius);
   }
 }

@@ -1,0 +1,195 @@
+/*
+ * PageHero.tsx: the guideline's layout structure at the top of every inner page. The kitchen backdrop is
+ * the guideline's soft-focus wooden table; a Warm Cream light over its wall keeps clean negative space
+ * behind the words, and the hero image stands on the Signature Wave at the foot.
+ */
+.pg-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: clamp(28px, 5vh, 56px);
+  background: var(--cream);
+  text-align: center;
+}
+
+/* Pinned to the foot, so the table runs behind the hero image and the wall behind the words. */
+.pg-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.pg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 230, 0.92) 0%,
+    rgba(248, 244, 230, 0.78) 50%,
+    rgba(248, 244, 230, 0.3) 72%,
+    rgba(248, 244, 230, 0.05) 100%
+  );
+}
+
+.pg-hero__crumbs {
+  margin-bottom: clamp(12px, 2vh, 20px);
+  text-align: left;
+}
+
+.pg-hero__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 18px);
+  max-width: 1040px;
+  /* The image's foot runs under the wave, as the plate does in the guideline's Brand Visual Style photo. */
+  padding-bottom: calc(var(--wave-h) * 0.4);
+}
+
+/* With no image, the wave still needs room under the words. */
+.pg-hero--bare .pg-hero__stack {
+  padding-bottom: calc(var(--wave-h) + clamp(24px, 4vh, 48px));
+}
+
+/* 1. Tagline: the guideline's own lettering, under the header's logo. */
+.pg-hero__tagline {
+  width: clamp(170px, 16vw, 240px);
+  height: auto;
+}
+
+/* 2. Headline. */
+.pg-hero h1 {
+  font-size: var(--fs-serif-2xl);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--bestari-green);
+}
+
+/* 3. Supporting message: spaced capitals between two gold rules. */
+.pg-hero__support {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  font-size: clamp(13px, 1.1vw, 15px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pg-hero__support::before,
+.pg-hero__support::after {
+  content: '';
+  flex: none;
+  width: clamp(28px, 6vw, 80px);
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
+}
+
+/* A shorter hero for pages that repeat it often (the Investor Relations sub-pages). */
+.pg-hero--compact h1 {
+  font-size: var(--fs-serif-xl);
+}
+
+.pg-hero--compact.pg-hero--bare .pg-hero__stack {
+  padding-bottom: calc(var(--wave-h) + 12px);
+}
+
+.pg-hero--compact {
+  padding-top: clamp(20px, 3vh, 36px);
+}
+
+.pg-hero--compact .pg-hero__stack {
+  gap: clamp(8px, 1.4vh, 14px);
+  /* The smaller dish stands higher, so the wave covers only its foot. */
+  padding-bottom: calc(var(--wave-h) * 0.7);
+}
+
+.pg-hero--compact .scene__dish {
+  width: clamp(240px, 28vw, 400px);
+}
+
+/* 4. Hero food or packaging image (each page sizes its own). */
+.pg-hero__image {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  margin-top: clamp(4px, 1vh, 12px);
+}
+
+/* 5. Signature Wave. */
+.pg-hero .wave--page-hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+}
+
+/* Into cream: a gold line under the wave's green, as where the home page's green bands meet cream. */
+.pg-hero--into-cream::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 3px;
+  background: var(--bestari-gold-grad);
+}
+
+/* ---------- What follows a hero: the lead paragraph and the buttons it used to hold ---------- */
+.page-lead {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding-block: clamp(40px, 6vw, 72px) 0;
+  text-align: center;
+}
+
+.page-lead__text {
+  max-width: 62ch;
+  font-size: var(--fs-sans-lg);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.page-lead__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  /* The message wraps here, so one gold rule goes under it instead of one at each side. */
+  .pg-hero__support {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+  }
+
+  .pg-hero__support::before {
+    display: none;
+  }
+
+  /* The wave is shallow here, so the image stands higher to keep most of it above the wave. */
+  .pg-hero__stack {
+    padding-bottom: calc(var(--wave-h) * 0.75);
+  }
+
+  .page-lead__actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

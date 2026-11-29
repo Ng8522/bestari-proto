@@ -1,8 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
+import { BrandValues } from './BrandValues'
 import { NavDropdown } from './NavDropdown'
+import { SignatureWave } from './SignatureWave'
 import { SmartLink } from './routing'
-import { CERT_STRIP, COMPANY, FOOTER_COLUMNS, LEGAL, LOGO, MAIN_NAV, SHOP_CTA } from '../content/site'
+import { asset, CERT_STRIP, COMPANY, FOOTER_COLUMNS, LEGAL, LOGO, LOGO_SIZE, MAIN_NAV, SHOP_CTA, TAGLINE } from '../content/site'
+
+/** The tagline lettering in Warm Cream, for the green footer. */
+const TAGLINE_CREAM = asset('brand/tagline-cream.png')
 
 /** Closes a disclosure on Escape (returning focus to its toggle) or on a click outside `containerRef`. */
 export function useDismiss(
@@ -41,7 +46,7 @@ export function MenuIcon() {
   )
 }
 
-/** Sticky inner-page header from the handoff's site.js: logo, centred links, green "Shop online". */
+/** Sticky inner-page header: a Warm Cream bar with the guideline's logo, centred links and a green "Shop online". */
 export function SiteHeader() {
   const [isMenuOpen, setMenuOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
@@ -54,7 +59,7 @@ export function SiteHeader() {
     <header className="nav" ref={headerRef}>
       <div className="wrap wrap--wide nav__bar">
         <Link className="nav__logo" to="/" onClick={closeMenu}>
-          <img src={LOGO.src} alt={LOGO.alt} width="89" height="50" />
+          <img src={LOGO.src} alt={LOGO.alt} width={LOGO_SIZE.width} height={LOGO_SIZE.height} />
         </Link>
         <button
           type="button"
@@ -96,16 +101,23 @@ export function SiteHeader() {
   )
 }
 
-/** Dark footer shared by the corporate pages: logo, address, certifications and three link columns. */
+/**
+ * Bestari Green footer, under a Signature Wave, laid out like the guideline's catalogue back cover: the logo,
+ * the cream "mudah dan sedap!" lettering, "Good food brings people together" and the circled values, then
+ * the address, certifications and three link columns.
+ */
 export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="wrap wrap--wide">
+        <div className="foot__brand">
+          <img className="foot__logo" src={LOGO.src} alt={LOGO.alt} width={LOGO_SIZE.width} height={LOGO_SIZE.height} loading="lazy" />
+          <img className="foot__tagline" src={TAGLINE_CREAM} alt={TAGLINE.alt} lang="ms" width={555} height={105} loading="lazy" />
+          <p className="foot__support">Good food brings people together</p>
+          <BrandValues className="values--on-green" />
+        </div>
         <div className="foot__grid">
           <div>
-            <div className="foot__logo">
-              <img src={LOGO.src} alt={LOGO.alt} width="93" height="52" />
-            </div>
             <p className="foot__address">
               {COMPANY.name}
               <br />
@@ -151,6 +163,7 @@ export function Layout() {
       <main id="main">
         <Outlet />
       </main>
+      <SignatureWave className="wave--to-foot" />
       <SiteFooter />
     </>
   )

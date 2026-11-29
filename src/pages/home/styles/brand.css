@@ -1,0 +1,208 @@
+/*
+ * Home: the Bestari Brand Identity Guideline (kitchen). The palette, type, buttons, eyebrows and the
+ * Signature Wave are site-wide (styles/theme.css, components/signature-wave.css); this file holds the home
+ * page's own pieces: the brand hero, the brand values and where its waves sit.
+ */
+.home {
+  /* Cards and bands on the home page stay on Warm Cream rather than white. */
+  --cream-2: var(--bestari-cream);
+
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* Home eyebrows sit between two gold rules ("—— Our product range ——"). */
+.home .eyebrow {
+  gap: 14px;
+  letter-spacing: 0.26em;
+}
+
+.home .eyebrow::before,
+.home .eyebrow::after {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
+}
+
+/* ---------- Where the home page's Signature Waves sit ---------- */
+/* Hero: over the kitchen table, opening the green of the featured ranges. */
+.home .wave--hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+}
+
+/* Product ranges into the purpose band (Bestari green): pulled up over the kitchen table at the foot of
+   the ranges band, as the wave sits over the table in the guideline's applications. */
+.home .wave--to-brand {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--wave-h));
+}
+
+/* Recipe videos (cream) into the IPO band: Bestari Green. */
+.home .wave--to-deep {
+  background: var(--cream);
+}
+
+/* A wave that sits between two sections must not leave a hairline gap at fractional zoom. */
+.home .wave--to-brand,
+.home .wave--to-deep {
+  margin-bottom: -1px;
+}
+
+/* ---------- 01 Brand hero (BrandHero.tsx) ---------- */
+/* The guideline's layout structure, centred: logo + tagline, headline, supporting message, hero dish,
+   Signature Wave. The kitchen backdrop is the guideline's soft-focus wooden table; a cream light over its
+   wall keeps clean negative space behind the words. */
+.home .bh {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* Clears the header's links at the top of the page (its logo is hidden there; this one replaces it). */
+  padding-top: calc(var(--hdr-logo-h) + 2 * var(--hdr-pad) - 16px);
+  background: var(--cream);
+  text-align: center;
+}
+
+/* Taller than the hero and pinned to its top, so the table's back edge falls behind the dish rather than
+   behind the words. */
+.home .bh__backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 100%;
+  height: 136%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.home .bh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 230, 0.9) 0%,
+    rgba(248, 244, 230, 0.72) 48%,
+    rgba(248, 244, 230, 0.2) 66%,
+    rgba(248, 244, 230, 0) 76%
+  );
+}
+
+.home .bh__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2.2vh, 24px);
+  max-width: 1100px;
+  /* The dish's foot runs under the wave, as the plate does in the guideline's Brand Visual Style photo. */
+  padding-bottom: calc(var(--wave-h) * 0.3);
+}
+
+/* 1. Logo + tagline: the logo centred at the top, the guideline's own lettering under it. */
+.home .bh__lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home .bh__logo {
+  height: clamp(92px, 15vh, 156px);
+  width: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+}
+
+.home .bh__tagline {
+  width: clamp(200px, 22vw, 320px);
+  height: auto;
+  margin-top: -4px;
+}
+
+/* 2. Headline. */
+.home .bh h1 {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--bestari-green);
+}
+
+/* 3. Supporting message: spaced capitals between two gold rules, as in "GOOD FOOD BRINGS PEOPLE TOGETHER". */
+.home .bh__support {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  font-size: clamp(13px, 1.15vw, 16px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.home .bh__support::before,
+.home .bh__support::after {
+  content: '';
+  flex: none;
+  width: clamp(28px, 6vw, 88px);
+  height: 1.5px;
+  background: var(--bestari-gold-grad);
+}
+
+/* 4. Hero food image: the dish takes the rest of the first screen, so (5) the wave closes it. */
+.home .bh__dish {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: clamp(240px, calc(100svh - 480px), 460px);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  /* The message wraps to two lines here, so one gold rule goes under it instead of one at each side. */
+  .home .bh__support {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+  }
+
+  .home .bh__support::before {
+    display: none;
+  }
+
+  /* The hero fills the first screen, as in the layout structure: the words at the top, clean space under
+     them, and a bigger dish (wider than the screen, its faded sides cropped) sitting on the wave. */
+  .home .bh {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .home .bh__stack {
+    flex: 1;
+    width: 100%;
+  }
+
+  .home .bh__dish {
+    width: min(150%, 600px);
+    max-width: none;
+    height: auto;
+    margin-top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .btn:hover,
+  .home .btn:hover .arr {
+    transform: none;
+  }
+}

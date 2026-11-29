@@ -49,61 +49,6 @@
   scroll-margin-top: var(--nav-h);
 }
 
-/* Hero: photo left, brand panel right */
-.sus-hero {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  min-height: min(640px, calc(100vh - var(--nav-h)));
-  background: var(--brand);
-  color: #fff;
-}
-
-.sus-hero__photo {
-  width: 100%;
-  height: 100%;
-  min-height: 420px;
-  object-fit: cover;
-}
-
-.sus-hero__panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 64px clamp(24px, 5vw, 80px);
-}
-
-.sus-hero__eyebrow {
-  color: var(--saffron-soft);
-}
-
-.sus-hero h1 {
-  margin: 14px 0 20px;
-  font-size: var(--fs-serif-2xl);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
-.sus-hero__lede {
-  max-width: 46ch;
-  font-size: var(--fs-sans-lg);
-  color: var(--brand-tint);
-}
-
-.sus-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.sus-hero .btn-ghost {
-  color: #fff;
-}
-
-.sus-hero .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
 /* Commitment: copy and pillar chips beside the ring */
 .sus-commit {
   padding: 110px 0 100px;
@@ -144,7 +89,7 @@
   height: 46px;
   padding: 0 18px 0 7px;
   border: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: 999px;
   background: #fff;
   font-weight: 700;
   font-size: var(--fs-sans-sm);
@@ -300,10 +245,10 @@
 .sus-card {
   padding: 22px 26px;
   border-left: 6px solid var(--tone-accent);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 10px 30px rgba(0, 103, 71, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 98, 71, 0.08);
 }
 
 .sus-card h3 {
@@ -353,7 +298,7 @@
   min-height: 72px;
   padding: 0 20px;
   border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent);
-  border-radius: 0;
+  border-radius: 10px;
   background: repeating-linear-gradient(
     135deg,
     color-mix(in srgb, currentColor 8%, transparent) 0 8px,
@@ -414,7 +359,7 @@
   gap: 4px 20px;
   padding: 24px 28px;
   border: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: #fff;
   transition: transform 0.2s, border-color 0.2s;
 }
@@ -442,9 +387,9 @@ a.sus-report:hover {
   grid-column: 2;
   grid-row: 1 / span 2;
   padding: 8px 14px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--brand);
-  color: #fff;
+  color: var(--bestari-cream);
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -471,7 +416,7 @@ a.sus-report:hover {
   gap: 20px 40px;
   margin-top: 64px;
   padding: 36px 40px;
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--saffron-soft);
 }
 
@@ -487,20 +432,10 @@ a.sus-report:hover {
 }
 
 @media (max-width: 900px) {
-  .sus-hero,
   .sus-commit__grid,
   .sus-pillar__grid,
   .sus-reports__grid {
     grid-template-columns: 1fr;
-  }
-
-  .sus-hero__photo {
-    height: 280px;
-    min-height: 0;
-  }
-
-  .sus-hero__panel {
-    padding: 48px 20px 56px;
   }
 
   .sus-commit,

@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import { useScrollReveal } from '../../components/motion'
+import { DishScene } from '../../components/catalogue'
+import { PageHero } from '../../components/PageHero'
 import { useDocumentTitle } from '../../components/routing'
 import { Tabs, type TabItem } from '../investors/Tabs'
 import { linesInCategory } from './catalogue'
@@ -9,6 +11,7 @@ import './products.css'
 
 type RangeTab = 'all' | ProductCategoryId
 
+const HERO_TITLE_ID = 'products-hero-title'
 const RANGE_TITLE_ID = 'products-range-title'
 const BUY_TITLE_ID = 'products-buy-title'
 const PACK_TOTAL = PRODUCT_LINES.reduce((total, line) => total + line.packs.length, 0)
@@ -31,16 +34,24 @@ export function ProductsPage() {
 
   return (
     <div className="prod" ref={rootRef}>
-      <section className="prod__hero">
-        <div className="wrap">
-          <p className="eyebrow reveal">Our Products</p>
-          <h1 className="reveal">Mudah dan sedap, in every pack.</h1>
-          <p className="prod__lede reveal">
-            {PRODUCT_LINES.length} products in {PACK_TOTAL} packs: frying flours, seasonings, desserts and pantry
-            staples. Choose a product to see each pack’s barcode, shelf life and carton size.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        titleId={HERO_TITLE_ID}
+        title="Mudah dan sedap, in every pack."
+        support="Kitchen essentials, from batter to seasoning"
+        image={
+          <DishScene
+            left={['p-flour-hot-1kg.png', 'p-flour-original-1kg.png']}
+            right={['p-rasasedap-230g.png', 'p-chickenstock-1kg.png']}
+            label="A plate of crispy fried chicken on the kitchen table, with Bestari crispy frying flour, Rasa Sedap seasoning and chicken stock beside it"
+          />
+        }
+      />
+      <div className="wrap page-lead">
+        <p className="page-lead__text reveal">
+          {PRODUCT_LINES.length} products in {PACK_TOTAL} packs: frying flours, seasonings, desserts and pantry staples.
+          Choose a product to see each pack’s barcode, shelf life and carton size.
+        </p>
+      </div>
 
       <section className="prod__range" aria-labelledby={RANGE_TITLE_ID}>
         <div className="wrap">

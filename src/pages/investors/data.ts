@@ -4,22 +4,9 @@
  * replaced from the registered prospectus before launch. Never fill those in by guesswork.
  */
 /** Id of the heading that names a hero block (used for aria-labelledby). */
-export function headingId(id: 'hero' | 'glance'): string {
+export function headingId(id: 'hero'): string {
   return `ir-${id}-title`
 }
-
-/* Hero */
-
-export interface Badge {
-  label: string
-  isHighlighted?: boolean
-}
-
-export const HERO_BADGES: readonly Badge[] = [
-  { label: 'Main Market · Bursa Malaysia', isHighlighted: true },
-  { label: 'Shariah-compliant' },
-  { label: 'SC approved · 23 Oct 2026' },
-]
 
 export interface Figure {
   label: string

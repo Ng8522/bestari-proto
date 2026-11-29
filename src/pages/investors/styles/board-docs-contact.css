@@ -10,7 +10,7 @@
 
 .ir .pp {
   background: #fff;
-  border-radius: 0;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
 }
@@ -90,7 +90,7 @@
   font-weight: 600;
   height: 38px;
   padding: 0 16px;
-  border-radius: 0;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
   cursor: pointer;
@@ -99,7 +99,7 @@
 
 .ir .tabs button[aria-selected='true'] {
   background: var(--ink);
-  color: #fff;
+  color: var(--bestari-cream);
   border-color: var(--ink);
 }
 
@@ -136,7 +136,7 @@
   font-weight: 700;
   font-size: var(--fs-mono-sm);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 6px 12px;
   white-space: nowrap;
 }
@@ -170,8 +170,8 @@
 /* ---------- IR contact ---------- */
 .ir .contact {
   background: var(--brand);
-  color: #fff;
-  border-radius: 0;
+  color: var(--bestari-cream);
+  border-radius: var(--radius);
   padding: 50px 56px;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -194,7 +194,7 @@
 }
 
 .ir .contact-lede .ph {
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .contact form {
@@ -213,10 +213,10 @@
   font: inherit;
   font-size: var(--fs-sans-sm);
   border: 0;
-  border-radius: 0;
+  border-radius: 10px;
   padding: 14px 16px;
   background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: var(--bestari-cream);
 }
 
 .ir .contact input::placeholder,

@@ -1,154 +1,20 @@
-/* About: page root, 1 hero collage and 2 purpose statement. */
+/* About: page root, 1 hero and 2 purpose statement. */
 
 .about {
   /* The handoff sets body{overflow-x:hidden}; clip keeps position:sticky working. */
   overflow-x: clip;
 }
 
-/* 1 Hero: collage */
-.about .ah {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: calc(100vh - var(--nav-h));
-  min-height: 640px;
-  max-height: 900px;
-  overflow: hidden;
-  background: var(--saffron);
-}
-
-.about .ah h1 {
-  position: relative;
-  z-index: 3;
-  font-size: var(--fs-serif-4xl);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  text-align: center;
-  color: var(--brand-deep);
-}
-
-.about .ah h1 .s1,
-.about .ah h1 .s2 {
-  display: block;
-}
-
-.about .ah h1 .s2 {
-  color: var(--brand);
-}
+/* 1 Hero: the shared PageHero (components/page-hero.css). "We are Bestari." rises letter by letter over
+   the dish on the kitchen table. */
 
 /* Letters rise from 50% (no tilt) on this page; timing and stagger come from .lr__ch in theme.css. */
 .about .ah .lr__ch {
   transform: translateY(50%);
 }
 
-.about .ah .sub {
-  position: absolute;
-  bottom: 34px;
-  left: 0;
-  right: 0;
-  z-index: 4;
-}
-
-.about .ah .sub .wrap {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: var(--fs-mono-sm);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand-deep);
-}
-
-.about .pk {
-  position: absolute;
-  z-index: 2;
-  filter: drop-shadow(0 26px 26px rgba(0, 74, 51, 0.3));
-  opacity: 0;
-  animation: about-pop 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
-}
-
-@keyframes about-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.about .pk img {
-  width: 100%;
-  animation: about-bob 6s ease-in-out infinite;
-}
-
-@keyframes about-bob {
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-/*
- * Packs stay in the two side columns so the title never covers one: three down the left
- * (a, e, b), three down the right (c, f, d). Widths stop growing at 1600px, where the
- * title's font-size caps (16vw = 256px), so the gap between packs and title holds on wide screens.
- */
-.about .pk.a {
-  width: min(13vw, 208px);
-  left: 4%;
-  top: 8%;
-  rotate: -16deg;
-  animation-delay: 0.5s;
-}
-
-.about .pk.b {
-  width: min(10vw, 160px);
-  left: 8%;
-  bottom: 9%;
-  rotate: 12deg;
-  animation-delay: 0.6s;
-}
-
-.about .pk.c {
-  width: min(12vw, 192px);
-  right: 5%;
-  top: 6%;
-  rotate: 14deg;
-  animation-delay: 0.7s;
-}
-
-.about .pk.d {
-  width: min(10vw, 160px);
-  right: 7%;
-  bottom: 9%;
-  rotate: -10deg;
-  animation-delay: 0.8s;
-}
-
-.about .pk.e {
-  width: min(9vw, 144px);
-  left: -1%;
-  bottom: 30%;
-  rotate: 8deg;
-  animation-delay: 0.9s;
-}
-
-.about .pk.f {
-  width: min(9vw, 144px);
-  right: -1%;
-  bottom: 40%;
-  rotate: -14deg;
-  animation-delay: 1s;
-}
-
-.about .pk.b img,
-.about .pk.d img,
-.about .pk.f img {
-  animation-delay: -3s;
+.about .ah .s2 {
+  color: var(--bestari-green-2);
 }
 
 /* 2 Purpose: big statement */

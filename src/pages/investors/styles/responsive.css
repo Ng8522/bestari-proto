@@ -2,7 +2,6 @@
 
 /* ---------- Responsive (the handoff's single breakpoint, plus phone fixes) ---------- */
 @media (max-width: 900px) {
-  .ir .irh-grid,
   .ir .ov,
   .ir .struct,
   .ir .fin,
@@ -42,10 +41,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-  }
-
-  .ir .glance {
-    padding: 28px 24px;
   }
 
   .ir .uses {

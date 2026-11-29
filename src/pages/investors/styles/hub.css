@@ -15,34 +15,13 @@
   padding: 0;
 }
 
-/* ---------- Title band (every IR page but IR Home) ---------- */
-.ir .ir-band {
-  background: var(--brand-deep);
-  color: var(--cream);
-  padding: 40px 0 44px;
-}
-
-.ir .ir-band .eyebrow {
-  color: var(--saffron);
-  margin-top: 18px;
-}
-
-.ir .ir-band h1 {
-  font-family: var(--serif);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
-  text-transform: uppercase;
-  font-size: var(--fs-serif-xl);
-  line-height: 1.05;
-  margin-top: 8px;
-}
-
+/* ---------- Title band (every IR page but IR Home): the shared PageHero, compact, into the price strip ---------- */
 .ir .crumbs ol {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   font-size: var(--fs-sans-xs);
-  color: var(--brand-tint);
+  color: var(--ink-2);
 }
 
 .ir .crumbs li + li::before {
@@ -55,11 +34,11 @@
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(220, 235, 225, 0.4);
+  text-decoration-color: rgba(205, 157, 83, 0.6);
 }
 
 .ir .crumbs [aria-current] {
-  color: var(--cream);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -98,8 +77,8 @@
 .ir .ir-ticker-status {
   margin-left: auto;
   padding: 4px 10px;
-  border-radius: 0;
-  background: rgba(242, 174, 46, 0.16);
+  border-radius: 999px;
+  background: rgba(205, 157, 83, 0.16);
   color: var(--saffron-soft);
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
@@ -134,7 +113,7 @@
   gap: 8px;
   height: 100%;
   padding: 12px 6px;
-  border-radius: 0;
+  border-radius: var(--radius);
   color: var(--ink-2);
   font-size: var(--fs-sans-xs);
   font-weight: 600;
@@ -182,7 +161,7 @@
 .ir .ir-tabs-list a {
   display: inline-block;
   padding: 8px 14px;
-  border-radius: 0;
+  border-radius: 999px;
   font-size: var(--fs-sans-sm);
   font-weight: 600;
   color: var(--ink-2);
@@ -212,7 +191,6 @@
   font-family: var(--serif);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  text-transform: uppercase;
   font-size: var(--fs-serif-lg);
   color: var(--brand);
   line-height: 1.1;
@@ -239,7 +217,7 @@
   max-width: 48%;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: #fff;
   transition: border-color 0.2s var(--ease-out);
 }
@@ -292,14 +270,6 @@
 
 /* ---------- Phone ---------- */
 @media (max-width: 560px) {
-  .ir .ir-band {
-    padding: 24px 0 28px;
-  }
-
-  .ir .ir-band .eyebrow {
-    margin-top: 12px;
-  }
-
   .ir .ir-ticker-row {
     gap: 6px 14px;
   }

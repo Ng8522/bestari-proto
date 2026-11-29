@@ -1,21 +1,21 @@
 import { Link } from 'react-router'
+import { PageHero } from '../components/PageHero'
 import { useDocumentTitle } from '../components/routing'
 import { ROUTES } from '../content/site'
 
 export function NotFoundPage() {
   useDocumentTitle('Page not found')
   return (
-    <section className="wrap" style={{ padding: '120px 40px 140px' }}>
-      <p className="eyebrow">Error 404</p>
-      <h1 style={{ fontSize: 'var(--fs-serif-2xl)', color: 'var(--brand)', margin: '14px 0 18px' }}>
-        Page not found.
-      </h1>
-      <p style={{ color: 'var(--ink-2)', maxWidth: '46ch', marginBottom: 32 }}>
-        This page doesn’t exist or has moved. Let’s get you back to something sedap.
-      </p>
-      <Link className="btn btn-brand" to={ROUTES.home}>
-        Back to home <span className="arr" aria-hidden="true">→</span>
-      </Link>
-    </section>
+    <>
+      <PageHero titleId="not-found-title" title="Page not found." support="Error 404" />
+      <div className="wrap page-lead">
+        <p className="page-lead__text">This page doesn’t exist or has moved. Let’s get you back to something sedap.</p>
+        <div className="page-lead__actions">
+          <Link className="btn btn-brand" to={ROUTES.home}>
+            Back to home <span className="arr" aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </>
   )
 }

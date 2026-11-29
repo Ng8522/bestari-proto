@@ -19,10 +19,15 @@ function renderPage(path: string = ROUTES.onsiteOutlets) {
 }
 
 describe('Onsite Outlets page', () => {
-  it('is titled Onsite Outlets', () => {
+  it('is titled Onsite Outlets and opens on the brand hero', () => {
     renderPage()
-    expect(screen.getByText('Onsite Outlets', { selector: '.eyebrow' })).toBeInTheDocument()
     expect(document.title).toMatch(/^Onsite Outlets/)
+    // The guideline's layout structure under the header's logo: tagline, headline, supporting message, packs.
+    const hero = screen.getByRole('region', { name: 'Find Bestari near you.' })
+    expect(within(hero).getByRole('img', { name: 'mudah dan sedap!' })).toHaveAttribute('lang', 'ms')
+    expect(within(hero).getByText('Onsite outlets across Malaysia and abroad')).toBeInTheDocument()
+    expect(within(hero).getByRole('img', { name: /Crispy Frying Flour Mix/ })).toBeInTheDocument()
+    expect(within(hero).queryAllByRole('link')).toHaveLength(0)
   })
 
   it('still opens from the old /where-to-buy link', () => {

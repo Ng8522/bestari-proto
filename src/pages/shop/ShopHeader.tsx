@@ -1,6 +1,6 @@
 import { useId, useRef, type RefObject } from 'react'
 import { Link } from 'react-router'
-import { COMPANY, LOGO, ROUTES } from '../../content/site'
+import { COMPANY, LOGO, LOGO_SIZE, ROUTES } from '../../content/site'
 import { useSlashShortcut } from './hooks'
 
 /** Green strip above the shop nav: links back to the corporate site. */
@@ -45,7 +45,7 @@ export function ShopNav(props: ShopNavProps) {
     <header className="shop-nav">
       <div className="wrap shop-nav__inner">
         <Link className="shop-nav__logo" to={ROUTES.home}>
-          <img src={LOGO.src} alt={LOGO.alt} width="97" height="58" />
+          <img src={LOGO.src} alt={LOGO.alt} width={LOGO_SIZE.width} height={LOGO_SIZE.height} />
         </Link>
         <div className="shop-nav__search" role="search">
           <label className="shop-search" htmlFor={searchId}>

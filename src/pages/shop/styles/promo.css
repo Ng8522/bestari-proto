@@ -12,9 +12,9 @@
 }
 
 .shop .banner {
-  border-radius: 0;
-  background: var(--brand);
-  color: #fff;
+  border-radius: var(--radius);
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
   position: relative;
   overflow: hidden;
   min-height: 440px;
@@ -31,7 +31,7 @@
   width: 440px;
   height: 440px;
   border-radius: 50%;
-  background: var(--brand-deep);
+  background: var(--bestari-green-2);
 }
 
 .shop .banner__copy {
@@ -39,8 +39,14 @@
   z-index: 2;
 }
 
+.shop .banner__tagline {
+  width: clamp(160px, 16vw, 220px);
+  height: auto;
+  margin-bottom: 14px;
+}
+
 .shop .banner .eyebrow {
-  color: var(--saffron-soft);
+  color: var(--bestari-gold-light);
 }
 
 .shop .banner h1 {
@@ -51,7 +57,7 @@
 
 .shop .banner__lede {
   max-width: 420px;
-  color: var(--brand-tint);
+  color: var(--bestari-cream);
   margin-bottom: 28px;
 }
 
@@ -89,7 +95,7 @@
 }
 
 .shop .mini {
-  border-radius: 0;
+  border-radius: var(--radius);
   padding: 30px;
   position: relative;
   overflow: hidden;
@@ -118,12 +124,12 @@
 }
 
 .shop .mini--y {
-  background: var(--saffron);
+  background: linear-gradient(100deg, #e8c784 0%, #fff1bd 50%, #e8c784 100%);
 }
 
 .shop .mini--g {
-  background: var(--brand);
-  color: #fff;
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
 }
 
 /* Trust strip */
@@ -132,7 +138,7 @@
   grid-template-columns: repeat(4, 1fr);
   margin-top: 20px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
   list-style: none;
 }
 
