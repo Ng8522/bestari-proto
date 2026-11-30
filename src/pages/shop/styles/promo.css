@@ -8,7 +8,7 @@
  */
 .shop .bhero {
   --shop-chrome: 138px;
-  --wave-h: clamp(40px, min(6vw, 8.5vh), 104px);
+  --wave-h: clamp(38px, min(5.2vw, 7.5vh), 88px);
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - var(--shop-chrome));
@@ -74,7 +74,7 @@
 }
 
 .shop .bhero h1 {
-  font-size: clamp(32px, min(5vw, 7vh), 68px);
+  font-size: clamp(30px, min(4.3vw, 6vh), 58px);
   line-height: 1.02;
   color: var(--brand-deep);
   margin: 0;
@@ -121,7 +121,7 @@
   z-index: 2;
   display: block;
   width: auto;
-  height: clamp(180px, 42vh, 380px);
+  height: clamp(170px, 38vh, 330px);
   max-width: 100%;
   object-fit: contain;
 }
@@ -131,7 +131,7 @@
   z-index: 1;
   bottom: 32%;
   width: auto;
-  height: clamp(150px, 36vh, 330px);
+  height: clamp(140px, 32vh, 290px);
   filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.28));
 }
 

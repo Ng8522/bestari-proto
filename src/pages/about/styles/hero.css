@@ -19,7 +19,7 @@
 
 /* 2 Purpose: big statement */
 .about .purpose {
-  padding: 130px 0 110px;
+  padding: 104px 0 88px;
   background: var(--cream);
 }
 
@@ -28,7 +28,7 @@
 }
 
 .about .purpose .big {
-  max-width: 1240px;
+  max-width: 1080px;
   font-family: var(--serif);
   font-weight: var(--display-weight-text);
   font-stretch: var(--display-stretch-text);

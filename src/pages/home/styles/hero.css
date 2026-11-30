@@ -4,7 +4,7 @@
 /* Logo height and the header's top/bottom padding. brand.css sizes the hero's top padding from these,
    so the copy always clears the header at the top of the page. */
 .home {
-  --hdr-logo-h: 80px;
+  --hdr-logo-h: 68px;
   --hdr-pad: 14px;
 }
 
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  max-width: 1440px;
+  max-width: var(--wrap-wide);
 }
 
 .home .hdr .logo {

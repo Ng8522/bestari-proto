@@ -144,19 +144,19 @@
 
 .scene__packs img {
   width: auto;
-  height: clamp(140px, 17vw, 250px);
+  height: clamp(120px, 14.5vw, 212px);
   filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.22));
 }
 
 /* The outer pack stands a little smaller, further back on the table. */
 .scene__packs--left img:first-child,
 .scene__packs--right img:last-child {
-  height: clamp(118px, 14vw, 210px);
+  height: clamp(100px, 12vw, 178px);
 }
 
 .scene__packs--left img:first-child:last-child,
 .scene__packs--right img:first-child:last-child {
-  height: clamp(140px, 17vw, 250px);
+  height: clamp(120px, 14.5vw, 212px);
 }
 
 @media (max-width: 600px) {

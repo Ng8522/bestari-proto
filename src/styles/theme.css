@@ -43,30 +43,34 @@
 
   --radius: 16px;
   /* The Signature Wave's height (SignatureWave.tsx). */
-  --wave-h: clamp(56px, 8vw, 128px);
+  --wave-h: clamp(48px, 6.5vw, 104px);
 
   /* Type scale: Lora display steps, Montserrat text and label steps. Serif steps of 28px and up are fluid,
      so they need no phone overrides. */
-  --fs-serif-4xl: clamp(96px, 16vw, 256px); /* giant display words */
-  --fs-serif-3xl: clamp(72px, 9vw, 128px); /* display numbers and stacked words */
-  --fs-serif-2xl: clamp(44px, 5.6vw, 80px); /* page titles */
-  --fs-serif-xl: clamp(36px, 4.2vw, 56px); /* section titles, headline figures */
-  --fs-serif-lg: clamp(28px, 2.8vw, 36px); /* sub-section titles, stats */
-  --fs-serif-md: 26px; /* card titles, quotes, prices */
-  --fs-serif-sm: 20px; /* small titles, list numbers */
-  --fs-sans-xs: 13px; /* captions, meta, fine print */
-  --fs-sans-sm: 15px; /* UI: nav, buttons, tables, card text */
-  --fs-sans-md: 17px; /* body copy */
-  --fs-sans-lg: 20px; /* lead paragraphs */
+  --fs-serif-4xl: clamp(80px, 13vw, 216px); /* giant display words */
+  --fs-serif-3xl: clamp(60px, 7.6vw, 108px); /* display numbers and stacked words */
+  --fs-serif-2xl: clamp(38px, 4.8vw, 68px); /* page titles */
+  --fs-serif-xl: clamp(30px, 3.6vw, 48px); /* section titles, headline figures */
+  --fs-serif-lg: clamp(24px, 2.4vw, 30px); /* sub-section titles, stats */
+  --fs-serif-md: 22px; /* card titles, quotes, prices */
+  --fs-serif-sm: 18px; /* small titles, list numbers */
+  --fs-sans-xs: 12px; /* captions, meta, fine print */
+  --fs-sans-sm: 14px; /* UI: nav, buttons, tables, card text */
+  --fs-sans-md: 16px; /* body copy */
+  --fs-sans-lg: 18px; /* lead paragraphs */
   --fs-mono-xs: 11px; /* table heads, small labels */
   --fs-mono-sm: 12px; /* eyebrows, chips, dates */
   --fs-mono-md: 13px; /* counters, figures, placeholders */
-  --fs-mono-lg: 20px; /* large data figures */
+  --fs-mono-lg: 18px; /* large data figures */
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* The sticky header's height; the logo inside it is --nav-logo-h tall. */
-  --nav-h: 96px;
-  --nav-logo-h: 78px;
+  --nav-h: 84px;
+  --nav-logo-h: 66px;
+
+  /* Every page sits in one centred column: .wrap and .wrap--wide (header, bands, footer) cap at these. */
+  --wrap: 1200px;
+  --wrap-wide: 1200px;
 }
 
 * {
@@ -175,13 +179,13 @@ p {
 }
 
 .wrap {
-  max-width: 1280px;
+  max-width: var(--wrap);
   margin: 0 auto;
   padding: 0 40px;
 }
 
 .wrap--wide {
-  max-width: 1440px;
+  max-width: var(--wrap-wide);
 }
 
 /* Eyebrows: spaced capitals after a short gold rule ("—— Our product range"). */
@@ -210,11 +214,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 50px;
-  padding: 0 28px;
+  height: 46px;
+  padding: 0 24px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 0;
@@ -470,7 +474,7 @@ p {
 
 .foot__logo {
   width: auto;
-  height: clamp(72px, 8vw, 104px);
+  height: clamp(64px, 6.8vw, 88px);
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
 }
 
@@ -628,7 +632,7 @@ p {
 
 @media (max-width: 1180px) {
   :root {
-    --nav-logo-h: 64px;
+    --nav-logo-h: 58px;
   }
 
   .nav__bar {
@@ -643,7 +647,7 @@ p {
 /* Just above the 900px fold, the bar is at its tightest. */
 @media (max-width: 1000px) {
   :root {
-    --nav-logo-h: 56px;
+    --nav-logo-h: 52px;
   }
 
   .nav__bar,
@@ -658,8 +662,8 @@ p {
 
 @media (max-width: 900px) {
   :root {
-    --nav-h: 80px;
-    --nav-logo-h: 62px;
+    --nav-h: 72px;
+    --nav-logo-h: 56px;
   }
 
   .wrap {

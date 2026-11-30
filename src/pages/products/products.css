@@ -2,7 +2,7 @@
 
 /* ---------- Products: category tabs, cards, where to buy ---------- */
 .prod__range {
-  padding: 32px 0 80px;
+  padding: 28px 0 64px;
 }
 
 /* Category tabs (Tabs, pill variant). */
@@ -45,7 +45,7 @@
   justify-items: start;
   gap: 16px;
   margin-bottom: 90px;
-  padding: 56px;
+  padding: 44px;
   border-radius: var(--radius);
   background: var(--brand);
   color: var(--cream);
@@ -158,7 +158,7 @@
 
 /* ---------- Product page ---------- */
 .pd {
-  padding: 28px 0 90px;
+  padding: 24px 0 72px;
 }
 
 .pd__crumbs ol {

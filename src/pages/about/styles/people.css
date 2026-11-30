@@ -2,7 +2,7 @@
 
 /* 9 People: drag strip */
 .about .people {
-  padding: 0 0 120px;
+  padding: 0 0 96px;
   overflow: hidden;
 }
 
@@ -48,7 +48,7 @@
 .about .ptrack {
   display: flex;
   gap: 20px;
-  padding: 0 max(40px, calc((100vw - 1440px) / 2 + 40px)) 10px;
+  padding: 0 max(40px, calc((100vw - var(--wrap-wide)) / 2 + 40px)) 10px;
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;
@@ -75,7 +75,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 400px;
+  height: 340px;
   overflow: hidden;
   border-radius: var(--radius);
   font-family: var(--mono);
@@ -104,7 +104,7 @@
 
 /* 10 Next: you may also like */
 .about .next {
-  padding: 0 0 100px;
+  padding: 0 0 80px;
 }
 
 .about .next .grid {

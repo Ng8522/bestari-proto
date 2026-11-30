@@ -51,7 +51,7 @@
 
 /* Commitment: copy and pillar chips beside the ring */
 .sus-commit {
-  padding: 110px 0 100px;
+  padding: 88px 0 80px;
 }
 
 .sus-commit__grid {
@@ -171,7 +171,7 @@
 .sus-pillar {
   position: relative;
   overflow: hidden;
-  padding: 100px 0;
+  padding: 80px 0;
   background: var(--tone-band);
   color: var(--tone-text);
 }
@@ -179,7 +179,7 @@
 .sus-pillar__pack {
   position: absolute;
   top: 56px;
-  right: max(40px, calc((100vw - 1280px) / 2 + 40px));
+  right: max(40px, calc((100vw - var(--wrap)) / 2 + 40px));
   width: clamp(120px, 12vw, 180px);
   transform: rotate(8deg);
   filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.3));
@@ -324,7 +324,7 @@
 
 /* Reports and contact */
 .sus-reports {
-  padding: 100px 0 110px;
+  padding: 80px 0 88px;
 }
 
 .sus-reports__grid {
