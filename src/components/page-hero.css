@@ -126,6 +126,22 @@
   margin-top: clamp(4px, 1vh, 12px);
 }
 
+/* Only the dish runs under the wave; the product packs are never covered. Each side's packs stand clear
+   of the wave's highest point on that side, measured from the hero's foot: the curve (SignatureWave.tsx)
+   peaks at 88% of the wave's height left of the plate and stays under 62% right of it. The gap clears
+   half the gold line too. Any bottom padding on the stack only lifts them further. */
+.pg-hero {
+  --pg-hero-pack-gap: 10px;
+}
+
+.pg-hero .scene__packs--left {
+  padding-bottom: calc(var(--wave-h) * 0.9 + var(--pg-hero-pack-gap));
+}
+
+.pg-hero .scene__packs--right {
+  padding-bottom: calc(var(--wave-h) * 0.62 + var(--pg-hero-pack-gap));
+}
+
 /* 5. Signature Wave. */
 .pg-hero .wave--page-hero {
   position: absolute;

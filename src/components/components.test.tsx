@@ -4,7 +4,7 @@ import { fireEvent, render, renderHook, screen, within } from '@testing-library/
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../App'
-import { COMPANY, FOOTER_COLUMNS, ROUTES } from '../content/site'
+import { COMPANY, FOOTER_COLUMNS, FOOTER_NAME, ROUTES, SOCIAL_LINKS } from '../content/site'
 import { useInView, usePrefersReducedMotion, useScrollReveal } from './motion'
 import { PageHero } from './PageHero'
 import { LetterReveal, Ph } from './text'
@@ -78,6 +78,22 @@ describe('SiteFooter', () => {
     })
     expect(within(footer).getByRole('link', { name: COMPANY.email.label })).toHaveAttribute('href', COMPANY.email.href)
     expect(within(footer).getByRole('img', { name: /HACCP/ })).toBeInTheDocument()
+  })
+
+  it('names the company in bold and links to Facebook, Instagram and YouTube in a new tab', () => {
+    renderAt(ROUTES.home)
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByText(FOOTER_NAME).tagName).toBe('STRONG')
+    expect(FOOTER_NAME).toBe('Bestari Food Malaysia')
+
+    const social = within(footer).getByRole('list', { name: 'Follow us' })
+    expect(SOCIAL_LINKS.map((link) => link.label)).toEqual(['Facebook', 'Instagram', 'YouTube'])
+    SOCIAL_LINKS.forEach((link) => {
+      const anchor = within(social).getByRole('link', { name: link.label })
+      expect(anchor).toHaveAttribute('href', link.href)
+      expect(anchor).toHaveAttribute('target', '_blank')
+      expect(anchor).toHaveAttribute('rel', 'noopener noreferrer')
+    })
   })
 })
 

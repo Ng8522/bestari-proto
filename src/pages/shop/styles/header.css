@@ -64,8 +64,9 @@
   flex: none;
 }
 
+/* The inner pages' logo size (theme.css's --nav-logo-h), so it steps down with their breakpoints too. */
 .shop .shop-nav__logo img {
-  height: 78px;
+  height: var(--nav-logo-h);
   width: auto;
 }
 

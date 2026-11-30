@@ -54,9 +54,12 @@
   transition: height 0.3s;
 }
 
+/* Once it shows (scrolled, or the menu open), the logo is the inner pages' size: theme.css's --nav-logo-h.
+   --hdr-logo-h above only sizes the hidden top-of-page logo, which brand.css's hero padding is built on. */
 .home .hdr.scrolled .logo img,
-.home .hdr.solid .logo img {
-  height: calc(var(--hdr-logo-h) - 8px);
+.home .hdr.solid .logo img,
+.home .hdr.open .logo img {
+  height: var(--nav-logo-h);
 }
 
 .home .hdr .menu {

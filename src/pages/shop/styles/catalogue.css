@@ -3,6 +3,8 @@
 /* ---------- Catalogue ---------- */
 .shop .cat-sec {
   padding: 60px 0 70px;
+  /* The fried chicken band links here; clear the sticky nav. */
+  scroll-margin-top: 84px;
 }
 
 .shop .cat-head {

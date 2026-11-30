@@ -51,7 +51,8 @@ describe('Shop page', () => {
     expect(document.title).toBe('Shop | Bestari Food Berhad')
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main')
-    expect(screen.getByRole('heading', { level: 1, name: 'Crispy, spicy, numbing. Sedap!' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Masak lebih mudah, lebih sedap.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Crispy, spicy, numbing. Sedap!' })).toBeInTheDocument()
 
     const util = screen.getByRole('navigation', { name: 'Bestari sites' })
     expect(within(util).getByRole('link', { name: 'bestarifood.com' })).toHaveAttribute('href', ROUTES.home)
@@ -86,6 +87,24 @@ describe('Shop page', () => {
 
     await user.click(within(pills).getByRole('button', { name: 'Dessert & snack' }))
     expect(productNames()).toEqual(['Instant Mashed Potatoes', 'Cucur', 'Custard'])
+  })
+
+  it('opens on the brand hero: logo, tagline, plates, and a link that filters the pantry to frying flour', async () => {
+    const { user } = renderShop()
+    const band = screen.getByRole('region', { name: 'Masak lebih mudah, lebih sedap.' })
+    expect(within(band).getByRole('img', { name: 'Bestari Food Berhad' })).toBeInTheDocument()
+    expect(within(band).getByRole('img', { name: 'Two plates of crispy fried chicken' })).toBeInTheDocument()
+    expect(within(band).getByRole('img', { name: 'mudah dan sedap!' })).toBeInTheDocument()
+
+    const link = within(band).getByRole('link', { name: /Shop frying flour/ })
+    expect(link).toHaveAttribute('href', '#pantry')
+    expect(document.getElementById('pantry')).toHaveClass('cat-sec')
+
+    await user.click(link)
+    const pills = screen.getByRole('group', { name: 'Filter by category' })
+    expect(within(pills).getByRole('button', { name: 'Frying flour' })).toHaveAttribute('aria-pressed', 'true')
+    expect(productNames()).toContain('Multipurpose Crispy Frying Flour Mix')
+    expect(productNames()).not.toContain(EGG)
   })
 
   it('sorts by the selected size price', async () => {

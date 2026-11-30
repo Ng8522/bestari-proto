@@ -2,7 +2,7 @@
    supporting message in spaced capitals between gold rules, then one big food or packaging image. The
    grounds are Warm Cream and Bestari Green, from the brand palette. */
 .home .band {
-  padding-block: clamp(72px, 9vw, 128px);
+  padding-block: clamp(44px, 5.5vw, 80px);
   text-align: center;
 }
 
@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 
 .home .band h2 {
@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: -8px;
+  margin-top: -6px;
   font-weight: 600;
   font-size: clamp(13px, 1.1vw, 15px);
   letter-spacing: 0.28em;
@@ -89,7 +89,7 @@
   width: 100%;
   max-width: 1120px;
   min-height: clamp(320px, 34vw, 470px);
-  margin-top: 24px;
+  margin-top: 8px;
   border-radius: var(--radius);
   background: var(--cream);
   box-shadow:
@@ -121,8 +121,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
-  padding: clamp(24px, 3.4vw, 48px);
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 36px);
   padding-bottom: calc(var(--wave-h) + 8px);
 }
 
@@ -175,7 +175,7 @@
 .home .spread {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
   width: 100%;
   overflow: hidden;
   border-radius: var(--radius);
@@ -190,7 +190,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% * 0.85 / 2.2);
+  left: calc(100% * 0.8 / 2.2);
   width: 48px;
   margin-left: -24px;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.07) 50%, rgba(0, 0, 0, 0) 100%);
@@ -202,7 +202,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  padding: clamp(28px, 3.6vw, 56px);
+  padding: clamp(22px, 2.6vw, 40px);
 }
 
 /* Left page: the kitchen, light at the top for the words, the table and the dish at the foot. */
@@ -339,11 +339,24 @@
 }
 
 .home .spread .lineup {
-  margin-top: 30px;
+  margin-top: 20px;
+}
+
+/* The home lineups size their packs from their own width (cqw in the heights set in bands.tsx), so a pack
+   is as tall as its column allows at any screen width without touching the next one. */
+.home .lineup {
+  container-type: inline-size;
+}
+
+/* Every pack in the spread is a square photo with a wide clear margin either side of the pouch, so it is
+   drawn wider than the shared lineup draws it: the pouch, not the photo, fills its column. */
+.home .spread .lineup__pack img {
+  width: 155%;
+  margin-inline: -27.5%;
 }
 
 .home .spread h4 {
-  margin-top: 34px;
+  margin-top: 22px;
   font-family: var(--serif);
   font-size: 20px;
   color: var(--bestari-green);
@@ -351,7 +364,7 @@
 
 .home .spread__page--right .btn {
   align-self: flex-start;
-  margin-top: 34px;
+  margin-top: 22px;
 }
 
 /* ---------- 04 Our Product Range ---------- */
@@ -362,7 +375,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-bottom: calc(clamp(48px, 6vw, 88px) + var(--wave-h));
+  padding-bottom: calc(clamp(28px, 3.5vw, 52px) + var(--wave-h));
 }
 
 .home .band__backdrop {
@@ -389,8 +402,9 @@
   );
 }
 
-/* "Our Product Range ———— Kitchen Essentials" */
-.home .range-title {
+/* "Our Product Range ———— Kitchen Essentials" on one line. .band is in the selector so it outweighs the
+   shared .home .band h2 size and 22ch cap, which would wrap it onto two lines. */
+.home .band .range-title {
   display: flex;
   align-items: center;
   gap: clamp(14px, 2vw, 28px);
@@ -410,7 +424,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  margin-top: 12px;
+  margin-top: 4px;
 }
 
 .home .range-group {
@@ -418,7 +432,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: clamp(22px, 3vw, 40px) clamp(10px, 1.6vw, 24px);
+  padding: clamp(16px, 2vw, 28px) clamp(10px, 1.6vw, 24px);
 }
 
 .home .range-group:nth-child(odd) {
@@ -430,23 +444,23 @@
 }
 
 .home .range-group h3 {
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(20px, 1.7vw, 24px);
   color: var(--bestari-green);
 }
 
 .home .range-group__ms {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   font-size: 14px;
   color: var(--ink-2);
 }
 
 .home .range-group .lineup {
   width: 100%;
-  max-width: 600px;
+  max-width: calc(var(--lineup-n) * 175px);
 }
 
 .home .range-group__go {
-  margin-top: 18px;
+  margin-top: 12px;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -461,7 +475,7 @@
 /* ---------- 05 Going public ---------- */
 .home .figures {
   width: 100%;
-  margin-top: 16px;
+  margin-top: 8px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
@@ -471,8 +485,8 @@
 .home .figures div {
   display: flex;
   flex-direction: column-reverse;
-  gap: 8px;
-  padding-top: 20px;
+  gap: 6px;
+  padding-top: 14px;
   border-top: 1.5px solid rgba(205, 157, 83, 0.55);
 }
 
@@ -498,9 +512,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* minmax(0, …) so a lineup that scrolls sideways on a phone cannot widen the column. */
   .home .spread,
   .home .range-groups {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home .spread::after {
@@ -552,7 +567,7 @@
     margin-bottom: calc(var(--wave-h) * 0.4);
   }
 
-  .home .range-title {
+  .home .band .range-title {
     flex-direction: column;
     gap: 8px;
   }
@@ -571,6 +586,54 @@
   .home .spread h3,
   .home .spread__lead {
     margin-right: 88px;
+  }
+
+  /* A row of four or five packs would shrink to thumbnails across a phone, so each lineup keeps its packs
+     a readable size and scrolls sideways, running out to the card's (or the screen's) edges. */
+  .home .lineup {
+    --lineup-bleed: 28px;
+    grid-template-columns: repeat(var(--lineup-n), minmax(116px, 1fr));
+    width: calc(100% + 2 * var(--lineup-bleed));
+    max-width: none;
+    margin-inline: calc(-1 * var(--lineup-bleed));
+    padding: 0 var(--lineup-bleed) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--lineup-bleed);
+    /* A slim green bar under the row shows it scrolls, and can be dragged with a mouse. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--bestari-green) rgba(205, 157, 83, 0.25);
+  }
+
+  .home .range-group .lineup {
+    --lineup-bleed: 30px;
+    width: calc(100% + 2 * var(--lineup-bleed));
+    max-width: none;
+  }
+
+  /* The same bar for browsers that only read the -webkit- scrollbar styles. */
+  .home .lineup::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .home .lineup::-webkit-scrollbar-track {
+    margin-inline: var(--lineup-bleed);
+    border-radius: 999px;
+    background: rgba(205, 157, 83, 0.25);
+  }
+
+  .home .lineup::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--bestari-green);
+  }
+
+  .home .lineup__pack {
+    scroll-snap-align: start;
+  }
+
+  .home .lineup__pack img {
+    height: 132px;
   }
 }
 

@@ -6,9 +6,10 @@ import { itemCount, productLine, type NewCartItem } from './cart'
 import { Bundles } from './Bundles'
 import { CartDrawer } from './CartDrawer'
 import { Catalogue } from './Catalogue'
-import { HERO_PROMO, PRODUCTS } from './data'
+import { HERO_PROMO, PRODUCTS, type CategoryFilter } from './data'
 import { BADGE_POP_MS, useCart, useTimedFlag, useToast } from './hooks'
-import { PromoHero } from './PromoHero'
+import { BrandHero } from './BrandHero'
+import { PromoRow } from './PromoRow'
 import { ShopFooter } from './ShopFooter'
 import { ShopNav, UtilityBar } from './ShopHeader'
 import { TradeBand } from './TradeBand'
@@ -16,6 +17,7 @@ import './shop.css'
 
 const CHECKOUT_MESSAGE = 'Checkout is coming soon'
 const SIGN_IN_MESSAGE = 'Sign in is coming soon'
+const PANTRY_ID = 'pantry'
 
 function promoLine(): NewCartItem | undefined {
   const product = PRODUCTS.find((item) => item.id === HERO_PROMO.productId)
@@ -51,6 +53,8 @@ export function ShopPage() {
   useDocumentTitle('Shop')
   const { cart, changeQty, handleAdd, handleAddPromo, isBadgePopping, toast } = useShopCart()
   const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<CategoryFilter>('All')
+  const showFryingFlour = useCallback(() => setCategory('Frying flour'), [])
   const [isCartOpen, setCartOpen] = useState(false)
   const cartButtonRef = useRef<HTMLButtonElement>(null)
   const drawerId = useId()
@@ -78,8 +82,15 @@ export function ShopPage() {
         cartDrawerId={drawerId}
       />
       <main id="main">
-        <PromoHero onAddPromo={handleAddPromo} />
-        <Catalogue query={query} onAdd={handleAdd} />
+        <BrandHero pantryHref={`#${PANTRY_ID}`} bundlesHref="#bundles" onShopFlour={showFryingFlour} />
+        <PromoRow onAddPromo={handleAddPromo} />
+        <Catalogue
+          id={PANTRY_ID}
+          query={query}
+          category={category}
+          onCategoryChange={setCategory}
+          onAdd={handleAdd}
+        />
         <Bundles onAdd={handleAdd} />
         <TradeBand />
       </main>

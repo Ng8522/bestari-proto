@@ -90,9 +90,9 @@ export function FeatureSpread() {
                 <span key={line}>{line}</span>
               ))}
             </p>
-            <PackLineup packs={lineupPacks(spread.productSlug, spread.packs)} height="clamp(170px, 18vw, 260px)" />
+            <PackLineup packs={lineupPacks(spread.productSlug, spread.packs)} height="min(290px, 29cqw)" />
             <h4>Also available in box pack</h4>
-            <PackLineup packs={lineupPacks(spread.productSlug, spread.boxPacks)} height="clamp(130px, 13vw, 190px)" />
+            <PackLineup packs={lineupPacks(spread.productSlug, spread.boxPacks)} height="min(200px, 26cqw)" />
             <SmartLink className="btn btn-brand" href={productPath(spread.productSlug)}>
               See every pack <span className="arr" aria-hidden="true">→</span>
             </SmartLink>
@@ -106,13 +106,14 @@ export function FeatureSpread() {
 /**
  * 04 Our Product Range, laid out like the guideline's range pages: "Our Product Range —— Kitchen
  * Essentials" over the kitchen table, then each range with its Malay name and its packs standing in a row,
- * their names under them and their sizes in green pills. The Signature Wave after it runs over the table.
+ * their names under them and their sizes in green pills, two ranges to a row. The Signature Wave after it
+ * runs over the table.
  */
 export function ProductRanges() {
   return (
     <section className="band band--light band--kitchen" id="products" aria-labelledby="ranges-title">
       <img className="band__backdrop" src={KITCHEN_BACKDROP.src} alt="" width={1600} height={900} loading="lazy" />
-      <div className="wrap">
+      <div className="wrap wrap--wide">
         <h2 id="ranges-title" className="range-title">
           <span>Our Product Range</span>
           <span className="range-title__rule" aria-hidden="true" />
@@ -129,7 +130,7 @@ export function ProductRanges() {
               </p>
               <PackLineup
                 packs={group.packs.flatMap((pack) => lineupPacks(pack.slug, [{ id: pack.packId, name: pack.name, size: pack.size }]))}
-                height="clamp(130px, 14vw, 210px)"
+                height="min(200px, calc(115cqw / var(--lineup-n)))"
               />
               <SmartLink className="range-group__go" href={group.href}>
                 See all {group.label} <span aria-hidden="true">→</span>

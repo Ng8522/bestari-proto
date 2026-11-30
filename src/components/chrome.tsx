@@ -4,7 +4,21 @@ import { BrandValues } from './BrandValues'
 import { NavDropdown } from './NavDropdown'
 import { SignatureWave } from './SignatureWave'
 import { SmartLink } from './routing'
-import { asset, CERT_STRIP, COMPANY, FOOTER_COLUMNS, LEGAL, LOGO, LOGO_SIZE, MAIN_NAV, SHOP_CTA, TAGLINE } from '../content/site'
+import { SocialIcons } from './SocialIcons'
+import {
+  asset,
+  CERT_STRIP,
+  COMPANY,
+  FOOTER_COLUMNS,
+  FOOTER_NAME,
+  LEGAL,
+  LOGO,
+  LOGO_SIZE,
+  MAIN_NAV,
+  SHOP_CTA,
+  SOCIAL_LINKS,
+  TAGLINE,
+} from '../content/site'
 
 /** The tagline lettering in Warm Cream, for the green footer. */
 const TAGLINE_CREAM = asset('brand/tagline-cream.png')
@@ -119,13 +133,14 @@ export function SiteFooter() {
         <div className="foot__grid">
           <div>
             <p className="foot__address">
-              {COMPANY.name}
+              <strong className="foot__name">{FOOTER_NAME}</strong>
               <br />
               {COMPANY.addressLines.join(' ')}
               <br />
               <a href={COMPANY.phone.href}>{COMPANY.phone.label}</a> ·{' '}
               <a href={COMPANY.email.href}>{COMPANY.email.label}</a>
             </p>
+            <SocialIcons className="foot__social" links={SOCIAL_LINKS} label="Follow us" />
             <div className="foot__certs">
               <img src={CERT_STRIP.src} alt={CERT_STRIP.alt} loading="lazy" />
             </div>

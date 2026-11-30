@@ -453,7 +453,7 @@ p {
     radial-gradient(60% 34% at 50% 38%, rgba(46, 112, 91, 0.85) 0%, rgba(46, 112, 91, 0) 100%),
     var(--bestari-green);
   color: var(--bestari-cream);
-  padding: 40px 0 26px;
+  padding: 32px 0 20px;
   font-size: var(--fs-sans-sm);
 }
 
@@ -461,9 +461,9 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding-bottom: 44px;
-  margin-bottom: 44px;
+  gap: 10px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
   border-bottom: 1px solid rgba(243, 220, 154, 0.3);
   text-align: center;
 }
@@ -504,7 +504,7 @@ p {
 .foot__grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  gap: 40px;
+  gap: 24px 32px;
 }
 
 .foot__heading {
@@ -513,14 +513,14 @@ p {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bestari-gold-light);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   font-weight: 600;
 }
 
 .foot__links {
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .foot a:hover {
@@ -532,11 +532,46 @@ p {
   font-size: var(--fs-sans-sm);
 }
 
+.foot__name {
+  font-weight: 700;
+  font-size: var(--fs-sans-md);
+  color: var(--bestari-gold-light);
+}
+
+/* Facebook, Instagram, YouTube: cream glyphs in gold-ringed circles, filling gold on hover. */
+.foot__social {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.foot__social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 220, 154, 0.5);
+  color: var(--bestari-cream);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.foot__social a:hover,
+.foot__social a:focus-visible {
+  background: var(--bestari-gold-light);
+  border-color: var(--bestari-gold-light);
+  color: var(--bestari-green);
+}
+
 .foot__certs {
   background: #fff;
   border-radius: var(--radius);
   padding: 14px 18px;
-  margin-top: 22px;
+  margin-top: 16px;
   max-width: 420px;
 }
 
@@ -554,8 +589,8 @@ p {
 
 .foot__bottom {
   border-top: 1px solid rgba(243, 220, 154, 0.3);
-  margin-top: 40px;
-  padding-top: 24px;
+  margin-top: 28px;
+  padding-top: 18px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
@@ -681,9 +716,14 @@ p {
   }
 }
 
+/* Phones: the address takes the full row; the short link lists sit two per row under it. */
 @media (max-width: 560px) {
   .foot__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foot__grid > :first-child {
+    grid-column: 1 / -1;
   }
 }
 

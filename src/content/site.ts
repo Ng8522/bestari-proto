@@ -38,7 +38,11 @@ export const LOGO_SIZE = { width: 289, height: 147 } as const
 /** The guideline's own "mudah dan sedap!" lettering, lifted from the PDF and coloured Bestari Green (555 × 105). */
 export const TAGLINE: ImageAsset = { src: asset('brand/tagline-green.png'), alt: 'mudah dan sedap!' }
 
-/** The guideline's soft-focus kitchen: a wooden table in warm daylight, resized up to fill a hero (1600 × 900). */
+/**
+ * The guideline's soft-focus kitchen: a wooden table in warm daylight. The guideline only holds a ~345px
+ * thumbnail, so this is a Real-ESRGAN x4plus upscale of it (1920 × 1080): the table, tray and edges are
+ * crisp; the wall and plant are out of focus in the original shot.
+ */
 export const KITCHEN_BACKDROP: ImageAsset = { src: asset('brand/kitchen-backdrop.jpg'), alt: '' }
 
 /**
@@ -138,6 +142,22 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Bulk / F&B', href: `${ROUTES.shop}#trade` },
     ],
   },
+]
+
+/** The company name shown in bold above the footer address (COMPANY.name stays the legal name used on the IR pages). */
+export const FOOTER_NAME = 'Bestari Food Malaysia'
+
+export type SocialPlatform = 'facebook' | 'instagram' | 'youtube'
+
+export interface SocialLink extends LinkItem {
+  platform: SocialPlatform
+}
+
+/** Footer social icons. Placeholder URLs: swap in the brand's real page links when they are confirmed. */
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
+  { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
+  { platform: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/' },
 ]
 
 export const LEGAL = {

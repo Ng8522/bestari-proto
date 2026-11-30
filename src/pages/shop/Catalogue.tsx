@@ -5,7 +5,11 @@ import { CATEGORY_FILTERS, PRODUCTS, type CategoryFilter } from './data'
 import { ProductCard } from './ProductCard'
 
 interface CatalogueProps {
+  /** The section's id, so other bands can link to the pantry. */
+  id: string
   query: string
+  category: CategoryFilter
+  onCategoryChange: (category: CategoryFilter) => void
   onAdd: (item: NewCartItem) => void
 }
 
@@ -61,8 +65,7 @@ function SortSelect({ value, onChange }: SortSelectProps) {
 }
 
 /** "The Bestari pantry": category pills, sort, live search results and product cards. */
-export function Catalogue({ query, onAdd }: CatalogueProps) {
-  const [category, setCategory] = useState<CategoryFilter>('All')
+export function Catalogue({ id, query, category, onCategoryChange, onAdd }: CatalogueProps) {
   const [sort, setSort] = useState<SortOrder>('pop')
   const [selection, setSelection] = useState<VariantSelection>({})
   const headingId = useId()
@@ -77,7 +80,7 @@ export function Catalogue({ query, onAdd }: CatalogueProps) {
   )
 
   return (
-    <section className="cat-sec" aria-labelledby={headingId}>
+    <section className="cat-sec" id={id} aria-labelledby={headingId}>
       <div className="wrap">
         <div className="cat-head">
           <div>
@@ -88,7 +91,7 @@ export function Catalogue({ query, onAdd }: CatalogueProps) {
           </div>
           <SortSelect value={sort} onChange={setSort} />
         </div>
-        <FilterPills active={category} onChange={setCategory} />
+        <FilterPills active={category} onChange={onCategoryChange} />
         <p className="visually-hidden" aria-live="polite">
           {products.length} {products.length === 1 ? 'product' : 'products'} shown
         </p>
