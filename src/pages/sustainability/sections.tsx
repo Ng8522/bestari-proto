@@ -1,6 +1,6 @@
 import { DishScene } from '../../components/catalogue'
 import { PageHero } from '../../components/PageHero'
-import { COMMITMENT, CONTACT, HERO, PILLARS, REPORTS, REPORTS_SECTION, type SustainabilityReport } from './data'
+import { COMMITMENT, CONTACT, HERO, PILLARS_SECTION, REPORTS, REPORTS_SECTION, type SustainabilityReport } from './data'
 import { PillarRing } from './PillarRing'
 
 /**
@@ -28,7 +28,7 @@ export function HeroSection() {
           <a className="btn btn-brand" href={`#${REPORTS_SECTION.id}`}>
             Our sustainability reporting <span className="arr" aria-hidden="true">↓</span>
           </a>
-          <a className="btn btn-outline" href={`#${PILLARS[0].id}`}>
+          <a className="btn btn-outline" href={`#${PILLARS_SECTION.id}`}>
             Explore our pillars
           </a>
         </div>
@@ -37,7 +37,7 @@ export function HeroSection() {
   )
 }
 
-/** Commitment copy and pillar links, beside the ring diagram. */
+/** Commitment copy beside the ring diagram; the pillar tabs follow straight after. */
 export function CommitmentSection() {
   return (
     <section className="sus-commit" aria-labelledby="sus-commit-title">
@@ -51,21 +51,6 @@ export function CommitmentSection() {
               {paragraph}
             </p>
           ))}
-          <nav aria-label="Sustainability pillars">
-            <ol className="sus-commit__pillars">
-              {PILLARS.map((pillar) => (
-                <li key={pillar.id} className="reveal">
-                  <a className={`sus-chip sus-tone--${pillar.tone}`} href={`#${pillar.id}`}>
-                    <span className="sus-chip__num">{pillar.number}</span>
-                    {pillar.short}
-                    <span className="arr" aria-hidden="true">
-                      →
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
         </div>
         <div className="sus-commit__ring reveal">
           <PillarRing />

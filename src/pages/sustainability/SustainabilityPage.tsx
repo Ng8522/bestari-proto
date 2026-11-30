@@ -1,8 +1,7 @@
 import { useRef } from 'react'
 import { useScrollReveal } from '../../components/motion'
 import { useDocumentTitle } from '../../components/routing'
-import { PILLARS } from './data'
-import { PillarSection } from './PillarSection'
+import { PillarTabs } from './PillarTabs'
 import { CommitmentSection, HeroSection, ReportsSection } from './sections'
 import './sustainability.css'
 
@@ -16,9 +15,7 @@ export function SustainabilityPage() {
     <div className="sus" ref={rootRef}>
       <HeroSection />
       <CommitmentSection />
-      {PILLARS.map((pillar) => (
-        <PillarSection key={pillar.id} pillar={pillar} />
-      ))}
+      <PillarTabs />
       <ReportsSection />
     </div>
   )

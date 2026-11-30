@@ -4,14 +4,14 @@ interface PillarSectionProps {
   pillar: Pillar
 }
 
-/** One coloured band per pillar: heading, story, three highlight cards, and the figures we report on. */
+/** One pillar's tab on the coloured band: heading, story, three highlight cards, and the figures we report on. */
 export function PillarSection({ pillar }: PillarSectionProps) {
   const titleId = `${pillar.id}-title`
 
   return (
     <section id={pillar.id} className={`sus-pillar sus-tone--${pillar.tone}`} aria-labelledby={titleId}>
       {pillar.image && <img className="sus-pillar__pack" src={pillar.image.src} alt={pillar.image.alt} loading="lazy" />}
-      <div className="wrap">
+      <div>
         <p className="sus-pillar__eyebrow reveal">
           <span className="sus-pillar__num">{pillar.number}</span> {pillar.area}
         </p>

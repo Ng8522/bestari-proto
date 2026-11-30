@@ -39,7 +39,7 @@ export interface PillarStat {
 }
 
 export interface Pillar {
-  /** Section anchor, e.g. "/sustainability#food-safety". */
+  /** Tab id, and the id of the pillar's section inside that tab. */
   id: string
   number: string
   /** Bursa reporting area, shown as the eyebrow. */
@@ -54,6 +54,12 @@ export interface Pillar {
   image?: ImageAsset
   tone: PillarTone
 }
+
+/** The band holding the pillar tabs; the hero's "Explore our pillars" jumps here. */
+export const PILLARS_SECTION = {
+  id: 'pillars',
+  title: 'Our five pillars',
+} as const
 
 export const PILLARS: readonly Pillar[] = [
   {

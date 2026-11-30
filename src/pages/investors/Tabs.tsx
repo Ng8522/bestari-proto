@@ -11,7 +11,8 @@ const KEY_STEPS: Record<string, (index: number, count: number) => number> = {
 
 export interface TabItem<T extends string> {
   id: T
-  label: string
+  /** Usually text; can hold markup such as a numbered badge (mark decorative parts aria-hidden). */
+  label: ReactNode
   content: ReactNode
 }
 

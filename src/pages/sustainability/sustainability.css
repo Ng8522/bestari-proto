@@ -49,9 +49,9 @@
   scroll-margin-top: var(--nav-h);
 }
 
-/* Commitment: copy and pillar chips beside the ring */
+/* Commitment: copy beside the ring */
 .sus-commit {
-  padding: 88px 0 80px;
+  padding: 72px 0 64px;
 }
 
 .sus-commit__grid {
@@ -72,55 +72,6 @@
   margin-bottom: 14px;
   font-size: var(--fs-sans-lg);
   color: var(--ink-2);
-}
-
-.sus-commit__pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
-  list-style: none;
-}
-
-.sus-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 46px;
-  padding: 0 18px 0 7px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font-weight: 700;
-  font-size: var(--fs-sans-sm);
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.sus-chip:hover {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-
-.sus-chip__num {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--tone-accent);
-  color: var(--tone-accent-text);
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-mono-sm);
-  font-weight: 700;
-}
-
-.sus-chip .arr {
-  transition: transform 0.2s;
-}
-
-.sus-chip:hover .arr {
-  transform: translateX(3px);
 }
 
 .sus-commit__ring.reveal {
@@ -167,19 +118,87 @@
   font-size: var(--fs-serif-lg);
 }
 
-/* Pillar bands */
-.sus-pillar {
-  position: relative;
+/* Pillar tabs: one band in the open pillar's colour, the pillar chips on top, the open pillar below. */
+.sus-pillars {
   overflow: hidden;
-  padding: 80px 0;
+  padding: 48px 0 64px;
   background: var(--tone-band);
   color: var(--tone-text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* The chips (Tabs, pill variant): see-through on the band, solid white for the open pillar. */
+.sus-pillars .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.sus-pillars .tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px 0 7px;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #fff 12%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-sans-sm);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sus-pillars .tabs button:hover {
+  border-color: currentColor;
+  transform: translateY(-2px);
+}
+
+.sus-pillars .tabs button[aria-selected='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+.sus-pillars .tabs button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sus-pillars .tab-panel:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+/* Each chip's number, in its pillar's ring colour. */
+.sus-tab__num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  color: var(--tone-accent-text);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-mono-sm);
+  font-weight: 700;
+}
+
+.sus-pillar {
+  position: relative;
 }
 
 .sus-pillar__pack {
   position: absolute;
-  top: 56px;
-  right: max(40px, calc((100vw - var(--wrap)) / 2 + 40px));
+  top: -12px;
+  right: 0;
   width: clamp(120px, 12vw, 180px);
   transform: rotate(8deg);
   filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.3));
@@ -209,7 +228,7 @@
 
 .sus-pillar__title {
   max-width: 16ch;
-  margin: 18px 0 44px;
+  margin: 14px 0 32px;
   font-size: var(--fs-serif-xl);
 }
 
@@ -265,7 +284,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 0 32px;
-  margin-top: 56px;
+  margin-top: 40px;
   border-top: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
   list-style: none;
 }
@@ -324,7 +343,7 @@
 
 /* Reports and contact */
 .sus-reports {
-  padding: 80px 0 88px;
+  padding: 64px 0 72px;
 }
 
 .sus-reports__grid {
@@ -414,8 +433,8 @@ a.sus-report:hover {
   align-items: center;
   justify-content: space-between;
   gap: 20px 40px;
-  margin-top: 64px;
-  padding: 36px 40px;
+  margin-top: 44px;
+  padding: 32px 40px;
   border-radius: var(--radius);
   background: var(--saffron-soft);
 }
@@ -439,9 +458,16 @@ a.sus-report:hover {
   }
 
   .sus-commit,
-  .sus-pillar,
   .sus-reports {
-    padding: 72px 0;
+    padding: 56px 0;
+  }
+
+  .sus-pillars {
+    padding: 36px 0 56px;
+  }
+
+  .sus-pillars .tabs {
+    margin-bottom: 32px;
   }
 
   .sus-commit__ring {
@@ -467,6 +493,27 @@ a.sus-report:hover {
 }
 
 @media (max-width: 560px) {
+  .sus-commit__ring {
+    width: min(100%, 300px);
+  }
+
+  /* Compact chips, so all five pillars fit in three rows on a phone. */
+  .sus-pillars .tabs {
+    gap: 8px;
+  }
+
+  .sus-pillars .tabs button {
+    gap: 7px;
+    height: 40px;
+    padding: 0 13px 0 5px;
+    font-size: 13px;
+  }
+
+  .sus-tab__num {
+    width: 28px;
+    height: 28px;
+  }
+
   .sus-report {
     grid-template-columns: 1fr;
   }
