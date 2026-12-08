@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
   categoryLabel,
+  categoryPath,
+  choiceCount,
   coverPhoto,
   findProductLine,
   formatBarcode,
   linesInCategory,
   missingSpecs,
   moreProducts,
-  packCount,
   packPhoto,
   productPath,
   specRows,
@@ -59,8 +60,9 @@ describe('catalogue lookups', () => {
   })
 
   it('names categories', () => {
-    expect(categoryLabel('frying')).toBe('Frying flours & batters')
-    expect(categoryLabel('pantry')).toBe('Pantry staples')
+    expect(categoryLabel('coating')).toBe('Coatings & batters')
+    expect(categoryLabel('ingredients')).toBe('Food ingredients')
+    expect(categoryPath('coating')).toBe('/products#products-tab-coating')
   })
 
   it('suggests the same category first, never the product itself, up to the limit', () => {
@@ -68,13 +70,15 @@ describe('catalogue lookups', () => {
     const more = moreProducts(custard, 4)
     expect(more).toHaveLength(4)
     expect(more.map((line) => line.slug)).not.toContain('custard')
-    expect(more[0].category).toBe('dessert')
-    expect(more.slice(1).every((line) => line.category !== 'dessert')).toBe(true)
+    expect(more.map((line) => line.category === 'instant')).toEqual([true, true, false, false])
   })
 
-  it('counts packs', () => {
-    expect(packCount(1)).toBe('1 pack')
-    expect(packCount(12)).toBe('12 packs')
+  it('counts what there is to choose, named for the product', () => {
+    expect(choiceCount(lineOf('crispy-frying-flour-mix'))).toBe('12 options')
+    expect(choiceCount(lineOf('golden-salted-egg'))).toBe('2 sizes')
+    expect(choiceCount(lineOf('custard'))).toBe('2 flavours')
+    const [first] = lineOf('custard').packs
+    expect(choiceCount({ ...lineOf('custard'), packs: [first] })).toBe('1 flavour')
   })
 })
 

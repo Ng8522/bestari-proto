@@ -164,7 +164,8 @@
 }
 
 /* ---------- What follows a hero: the lead paragraph and the buttons it used to hold ---------- */
-.page-lead {
+.wrap.page-lead {
+  /* Both classes: theme.css loads last, and its .wrap would reset this padding. */
   display: grid;
   justify-items: center;
   gap: 22px;

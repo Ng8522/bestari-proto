@@ -35,8 +35,9 @@ export function AppRoutes() {
             <Route path=":section" element={<IrSectionIndex />} />
             <Route path=":section/:page" element={<IrSubPage />} />
           </Route>
-          <Route path={ROUTES.onsiteOutlets} element={<WhereToBuyPage />} />
-          <Route path={ROUTES.legacyWhereToBuy} element={<Navigate to={ROUTES.onsiteOutlets} replace />} />
+          <Route path={ROUTES.distributors} element={<WhereToBuyPage />} />
+          <Route path={ROUTES.legacyWhereToBuy} element={<Navigate to={ROUTES.distributors} replace />} />
+          <Route path={ROUTES.legacyOnsiteOutlets} element={<Navigate to={ROUTES.distributors} replace />} />
           <Route path={ROUTES.sustainability} element={<SustainabilityPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

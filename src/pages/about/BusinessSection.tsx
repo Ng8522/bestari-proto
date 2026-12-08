@@ -16,7 +16,13 @@ function Panel({ panel, isActive, onActivate }: PanelProps) {
   const bodyId = `biz-panel-${panel.id}`
   return (
     <div className={isActive ? 'pn on' : 'pn'} style={{ background: panel.background }} onMouseEnter={onActivate}>
-      {panel.image ? <img src={asset(panel.image)} alt="" /> : null}
+      {panel.images ? (
+        <div className="pn__packs">
+          {panel.images.map((file) => (
+            <img key={file} src={asset(file)} alt="" />
+          ))}
+        </div>
+      ) : null}
       {panel.photoPlaceholder ? (
         <div className="ph-i" aria-hidden="true">
           {panel.photoPlaceholder}
@@ -35,7 +41,7 @@ function Panel({ panel, isActive, onActivate }: PanelProps) {
   )
 }
 
-/** 06 What we do: four panels; the active one grows to flex 2.6 and reveals its copy and image. */
+/** 06 What we do: four panels; the active one grows and reveals its copy and image. */
 export function BusinessSection() {
   const [activeId, setActiveId] = useState(BUSINESS_PANELS[0].id)
 

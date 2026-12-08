@@ -1,4 +1,4 @@
-/* Onsite Outlets. Scoped under .wtb; the hero is the shared PageHero. */
+/* Our distributors. Scoped under .wtb; the hero is the shared PageHero. */
 .wtb__list {
   padding: 28px 0 64px;
 }
@@ -11,6 +11,8 @@
 }
 
 .wtb__tab {
+  /* A link to one group scrolls to its tab: stop clear of the sticky header, with room for a row of tabs above. */
+  scroll-margin-top: calc(var(--nav-h) + 80px);
   display: inline-flex;
   align-items: center;
   gap: 10px;

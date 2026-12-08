@@ -49,12 +49,6 @@ function ValueIcon({ id }: { id: BrandValueId }) {
           <path d="M21.4 18.2a3.3 3.3 0 0 0-4.6-3" />
         </>
       )}
-      {id === 'easy' && (
-        <>
-          <circle cx="12" cy="12" r="8" />
-          <path d="M12 7.5V12l3 2" />
-        </>
-      )}
     </svg>
   )
 }

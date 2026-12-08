@@ -1,5 +1,23 @@
 /* About: 900px and 600px breakpoints, then reduced motion. Must stay last. */
 
+/* ≤1100px: the panels stack, as four side by side get too narrow for their titles. */
+@media (max-width: 1100px) {
+  .about .panels {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .about .pn {
+    flex: none;
+    min-height: 110px;
+  }
+
+  .about .pn.on {
+    flex: none;
+    min-height: 420px;
+  }
+}
+
 /* ≤900px: single column (the handoff's media query), plus fixes so nothing overflows. */
 @media (max-width: 900px) {
   .about .origin .grid,
@@ -7,19 +25,6 @@
   .about .hq .grid,
   .about .next .grid {
     grid-template-columns: 1fr;
-  }
-
-  .about .panels {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .about .pn {
-    min-height: 160px;
-  }
-
-  .about .pn.on {
-    min-height: 360px;
   }
 
   .about .yc {
@@ -37,21 +42,12 @@
     gap: 24px;
   }
 
-  .about .people .hd {
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-
   .about .rail {
     padding-left: 20px;
   }
 
   .about .rail__end {
     flex-basis: 20px;
-  }
-
-  .about .ptrack {
-    padding: 0 20px 10px;
   }
 }
 
@@ -93,10 +89,6 @@
   .about .ah .lr__ch {
     opacity: 1;
     transform: none;
-    animation: none;
-  }
-
-  .about .mq .t {
     animation: none;
   }
 }

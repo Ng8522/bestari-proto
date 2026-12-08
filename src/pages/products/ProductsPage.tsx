@@ -1,22 +1,22 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { useScrollReveal } from '../../components/motion'
 import { DishScene } from '../../components/catalogue'
 import { PageHero } from '../../components/PageHero'
-import { useDocumentTitle } from '../../components/routing'
+import { tabFromHash, useDocumentTitle } from '../../components/routing'
 import { Tabs, type TabItem } from '../investors/Tabs'
-import { linesInCategory } from './catalogue'
-import { PRODUCT_CATEGORIES, PRODUCT_LINES, type ProductCategoryId } from './data'
-import { BuyLinks, ProductGrid } from './parts'
+import { CATEGORY_TAB_PREFIX, linesInCategory } from './catalogue'
+import { BULK_CATEGORY, PRODUCT_CATEGORIES, PRODUCT_LINES, type ProductCategoryId } from './data'
+import { BulkPacks, BuyLinks, ProductGrid } from './parts'
 import './products.css'
 
-type RangeTab = 'all' | ProductCategoryId
+type RangeTab = 'all' | ProductCategoryId | typeof BULK_CATEGORY.id
 
 const HERO_TITLE_ID = 'products-hero-title'
 const RANGE_TITLE_ID = 'products-range-title'
 const BUY_TITLE_ID = 'products-buy-title'
-const PACK_TOTAL = PRODUCT_LINES.reduce((total, line) => total + line.packs.length, 0)
 
-/** One tab per category, after "All products", so the range stays one screen of cards instead of a long list. */
+/** One tab per category between "All products" and the bulk packs, so the range stays one screen of cards instead of a long list. */
 const RANGE_TABS: readonly TabItem<RangeTab>[] = [
   { id: 'all', label: 'All products', content: <ProductGrid lines={PRODUCT_LINES} /> },
   ...PRODUCT_CATEGORIES.map((category) => ({
@@ -24,13 +24,19 @@ const RANGE_TABS: readonly TabItem<RangeTab>[] = [
     label: category.label,
     content: <ProductGrid lines={linesInCategory(category.id)} />,
   })),
+  { ...BULK_CATEGORY, content: <BulkPacks /> },
 ]
+
+const RANGE_TAB_IDS = RANGE_TABS.map((tab) => tab.id)
 
 /** Products: the whole Bestari range by category; each card opens the product's page with every pack's details. */
 export function ProductsPage() {
   useDocumentTitle('Products')
   const rootRef = useRef<HTMLDivElement>(null)
   useScrollReveal(rootRef)
+  // A link can open the page on one category (categoryPath).
+  const { hash } = useLocation()
+  const [activeTab, setActiveTab] = useState<RangeTab>(() => tabFromHash(hash, CATEGORY_TAB_PREFIX, RANGE_TAB_IDS) ?? 'all')
 
   return (
     <div className="prod" ref={rootRef}>
@@ -46,26 +52,20 @@ export function ProductsPage() {
           />
         }
       />
-      <div className="wrap page-lead">
-        <p className="page-lead__text reveal">
-          {PRODUCT_LINES.length} products in {PACK_TOTAL} packs: frying flours, seasonings, desserts and pantry staples.
-          Choose a product to see each pack’s barcode, shelf life and carton size.
-        </p>
-      </div>
 
       <section className="prod__range" aria-labelledby={RANGE_TITLE_ID}>
         <div className="wrap">
           <h2 id={RANGE_TITLE_ID} className="visually-hidden">
             Browse by category
           </h2>
-          <Tabs idPrefix="products" labelledBy={RANGE_TITLE_ID} tabs={RANGE_TABS} />
+          <Tabs idPrefix="products" labelledBy={RANGE_TITLE_ID} tabs={RANGE_TABS} activeId={activeTab} onActiveChange={setActiveTab} />
         </div>
       </section>
 
       <section className="wrap" aria-labelledby={BUY_TITLE_ID}>
         <div className="prod__cta reveal">
           <h2 id={BUY_TITLE_ID}>Where to buy</h2>
-          <p>Order online, or find a shop near you that stocks Bestari.</p>
+          <p>Order online, or contact the Bestari distributor for your area.</p>
           <BuyLinks />
         </div>
       </section>

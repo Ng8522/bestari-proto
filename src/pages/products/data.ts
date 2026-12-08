@@ -5,14 +5,21 @@
  */
 import { asset } from '../../content/site'
 
+/**
+ * Proposed names, to be confirmed by Bestari. "Food ingredients" holds what the About page and the prospectus
+ * count as ingredients: starches, spices, Himalayan rock salt and flavour enhancers.
+ */
 export const PRODUCT_CATEGORIES = [
-  { id: 'frying', label: 'Frying flours & batters' },
+  { id: 'coating', label: 'Coatings & batters' },
   { id: 'seasoning', label: 'Seasonings' },
-  { id: 'dessert', label: 'Desserts & sides' },
-  { id: 'pantry', label: 'Pantry staples' },
+  { id: 'instant', label: 'Instant mixes' },
+  { id: 'ingredients', label: 'Food ingredients' },
 ] as const
 
 export type ProductCategoryId = (typeof PRODUCT_CATEGORIES)[number]['id']
+
+/** The brown packs: a tab of their own after the categories (BulkPacks in parts.tsx), as their product list is still to come. */
+export const BULK_CATEGORY = { id: 'bulk', label: 'Bulk packs' } as const
 
 /** Trade details printed on the product pages. Any field still to be confirmed is left out. */
 export interface PackSpecs {
@@ -40,6 +47,8 @@ export interface Pack {
 export interface ProductLine {
   slug: string
   category: ProductCategoryId
+  /** What its packs differ by, shown as "2 sizes" or "2 flavours"; 'option' where they differ in flavour and size. */
+  choice: 'size' | 'flavour' | 'type' | 'option'
   name: string
   nameMs?: string
   nameZh: string
@@ -67,7 +76,8 @@ const MASH_SIZE = '2 × 55 g mash mix + 2 × 10 g gravy'
 export const PRODUCT_LINES: readonly ProductLine[] = [
   {
     slug: 'crispy-frying-flour-mix',
-    category: 'frying',
+    category: 'coating',
+    choice: 'option',
     name: 'Multipurpose Crispy Frying Flour Mix',
     nameMs: 'Campuran Tepung Goreng Rangup Serbaguna',
     nameZh: '多用途香脆炸粉',
@@ -89,7 +99,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'instant-curry-premix',
-    category: 'seasoning',
+    category: 'instant',
+    choice: 'type',
     name: 'Instant Curry Powder Premix',
     nameMs: 'Pracampur Serbuk Kari Segera',
     nameZh: '速煮咖喱粉料',
@@ -102,6 +113,7 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   {
     slug: 'golden-salted-egg',
     category: 'seasoning',
+    choice: 'size',
     name: 'Golden Salted Egg Seasoning',
     nameMs: 'Campuran Telur Masin Keemasan',
     nameZh: '金沙咸蛋粉',
@@ -113,7 +125,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'tempura',
-    category: 'frying',
+    category: 'coating',
+    choice: 'size',
     name: 'Tempura Flour',
     nameMs: 'Tepung Tempura',
     nameZh: '天妇罗粉',
@@ -127,6 +140,7 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   {
     slug: 'chicken-stock',
     category: 'seasoning',
+    choice: 'size',
     name: 'Chicken Stock',
     nameMs: 'Stok Ayam',
     nameZh: '鸡精调料粉',
@@ -139,6 +153,7 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   {
     slug: 'rasa-sedap',
     category: 'seasoning',
+    choice: 'size',
     name: 'Rasa Sedap All-in-One Seasoning',
     nameZh: '多用途全一调味料',
     tagline: 'All-in-one',
@@ -150,7 +165,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'banana-fritter-batter',
-    category: 'frying',
+    category: 'coating',
+    choice: 'size',
     name: 'Banana Fritter Batter',
     nameMs: 'Tepung Goreng Pisang',
     nameZh: '香脆炸香蕉粉',
@@ -162,7 +178,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'instant-mashed-potatoes',
-    category: 'dessert',
+    category: 'instant',
+    choice: 'flavour',
     name: 'Instant Mashed Potatoes',
     nameMs: 'Kentang Putar Segera',
     nameZh: '即食土豆马铃薯泥',
@@ -174,7 +191,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'cucur',
-    category: 'frying',
+    category: 'coating',
+    choice: 'flavour',
     name: 'Cucur Flour',
     nameMs: 'Tepung Cucur',
     nameZh: '马来炸糕',
@@ -186,7 +204,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'custard',
-    category: 'dessert',
+    category: 'instant',
+    choice: 'flavour',
     name: 'Custard Powder',
     nameMs: 'Tepung Kastard',
     nameZh: '吉士粉',
@@ -198,7 +217,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'starches',
-    category: 'pantry',
+    category: 'ingredients',
+    choice: 'type',
     name: 'Starches',
     nameMs: 'Tepung & Kanji',
     nameZh: '优质淀粉',
@@ -212,7 +232,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'spices',
-    category: 'pantry',
+    category: 'ingredients',
+    choice: 'option',
     name: 'Spices',
     nameMs: 'Rempah Ratus',
     nameZh: '优质香料',
@@ -229,7 +250,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'himalayan-rock-salt',
-    category: 'pantry',
+    category: 'ingredients',
+    choice: 'type',
     name: 'Iodised Himalayan Rock Salt',
     nameMs: 'Garam Himalaya Beriodida',
     nameZh: '喜马拉雅含碘岩盐',
@@ -241,7 +263,8 @@ export const PRODUCT_LINES: readonly ProductLine[] = [
   },
   {
     slug: 'msg',
-    category: 'seasoning',
+    category: 'ingredients',
+    choice: 'size',
     name: 'Flavour Enhancer MSG',
     nameMs: 'Penambah Perisa MSG',
     nameZh: '鲜增味精',

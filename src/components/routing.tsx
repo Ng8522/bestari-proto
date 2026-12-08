@@ -33,6 +33,11 @@ export function safeDecode(value: string): string {
   }
 }
 
+/** The tab a link's hash names by its element id ("#products-tab-seasoning" → "seasoning"), if it is one of `ids`. */
+export function tabFromHash<T extends string>(hash: string, tabIdPrefix: string, ids: readonly T[]): T | undefined {
+  return ids.find((id) => hash === `#${tabIdPrefix}${id}`)
+}
+
 /**
  * Router navigation keeps the old scroll position by default. Start each new page at the top,
  * or at the section named in the hash (e.g. "/#recipes" from another page).

@@ -2,38 +2,24 @@
 
 /* ---------- Products: category tabs, cards, where to buy ---------- */
 .prod__range {
-  padding: 28px 0 64px;
+  padding: clamp(36px, 4.4vw, 56px) 0 64px;
 }
 
-/* Category tabs (Tabs, pill variant). */
+/* The category tabs are styled in components/brand.css, shared with the home page. A link to one category
+   scrolls to its tab, so the tab stops clear of the sticky header. */
 .prod .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   margin-bottom: 26px;
 }
 
 .prod .tabs button {
-  height: 44px;
-  padding: 0 18px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font: inherit;
-  font-weight: 700;
-  font-size: var(--fs-sans-sm);
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
 }
 
-.prod .tabs button:hover {
-  border-color: var(--ink);
-}
-
-.prod .tabs button[aria-selected='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bestari-cream);
+/* The tabs wrap here (three rows on a phone): leave room for the rows above the one linked to. */
+@media (max-width: 900px) {
+  .prod .tabs button {
+    scroll-margin-top: calc(var(--nav-h) + 124px);
+  }
 }
 
 .prod .tab-panel {

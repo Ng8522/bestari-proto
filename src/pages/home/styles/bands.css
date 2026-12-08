@@ -1,4 +1,4 @@
-/* Home: sections 2 to 5 (bands.tsx). Each follows the guideline's layout structure: a centred headline, the
+/* Home: sections 2 to 4 (bands.tsx). Each follows the guideline's layout structure: a centred headline, the
    supporting message in spaced capitals between gold rules, then one big food or packaging image. The
    grounds are Warm Cream and Bestari Green, from the brand palette. */
 .home .band {
@@ -39,10 +39,6 @@
   width: clamp(28px, 5vw, 72px);
   height: 1.5px;
   background: var(--bestari-gold-grad);
-}
-
-.home .band--white {
-  background: var(--cream);
 }
 
 .home .band--light {
@@ -126,22 +122,19 @@
   padding-bottom: calc(var(--wave-h) + 8px);
 }
 
-.home .masak__lockup,
-.home .spread__lockup {
+.home .masak__lockup {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.home .masak__lockup img:first-child,
-.home .spread__lockup img:first-child {
+.home .masak__lockup img:first-child {
   width: auto;
   height: clamp(48px, 4.8vw, 68px);
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
 }
 
-.home .masak__lockup img:last-child,
-.home .spread__lockup img:last-child {
+.home .masak__lockup img:last-child {
   width: clamp(150px, 14vw, 200px);
   height: auto;
 }
@@ -171,203 +164,13 @@
   z-index: 2;
 }
 
-/* ---------- 03 The catalogue spread: "Fried Coating Range" ---------- */
-.home .spread {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-  width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: 0 30px 70px rgba(0, 98, 71, 0.16);
-  text-align: left;
-}
-
-/* The fold between the two pages. */
-.home .spread::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(100% * 0.8 / 2.2);
-  width: 48px;
-  margin-left: -24px;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.07) 50%, rgba(0, 0, 0, 0) 100%);
-  pointer-events: none;
-}
-
-.home .spread__page {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(22px, 2.6vw, 40px);
-}
-
-/* Left page: the kitchen, light at the top for the words, the table and the dish at the foot. */
-.home .spread__page--left {
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-.home .spread__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 35% 100%;
-}
-
-.home .spread__page--left::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(248, 244, 230, 0.95) 0%,
-    rgba(248, 244, 230, 0.88) 56%,
-    rgba(248, 244, 230, 0.2) 80%,
-    rgba(248, 244, 230, 0) 100%
-  );
-}
-
-.home .spread__kicker,
-.home .spread__product-kicker {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 18px;
-  color: var(--bestari-green-2);
-}
-
-.home .spread__kicker {
-  margin-top: 16px;
-}
-
-.home .spread h2 {
-  max-width: none;
-  margin-top: 2px;
-  font-size: clamp(32px, 3.4vw, 50px);
-  line-height: 1.02;
-}
-
-.home .spread__caps {
-  margin-top: 12px;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.home .spread__text {
-  max-width: 36ch;
-  margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-.home .spread .values {
-  justify-content: flex-start;
-  margin-top: 20px;
-}
-
-.home .spread .values li:first-child {
-  padding-left: 0;
-}
-
-.home .spread__dish {
-  width: 118%;
-  max-width: none;
-  height: auto;
-  margin: 8px 0 0 -8%;
-}
-
-/* Right page: the product, its five flavours and its box packs on white turning to cream. */
-.home .spread__page--right {
-  background: linear-gradient(180deg, #fff 0%, var(--bestari-cream) 100%);
-}
-
-.home .spread__product-kicker,
-.home .spread h3,
-.home .spread__lead {
-  margin-right: clamp(110px, 10vw, 140px);
-}
-
-.home .spread h3 {
-  margin-top: 4px;
-  font-size: clamp(24px, 2.4vw, 36px);
-  line-height: 1.08;
-  color: var(--bestari-green);
-}
-
-.home .spread__lead {
-  margin-top: 10px;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-/* "Same Great Taste Since 2004" in a gold ring, tilted like the catalogue's script stamp. */
-.home .spread__badge {
-  position: absolute;
-  top: clamp(24px, 3vw, 44px);
-  right: clamp(20px, 3vw, 44px);
-  display: grid;
-  place-content: center;
-  width: clamp(96px, 9vw, 124px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1.5px solid var(--bestari-gold);
-  box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(205, 157, 83, 0.5);
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: clamp(12px, 1vw, 14px);
-  line-height: 1.15;
-  text-align: center;
-  color: #8f6427;
-  transform: rotate(-8deg);
-}
-
-.home .spread__badge span {
-  display: block;
-}
-
-.home .spread .lineup {
-  margin-top: 20px;
-}
-
 /* The home lineups size their packs from their own width (cqw in the heights set in bands.tsx), so a pack
    is as tall as its column allows at any screen width without touching the next one. */
 .home .lineup {
   container-type: inline-size;
 }
 
-/* Every pack in the spread is a square photo with a wide clear margin either side of the pouch, so it is
-   drawn wider than the shared lineup draws it: the pouch, not the photo, fills its column. */
-.home .spread .lineup__pack img {
-  width: 155%;
-  margin-inline: -27.5%;
-}
-
-.home .spread h4 {
-  margin-top: 22px;
-  font-family: var(--serif);
-  font-size: 20px;
-  color: var(--bestari-green);
-}
-
-.home .spread__page--right .btn {
-  align-self: flex-start;
-  margin-top: 22px;
-}
-
-/* ---------- 04 Our Product Range ---------- */
+/* ---------- 03 Our Products ---------- */
 /* As in the guideline's range pages: the packs stand on the soft-focus kitchen table under a cream light
    that keeps the titles clear. The Signature Wave that follows (.wave--to-brand) is pulled up over the
    table's front edge, so the band leaves room for it. */
@@ -402,77 +205,43 @@
   );
 }
 
-/* "Our Product Range ———— Kitchen Essentials" on one line. .band is in the selector so it outweighs the
-   shared .home .band h2 size and 22ch cap, which would wrap it onto two lines. */
-.home .band .range-title {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-  width: 100%;
-  max-width: none;
-  font-size: clamp(26px, 2.9vw, 40px);
+.home .tabs {
+  justify-content: center;
+  margin-top: 6px;
 }
 
-.home .range-title__rule {
-  flex: 1;
-  min-width: 32px;
-  height: 1.5px;
-  background: var(--bestari-gold-grad);
-}
-
-.home .range-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.home .tab-panel {
   width: 100%;
-  margin-top: 4px;
+  border-radius: var(--radius);
 }
 
 .home .range-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: clamp(16px, 2vw, 28px) clamp(10px, 1.6vw, 24px);
-}
-
-.home .range-group:nth-child(odd) {
-  border-right: 1px solid rgba(205, 157, 83, 0.55);
-}
-
-.home .range-group:nth-child(n + 3) {
-  border-top: 1px solid rgba(205, 157, 83, 0.55);
-}
-
-.home .range-group h3 {
-  font-size: clamp(18px, 1.5vw, 21px);
-  color: var(--bestari-green);
+  gap: 12px;
 }
 
 .home .range-group__ms {
-  margin-bottom: 10px;
   font-size: 14px;
   color: var(--ink-2);
 }
 
 .home .range-group .lineup {
   width: 100%;
-  max-width: calc(var(--lineup-n) * 175px);
+  max-width: calc(var(--lineup-n) * 250px);
 }
 
-.home .range-group__go {
-  margin-top: 12px;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--bestari-green);
+.home .range-group .btn {
+  margin-top: 14px;
 }
 
-.home .range-group__go:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.home .bulk {
+  max-width: 1000px;
+  margin-inline: auto;
 }
 
-/* ---------- 05 Going public ---------- */
+/* ---------- 04 Going public ---------- */
 .home .figures {
   width: 100%;
   margin-top: 8px;
@@ -511,29 +280,6 @@
   .home .figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  /* minmax(0, …) so a lineup that scrolls sideways on a phone cannot widen the column. */
-  .home .spread,
-  .home .range-groups {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home .spread::after {
-    display: none;
-  }
-
-  .home .spread__dish {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .home .range-group:nth-child(odd) {
-    border-right: 0;
-  }
-
-  .home .range-group + .range-group {
-    border-top: 1px solid rgba(205, 157, 83, 0.55);
-  }
 }
 
 @media (max-width: 600px) {
@@ -567,31 +313,10 @@
     margin-bottom: calc(var(--wave-h) * 0.4);
   }
 
-  .home .band .range-title {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .home .range-title__rule {
-    flex: none;
-    width: 80px;
-  }
-
-  .home .spread__badge {
-    width: 84px;
-    font-size: 11px;
-  }
-
-  .home .spread__product-kicker,
-  .home .spread h3,
-  .home .spread__lead {
-    margin-right: 88px;
-  }
-
-  /* A row of four or five packs would shrink to thumbnails across a phone, so each lineup keeps its packs
-     a readable size and scrolls sideways, running out to the card's (or the screen's) edges. */
+  /* A row of three or four packs would shrink to thumbnails across a phone, so each lineup keeps its packs
+     a readable size and scrolls sideways, running out to the screen's edges. */
   .home .lineup {
-    --lineup-bleed: 28px;
+    --lineup-bleed: 20px;
     grid-template-columns: repeat(var(--lineup-n), minmax(116px, 1fr));
     width: calc(100% + 2 * var(--lineup-bleed));
     max-width: none;
@@ -607,7 +332,6 @@
   }
 
   .home .range-group .lineup {
-    --lineup-bleed: 30px;
     width: calc(100% + 2 * var(--lineup-bleed));
     max-width: none;
   }

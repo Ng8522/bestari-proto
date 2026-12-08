@@ -461,48 +461,41 @@ p {
   font-size: var(--fs-sans-sm);
 }
 
+/* One line: the logo and the "mudah dan sedap!" lettering on the left, the brand line on the right. */
 .foot__brand {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding-bottom: 28px;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-bottom: 24px;
   margin-bottom: 28px;
   border-bottom: 1px solid rgba(243, 220, 154, 0.3);
-  text-align: center;
+}
+
+.foot__lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
 }
 
 .foot__logo {
   width: auto;
-  height: clamp(64px, 6.8vw, 88px);
+  height: clamp(60px, 6.4vw, 84px);
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
 }
 
 .foot__tagline {
-  width: clamp(180px, 18vw, 250px);
+  width: clamp(150px, 16vw, 220px);
   height: auto;
-  margin-top: -8px;
 }
 
-/* "GOOD FOOD BRINGS PEOPLE TOGETHER" in spaced capitals between gold rules. */
-.foot__support {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 8px;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-
-.foot__support::before,
-.foot__support::after {
-  content: '';
-  flex: none;
-  width: 40px;
-  height: 1.5px;
-  background: var(--bestari-gold-grad);
+.foot__line {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.2;
+  color: var(--bestari-gold-light);
 }
 
 .foot__grid {
@@ -571,24 +564,25 @@ p {
   color: var(--bestari-green);
 }
 
+/* The certification marks (CertMarks) on their own row, beside their heading. */
 .foot__certs {
-  background: #fff;
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  margin-top: 16px;
-  max-width: 420px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(243, 220, 154, 0.3);
 }
 
-@media (max-width: 600px) {
-  .foot__support {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-  }
+.foot__certs .foot__heading {
+  margin-bottom: 0;
+}
 
-  .foot__support::before,
-  .foot__support::after {
-    width: 20px;
-  }
+/* Room for all five marks on one row. */
+.foot__certs .certs {
+  flex: 0 1 720px;
 }
 
 .foot__bottom {
@@ -722,6 +716,15 @@ p {
 
 /* Phones: the address takes the full row; the short link lists sit two per row under it. */
 @media (max-width: 560px) {
+  .foot__brand {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .foot__certs .certs {
+    width: 100%;
+  }
+
   .foot__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -13,17 +13,19 @@
   min-height: 620px;
 }
 
+/* The year, then the pack under it: neither covers the other. */
 .about .origin .yr {
   position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 84px 24px 40px;
   background: var(--brand-deep);
 }
 
 .about .origin .yr b {
-  position: relative;
-  z-index: 1;
   font-family: var(--serif);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
@@ -34,12 +36,9 @@
 }
 
 .about .origin .yr img {
-  position: absolute;
-  z-index: 2;
-  bottom: -6%;
-  right: -4%;
-  width: 52%;
-  rotate: -10deg;
+  width: auto;
+  height: clamp(260px, 27vw, 380px);
+  rotate: -6deg;
   filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.4));
 }
 
@@ -171,7 +170,7 @@
   flex: 0 0 440px;
   flex-direction: column;
   justify-content: space-between;
-  height: min(56vh, 480px);
+  height: min(62vh, 540px);
   padding: 34px;
   overflow: hidden;
   border-radius: var(--radius);
@@ -198,12 +197,15 @@
   opacity: 0.92;
 }
 
+/* The pack takes the room left between the year and the title, so it never covers either. */
 .about .yc img {
-  position: absolute;
-  top: 30px;
-  right: -30px;
-  width: 52%;
-  rotate: 10deg;
+  align-self: flex-end;
+  flex: 1 1 0;
+  min-height: 0;
+  max-width: 100%;
+  margin-block: 12px 6px;
+  object-fit: contain;
+  rotate: 6deg;
   filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.3));
 }
 

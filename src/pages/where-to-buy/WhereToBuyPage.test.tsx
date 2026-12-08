@@ -4,11 +4,11 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../../App'
 import { DISTRIBUTOR_GROUPS } from '../../content/catalogue'
-import { ROUTES } from '../../content/site'
+import { distributorPath, ROUTES } from '../../content/site'
 
 const [RETAIL, FOOD_SERVICE, INTERNATIONAL] = DISTRIBUTOR_GROUPS
 
-function renderPage(path: string = ROUTES.onsiteOutlets) {
+function renderPage(path: string = ROUTES.distributors) {
   const user = userEvent.setup()
   render(
     <MemoryRouter initialEntries={[path]}>
@@ -18,26 +18,30 @@ function renderPage(path: string = ROUTES.onsiteOutlets) {
   return { user }
 }
 
-describe('Onsite Outlets page', () => {
-  it('is titled Onsite Outlets and opens on the brand hero', () => {
+describe('Our distributors page', () => {
+  it('is titled Our distributors and opens on the brand hero', () => {
     renderPage()
-    expect(document.title).toMatch(/^Onsite Outlets/)
+    expect(document.title).toMatch(/^Our distributors/)
     // The guideline's layout structure under the header's logo: tagline, headline, supporting message, packs.
-    const hero = screen.getByRole('region', { name: 'Find Bestari near you.' })
+    const hero = screen.getByRole('region', { name: 'Find your Bestari distributor.' })
     expect(within(hero).getByRole('img', { name: 'mudah dan sedap!' })).toHaveAttribute('lang', 'ms')
-    expect(within(hero).getByText('Onsite outlets across Malaysia and abroad')).toBeInTheDocument()
+    expect(within(hero).getByText('Across Malaysia and abroad')).toBeInTheDocument()
     expect(within(hero).getByRole('img', { name: /Crispy Frying Flour Mix/ })).toBeInTheDocument()
     expect(within(hero).queryAllByRole('link')).toHaveLength(0)
   })
 
-  it('still opens from the old /where-to-buy link', () => {
-    renderPage(ROUTES.legacyWhereToBuy)
-    expect(screen.getByRole('heading', { level: 1, name: 'Find Bestari near you.' })).toBeInTheDocument()
+  it.each([ROUTES.legacyWhereToBuy, ROUTES.legacyOnsiteOutlets])('still opens from the old %s link', (path) => {
+    renderPage(path)
+    expect(screen.getByRole('heading', { level: 1, name: 'Find your Bestari distributor.' })).toBeInTheDocument()
+  })
+
+  it('opens on the group named in the link', () => {
+    renderPage(distributorPath('food-service'))
+    expect(screen.getByRole('tab', { name: new RegExp(FOOD_SERVICE.title) })).toHaveAttribute('aria-selected', 'true')
   })
 
   it('shows retail distributors first, with tappable phone numbers', () => {
     renderPage()
-    expect(screen.getByRole('heading', { level: 1, name: 'Find Bestari near you.' })).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: new RegExp(RETAIL.title) })).toHaveAttribute('aria-selected', 'true')
 
     const panel = screen.getByRole('tabpanel')

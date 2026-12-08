@@ -1,6 +1,7 @@
 /*
  * The guideline's catalogue pieces, shared by every page: the circled values (BrandValues.tsx), the pack
- * lineup with its names and size pills, and the dish on the kitchen table (catalogue.tsx).
+ * lineup with its names and size pills, and the dish on the kitchen table (catalogue.tsx). Also shared: the
+ * certification marks (CertMarks.tsx), and the category tabs and bulk packs of the home and products pages.
  */
 
 /* ---------- Circled values: "Quality Ingredients | Delicious Flavours | For Every Kitchen" ---------- */
@@ -37,7 +38,7 @@
   border: 1.5px solid currentColor;
 }
 
-/* On Bestari Green (the back cover, the footer): cream words in gold rings. */
+/* On Bestari Green: cream words in gold rings. */
 .values--on-green li {
   color: var(--bestari-cream);
 }
@@ -159,7 +160,136 @@
   height: clamp(120px, 14.5vw, 212px);
 }
 
+/* ---------- Certification marks: five tiles of one size ---------- */
+.certs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.certs li {
+  display: grid;
+  place-items: center;
+  flex: 0 1 136px;
+  height: 96px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  /* The marks are printed in black on every pack. */
+  color: #1d1d1b;
+}
+
+.certs svg {
+  width: 100%;
+  max-width: 106px;
+  height: auto;
+}
+
+.certs img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 80px;
+}
+
+/* ---------- Category tabs (Tabs, pill variant) on the home and products pages ---------- */
+.prod .tabs,
+.home .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.prod .tabs button,
+.home .tabs button {
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-sans-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.prod .tabs button:hover,
+.home .tabs button:hover {
+  border-color: var(--ink);
+}
+
+.prod .tabs button[aria-selected='true'],
+.home .tabs button[aria-selected='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bestari-cream);
+}
+
+/* ---------- Bulk packs: the space for their photo beside who they are for ---------- */
+.bulk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  text-align: left;
+}
+
+/* Kraft-paper brown, like the packs. */
+.bulk__photo {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: 20px;
+  background: repeating-linear-gradient(135deg, #d9b98a 0 12px, #d2b07e 12px 24px);
+  font-weight: 700;
+  font-size: var(--fs-mono-md);
+  text-align: center;
+  color: #4a3214;
+}
+
+.bulk__text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 14px;
+  padding: clamp(24px, 3.4vw, 48px);
+}
+
+.bulk h3 {
+  font-size: var(--fs-serif-lg);
+  color: var(--brand);
+}
+
+.bulk p {
+  max-width: 44ch;
+  color: var(--ink-2);
+}
+
+.bulk .ph {
+  white-space: normal;
+}
+
 @media (max-width: 600px) {
+  /* Three marks to a row, then two. */
+  .certs li {
+    flex-basis: calc((100% - 20px) / 3);
+    padding-inline: 8px;
+  }
+
+  .bulk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bulk__photo {
+    min-height: 180px;
+  }
+
   .values li {
     width: auto;
     flex: 1;

@@ -3,8 +3,16 @@ import type { LineupPack } from '../../components/catalogue'
 import { ROUTES } from '../../content/site'
 import { PRODUCT_CATEGORIES, PRODUCT_LINES, type Pack, type ProductCategoryId, type ProductLine } from './data'
 
+/** Element ids of the products page's tabs start with this: Tabs' idPrefix ("products") and "-tab-". */
+export const CATEGORY_TAB_PREFIX = 'products-tab-'
+
 export function productPath(slug: string): string {
   return `${ROUTES.products}/${slug}`
+}
+
+/** The products page opened on one category's tab (the tab's element id, from Tabs). */
+export function categoryPath(id: ProductCategoryId): string {
+  return `${ROUTES.products}#${CATEGORY_TAB_PREFIX}${id}`
 }
 
 export function findProductLine(slug: string | undefined): ProductLine | undefined {
@@ -79,8 +87,9 @@ export function missingSpecs(pack: Pack): readonly string[] {
   return SPEC_FIELDS.filter(({ field }) => !pack.specs?.[field]).map(({ label }) => label)
 }
 
-export function packCount(count: number): string {
-  return `${count} ${count === 1 ? 'pack' : 'packs'}`
+/** What a visitor can choose between, in the product's own terms: "2 sizes", "2 flavours", "12 options". */
+export function choiceCount({ packs, choice }: Pick<ProductLine, 'packs' | 'choice'>): string {
+  return `${packs.length} ${choice}${packs.length === 1 ? '' : 's'}`
 }
 
 /** Packs of a product, by id, with the short names to print under them (for PackLineup). Packs without a photo are left out. */

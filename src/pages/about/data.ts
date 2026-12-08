@@ -106,8 +106,8 @@ export interface BusinessPanel {
   title: string
   body: string
   background: string
-  /** Packshot revealed when the panel is active. */
-  image?: string
+  /** Packshots revealed when the panel is active, left to right. */
+  images?: readonly string[]
   /** Dashed photo placeholder shown instead of a packshot. */
   photoPlaceholder?: string
 }
@@ -119,7 +119,7 @@ export const BUSINESS_PANELS: readonly BusinessPanel[] = [
     title: 'Food premixes',
     body: 'Seasoned flour, seasoning and food base premixes, blended in precise proportions. Sold in retail packs and larger commercial packs.',
     background: 'var(--brand)',
-    image: 'p-flour-mala-520g.png',
+    images: ['p-flour-mala-520g.png'],
   },
   {
     id: 'ingredients',
@@ -127,7 +127,8 @@ export const BUSINESS_PANELS: readonly BusinessPanel[] = [
     title: 'Food ingredients',
     body: 'Supply of food ingredients such as starches, spices, Himalayan rock salt and flavour enhancers.',
     background: '#C8861A',
-    image: 'p-spices.png',
+    // The ingredients the copy names, until Bestari sends a food ingredients photo.
+    images: ['p-starch.png', 'p-salt.png', 'p-msg.png'],
   },
   {
     id: 'equipment',
@@ -147,15 +148,6 @@ export const BUSINESS_PANELS: readonly BusinessPanel[] = [
   },
 ]
 
-export const MARQUEE_FACTS: readonly string[] = [
-  'Since 2004',
-  '100% JAKIM Halal',
-  '#1 Crispy Coating Mix',
-  'HACCP · ISO 22000',
-  'Buatan Malaysia',
-  'Superbrands 2020',
-]
-
 export interface Stat {
   value: string
   label: string
@@ -166,22 +158,6 @@ export const HQ_STATS: readonly Stat[] = [
   { value: '~10 acres', label: 'planned new site, Banting' },
   { value: '2', label: 'channels: retail & commercial' },
   { value: '100%', label: 'products JAKIM Halal' },
-]
-
-export interface Leader {
-  name: string
-  role: string
-  /** True while the title is still to be confirmed from the prospectus. */
-  isRolePlaceholder?: boolean
-  background: string
-}
-
-export const LEADERS: readonly Leader[] = [
-  { name: 'Lai Kok Siong', role: 'Managing Director', background: 'var(--brand)' },
-  { name: 'Gabriel Lai Yung-Yao', role: 'Head of Sales & Marketing', background: 'var(--brand-deep)' },
-  { name: 'Gary Lai Yung-Hui', role: 'Head of Production', background: '#C8861A' },
-  { name: 'Fong Zhoon Zhien', role: 'Title per prospectus', isRolePlaceholder: true, background: 'var(--ink)' },
-  { name: 'Chang Kok Leong', role: 'Title per prospectus', isRolePlaceholder: true, background: 'var(--brand)' },
 ]
 
 /** "You may also like" card: `label` is the card title. */

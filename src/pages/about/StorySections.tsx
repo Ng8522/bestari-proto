@@ -1,8 +1,9 @@
+import { CertMarks } from '../../components/CertMarks'
 import { SmartLink } from '../../components/routing'
-import { asset, CERT_STRIP } from '../../content/site'
+import { asset } from '../../content/site'
 import { ALSO_LIKE, HQ_STATS, TRIO_ROWS, TRIO_WORDS } from './data'
 
-/** 03 Green origin split: a giant "2004" with the flagship pack, beside the founding story. */
+/** 03 Green origin split: a giant "2004" with the flagship pack standing under it, beside the founding story. */
 export function OriginSection() {
   return (
     <section className="origin" aria-labelledby="origin-title">
@@ -65,7 +66,7 @@ export function TrioSection() {
   )
 }
 
-/** 08 HQ: photo placeholder tile and the info card with a 2×2 stats grid and the certification strip. */
+/** 07 HQ: photo placeholder tile and the info card with a 2×2 stats grid and the certification marks. */
 export function HqSection() {
   return (
     <section className="hq" aria-labelledby="hq-title">
@@ -96,16 +97,14 @@ export function HqSection() {
               ))}
             </div>
           </div>
-          <div className="certs">
-            <img src={CERT_STRIP.src} alt={CERT_STRIP.alt} />
-          </div>
+          <CertMarks />
         </div>
       </div>
     </section>
   )
 }
 
-/** 10 You may also like: two large link cards; the arrow turns −45° on hover. */
+/** 08 You may also like: two large link cards; the arrow turns −45° on hover. */
 export function AlsoLikeSection() {
   return (
     <section className="next" aria-labelledby="next-title">

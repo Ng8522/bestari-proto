@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../../App'
 import { ROUTES } from '../../content/site'
-import { BUSINESS_PANELS, HISTORY_CARDS, LEADERS, MARQUEE_FACTS } from './data'
+import { BUSINESS_PANELS, HISTORY_CARDS } from './data'
 
 function renderPage() {
   const user = userEvent.setup()
@@ -110,50 +110,37 @@ describe('About page', () => {
     expect(screen.getByText(maintenance.body)).toHaveAttribute('id', panelButton(maintenance.title).getAttribute('aria-controls'))
   })
 
-  it('shows every marquee fact once to assistive tech, with a hidden copy for the loop', () => {
-    renderPage()
-    const list = screen.getByRole('list', { name: 'Bestari at a glance' })
-    expect(within(list).getAllByRole('listitem')).toHaveLength(MARQUEE_FACTS.length)
-    expect(list.querySelectorAll('li[aria-hidden="true"]')).toHaveLength(MARQUEE_FACTS.length)
+  it('keeps the packs out of the way of the years and titles: each has its own place in the flow', () => {
+    const { container } = renderPage()
+    // "2004" first, then the pack under it.
+    const year = container.querySelector('.origin .yr b')
+    expect(year).toHaveTextContent('2004')
+    expect(year?.nextElementSibling?.tagName).toBe('IMG')
+    // Each history card: the year, then its pack, then the words.
+    container.querySelectorAll('.yc:has(img)').forEach((card) => {
+      expect(card.querySelector('.y')?.nextElementSibling?.tagName).toBe('IMG')
+    })
   })
 
-  it('shows HQ stats and the certification strip', () => {
+  it('shows the ingredients the copy names on the Food ingredients panel, not the chilli powder pack', () => {
+    const ingredients = BUSINESS_PANELS.find((panel) => panel.id === 'ingredients')
+    expect(ingredients?.images).toEqual(['p-starch.png', 'p-salt.png', 'p-msg.png'])
+  })
+
+  it('has no facts marquee and no leadership strip', () => {
+    renderPage()
+    expect(screen.queryByRole('list', { name: 'Bestari at a glance' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /leadership team/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Leading the way.' })).not.toBeInTheDocument()
+  })
+
+  it('shows HQ stats and the five certification marks', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 2, name: 'Where every pack is made.' })).toBeInTheDocument()
     expect(screen.getByText('67,465')).toBeInTheDocument()
     expect(screen.getByText('~10 acres')).toBeInTheDocument()
-    expect(screen.getAllByRole('img', { name: /ISO 22000, HACCP/ }).length).toBeGreaterThan(0)
-  })
-
-  it('renders a focusable leadership strip with placeholder titles', () => {
-    renderPage()
-    const strip = screen.getByRole('region', { name: /leadership team/i })
-    expect(strip).toHaveAttribute('tabindex', '0')
-    LEADERS.forEach((leader) => expect(within(strip).getByRole('heading', { name: leader.name })).toBeInTheDocument())
-    expect(within(strip).getAllByText('Title per prospectus')).toHaveLength(2)
-    within(strip)
-      .getAllByText('Title per prospectus')
-      .forEach((node) => expect(node).toHaveClass('ph'))
-  })
-
-  it('drags the leadership strip with the mouse and swallows the click that ends the drag', () => {
-    renderPage()
-    const strip = screen.getByRole('region', { name: /leadership team/i })
-    const card = within(strip).getByRole('heading', { name: LEADERS[0].name })
-    const onClick = vi.fn()
-    strip.parentElement?.addEventListener('click', onClick)
-
-    fireEvent.pointerDown(card, { clientX: 400, button: 0, pointerType: 'mouse' })
-    expect(strip).toHaveClass('is-dragging')
-    fireEvent.pointerMove(window, { clientX: 250 })
-    expect(strip.scrollLeft).toBe(150)
-    fireEvent.pointerUp(card)
-    expect(strip).not.toHaveClass('is-dragging')
-
-    fireEvent.click(card)
-    expect(onClick).not.toHaveBeenCalled()
-    fireEvent.click(card)
-    expect(onClick).toHaveBeenCalledTimes(1)
+    const certifications = within(screen.getByRole('main')).getByRole('list', { name: 'Certifications' })
+    expect(within(certifications).getAllByRole('img')).toHaveLength(5)
   })
 
   it('links on to investor relations and the shop', () => {
@@ -170,10 +157,6 @@ describe('About page', () => {
     expect(journey).toHaveClass('hist--static')
     expect(within(journey).getByRole('region', { name: /history timeline/i })).toHaveAttribute('tabindex', '0')
     expect(journey.style.height).toBe('')
-
-    const list = screen.getByRole('list', { name: 'Bestari at a glance' })
-    expect(list.querySelectorAll('li')).toHaveLength(MARQUEE_FACTS.length)
-    expect(list.parentElement).toHaveClass('mq--static')
 
     const statement = container.querySelector('.purpose .big')
     expect(statement?.querySelectorAll('.word.on')).toHaveLength(statement?.querySelectorAll('.word').length ?? -1)

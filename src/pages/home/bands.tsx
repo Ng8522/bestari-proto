@@ -2,18 +2,21 @@ import { BrandValues } from '../../components/BrandValues'
 import { PackLineup } from '../../components/catalogue'
 import { SmartLink } from '../../components/routing'
 import { SignatureWave } from '../../components/SignatureWave'
-import { HERO_DISH, LOGO, LOGO_SIZE, PRODUCT_VALUES, ROUTES, TAGLINE } from '../../content/site'
+import { HERO_DISH, LOGO, LOGO_SIZE, ROUTES, TAGLINE } from '../../content/site'
 import { IPO_GLANCE } from '../investors/data'
-import { lineupPacks, productPath } from '../products/catalogue'
-import { FEATURE_SPREAD, KITCHEN_BACKDROP, RANGE_GROUPS } from './data'
+import { Tabs, type TabItem } from '../investors/Tabs'
+import { lineupPacks } from '../products/catalogue'
+import { BULK_CATEGORY } from '../products/data'
+import { BulkPacks } from '../products/parts'
+import { KITCHEN_BACKDROP, RANGE_GROUPS, type RangeGroup } from './data'
 
 /** Only the settled IPO figures; the price and listing date stay on the IR pages until they are set. */
 const IPO_FIGURES = IPO_GLANCE.filter((figure) => !figure.isPlaceholder)
 
 /*
- * Sections 2 to 5 of the home page. Each follows the guideline's layout structure: a headline, the
+ * Sections 2 to 4 of the home page. Each follows the guideline's layout structure: a headline, the
  * supporting message in spaced capitals between gold rules, then one big food or packaging image. The
- * catalogue spread, the social post and the range pages are the guideline's brand applications built as
+ * social post and the range pages are the guideline's brand applications built as
  * live sections, not pictures of them. Styles are in styles/bands.css and components/brand.css.
  */
 
@@ -60,90 +63,47 @@ export function IntroBand() {
   )
 }
 
-/**
- * 03 The guideline's catalogue spread, "Fried Coating Range", built as a section: on the left page the
- * lockup, title, text, values and the dish on the kitchen table; on the right page the Multipurpose Crispy
- * Frying Flour Mix in five flavours and its box packs, each with its name and size.
- */
-export function FeatureSpread() {
-  const spread = FEATURE_SPREAD
+/** One category: its Malay name, its packs standing in a row with their names and sizes, and the way to all of it. */
+function RangePanel({ group }: { group: RangeGroup }) {
   return (
-    <section className="band band--white band--spread" id="catalogue" aria-labelledby="spread-title">
-      <div className="wrap wrap--wide">
-        <div className="spread">
-          <div className="spread__page spread__page--left">
-            <img className="spread__backdrop" src={KITCHEN_BACKDROP.src} alt="" width={1600} height={900} loading="lazy" />
-            <Lockup className="spread__lockup" />
-            <p className="spread__kicker">{spread.kicker}</p>
-            <h2 id="spread-title">{spread.title}</h2>
-            <p className="spread__caps">{spread.caps}</p>
-            <p className="spread__text">{spread.text}</p>
-            <BrandValues items={PRODUCT_VALUES} />
-            <img className="spread__dish" src={HERO_DISH.src} alt={HERO_DISH.alt} width={536} height={270} loading="lazy" />
-          </div>
-          <div className="spread__page spread__page--right">
-            <p className="spread__product-kicker">{spread.productKicker}</p>
-            <h3>Multipurpose Crispy Frying Flour Mix</h3>
-            <p className="spread__lead">{spread.productLead}</p>
-            <p className="spread__badge" aria-hidden="true">
-              {spread.badge.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-            <PackLineup packs={lineupPacks(spread.productSlug, spread.packs)} height="min(290px, 29cqw)" />
-            <h4>Also available in box pack</h4>
-            <PackLineup packs={lineupPacks(spread.productSlug, spread.boxPacks)} height="min(200px, 26cqw)" />
-            <SmartLink className="btn btn-brand" href={productPath(spread.productSlug)}>
-              See every pack <span className="arr" aria-hidden="true">→</span>
-            </SmartLink>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div className="range-group">
+      <p className="range-group__ms" lang="ms">
+        {group.labelMs}
+      </p>
+      <PackLineup
+        packs={group.packs.flatMap((pack) => lineupPacks(pack.slug, [{ id: pack.packId, name: pack.name, size: pack.size }]))}
+        height="min(270px, calc(100cqw / var(--lineup-n)))"
+      />
+      <SmartLink className="btn btn-brand" href={group.href}>
+        See all {group.label.toLowerCase()} <span className="arr" aria-hidden="true">→</span>
+      </SmartLink>
+    </div>
   )
 }
 
+const PRODUCT_TABS: readonly TabItem<RangeGroup['id'] | typeof BULK_CATEGORY.id>[] = [
+  ...RANGE_GROUPS.map((group) => ({ id: group.id, label: group.label, content: <RangePanel group={group} /> })),
+  { ...BULK_CATEGORY, content: <BulkPacks /> },
+]
+
 /**
- * 04 Our Product Range, laid out like the guideline's range pages: "Our Product Range —— Kitchen
- * Essentials" over the kitchen table, then each range with its Malay name and its packs standing in a row,
- * their names under them and their sizes in green pills, two ranges to a row. The Signature Wave after it
- * runs over the table.
+ * 03 Our Products: the whole range in one section, a tab per category plus the brown bulk packs, over the
+ * guideline's kitchen table. The Signature Wave after it runs over the table.
  */
-export function ProductRanges() {
+export function OurProducts() {
   return (
-    <section className="band band--light band--kitchen" id="products" aria-labelledby="ranges-title">
+    <section className="band band--light band--kitchen" id="products" aria-labelledby="our-products-title">
       <img className="band__backdrop" src={KITCHEN_BACKDROP.src} alt="" width={1600} height={900} loading="lazy" />
       <div className="wrap wrap--wide">
-        <h2 id="ranges-title" className="range-title">
-          <span>Our Product Range</span>
-          <span className="range-title__rule" aria-hidden="true" />
-          <span className="visually-hidden">: </span>
-          <span>Kitchen Essentials</span>
-        </h2>
+        <h2 id="our-products-title">Our Products</h2>
         <p className="support">From batter to seasoning</p>
-        <div className="range-groups">
-          {RANGE_GROUPS.map((group) => (
-            <section key={group.id} className="range-group" aria-labelledby={`range-${group.id}`}>
-              <h3 id={`range-${group.id}`}>{group.label}</h3>
-              <p className="range-group__ms" lang="ms">
-                {group.labelMs}
-              </p>
-              <PackLineup
-                packs={group.packs.flatMap((pack) => lineupPacks(pack.slug, [{ id: pack.packId, name: pack.name, size: pack.size }]))}
-                height="min(200px, calc(115cqw / var(--lineup-n)))"
-              />
-              <SmartLink className="range-group__go" href={group.href}>
-                See all {group.label} <span aria-hidden="true">→</span>
-              </SmartLink>
-            </section>
-          ))}
-        </div>
+        <Tabs idPrefix="range" labelledBy="our-products-title" tabs={PRODUCT_TABS} />
       </div>
     </section>
   )
 }
 
-/** 05 Going public (Bestari Green): the IPO headline, the supporting message, its settled figures and one way into Investor Relations. */
+/** 04 Going public (Bestari Green): the IPO headline, the supporting message, its settled figures and one way into Investor Relations. */
 export function IpoBand() {
   return (
     <section className="band band--deep gold-edge" id="ipo" aria-labelledby="ipo-title">

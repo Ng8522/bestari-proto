@@ -1,9 +1,7 @@
 import { useDocumentTitle } from '../../components/routing'
 import { BusinessSection } from './BusinessSection'
-import { FactsMarquee } from './FactsMarquee'
 import { HeroSection } from './HeroSection'
 import { HistorySection } from './HistorySection'
-import { LeadershipSection } from './LeadershipSection'
 import { PurposeSection } from './PurposeSection'
 import { AlsoLikeSection, HqSection, OriginSection, TrioSection } from './StorySections'
 import './about.css'
@@ -20,9 +18,7 @@ export function AboutPage() {
       <HistorySection />
       <TrioSection />
       <BusinessSection />
-      <FactsMarquee />
       <HqSection />
-      <LeadershipSection />
       <AlsoLikeSection />
     </div>
   )

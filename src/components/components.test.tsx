@@ -68,7 +68,7 @@ describe('SiteHeader', () => {
 
 describe('SiteFooter', () => {
   it('lists every footer column with working links and the company contact', () => {
-    renderAt(ROUTES.onsiteOutlets)
+    renderAt(ROUTES.distributors)
     const footer = screen.getByRole('contentinfo')
     FOOTER_COLUMNS.forEach((column) => {
       const columnNav = within(footer).getByRole('navigation', { name: column.title })
@@ -77,7 +77,34 @@ describe('SiteFooter', () => {
       )
     })
     expect(within(footer).getByRole('link', { name: COMPANY.email.label })).toHaveAttribute('href', COMPANY.email.href)
-    expect(within(footer).getByRole('img', { name: /HACCP/ })).toBeInTheDocument()
+  })
+
+  it('shows each certification as its own mark', () => {
+    renderAt(ROUTES.home)
+    const certifications = within(screen.getByRole('contentinfo')).getByRole('list', { name: 'Certifications' })
+    expect(within(certifications).getAllByRole('img').map((mark) => mark.getAttribute('aria-label') ?? mark.getAttribute('alt'))).toEqual([
+      'ISO 22000 food safety management, system certified',
+      'HACCP food safety management, system certified',
+      'Buatan Malaysia',
+      'MeSTI, Kementerian Kesihatan Malaysia',
+      'Halal Malaysia, MS1500:2009, 1018-05/2004',
+    ])
+  })
+
+  it('opens with the lockup and one brand line, without repeating the circled values', () => {
+    renderAt(ROUTES.home)
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByRole('img', { name: 'mudah dan sedap!' })).toHaveAttribute('lang', 'ms')
+    expect(within(footer).getByText('Good food brings people together.')).toBeInTheDocument()
+    expect(within(footer).queryByText('Quality Ingredients')).not.toBeInTheDocument()
+  })
+
+  it('links to our distributors, and no longer to Sustainability or outlets', () => {
+    renderAt(ROUTES.about)
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByRole('link', { name: 'Our distributors' })).toHaveAttribute('href', ROUTES.distributors)
+    expect(screen.queryByRole('link', { name: 'Sustainability' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /outlet/i })).not.toBeInTheDocument()
   })
 
   it('names the company in bold and links to Facebook, Instagram and YouTube in a new tab', () => {

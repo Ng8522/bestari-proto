@@ -1,14 +1,16 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
+import { useLocation } from 'react-router'
 import { useScrollReveal } from '../../components/motion'
 import { DishScene } from '../../components/catalogue'
 import { PageHero } from '../../components/PageHero'
-import { useDocumentTitle } from '../../components/routing'
+import { tabFromHash, useDocumentTitle } from '../../components/routing'
 import { DISTRIBUTOR_GROUPS, type Distributor, type DistributorGroup } from '../../content/catalogue'
 import { COMPANY } from '../../content/site'
 import './where-to-buy.css'
 
 type GroupId = DistributorGroup['id']
 
+const GROUP_IDS = DISTRIBUTOR_GROUPS.map((group) => group.id)
 
 const KEY_STEPS: Record<string, (index: number, count: number) => number> = {
   ArrowRight: (index, count) => (index + 1) % count,
@@ -19,10 +21,12 @@ const KEY_STEPS: Record<string, (index: number, count: number) => number> = {
 
 /** Distributor finder (real data from the current site), styled in the handoff's visual language. */
 export function WhereToBuyPage() {
-  useDocumentTitle('Onsite Outlets')
+  useDocumentTitle('Our distributors')
   const rootRef = useRef<HTMLDivElement>(null)
   useScrollReveal(rootRef)
-  const [activeId, setActiveId] = useState<GroupId>(DISTRIBUTOR_GROUPS[0].id)
+  // A link can open the page on one group (distributorPath).
+  const { hash } = useLocation()
+  const [activeId, setActiveId] = useState<GroupId>(() => tabFromHash(hash, 'tab-', GROUP_IDS) ?? GROUP_IDS[0])
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   // WAI-ARIA tabs: arrow keys move between tabs and show their panel straight away.
@@ -39,8 +43,8 @@ export function WhereToBuyPage() {
     <div className="wtb" ref={rootRef}>
       <PageHero
         titleId="wtb-hero-title"
-        title="Find Bestari near you."
-        support="Onsite outlets across Malaysia and abroad"
+        title="Find your Bestari distributor."
+        support="Across Malaysia and abroad"
         image={
           <DishScene
             left={['p-flour-garlic-1kg.png', 'p-flour-kawkaw-1kg.png']}

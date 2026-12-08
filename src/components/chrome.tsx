@@ -1,13 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
-import { BrandValues } from './BrandValues'
+import { CertMarks } from './CertMarks'
 import { NavDropdown } from './NavDropdown'
 import { SignatureWave } from './SignatureWave'
 import { SmartLink } from './routing'
 import { SocialIcons } from './SocialIcons'
 import {
   asset,
-  CERT_STRIP,
   COMPANY,
   FOOTER_COLUMNS,
   FOOTER_NAME,
@@ -116,19 +115,19 @@ export function SiteHeader() {
 }
 
 /**
- * Bestari Green footer, under a Signature Wave, laid out like the guideline's catalogue back cover: the logo,
- * the cream "mudah dan sedap!" lettering, "Good food brings people together" and the circled values, then
- * the address, certifications and three link columns.
+ * Bestari Green footer, under a Signature Wave: the logo and the cream "mudah dan sedap!" lettering on one line
+ * with "Good food brings people together.", then the address and three link columns, then the certifications.
  */
 export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="wrap wrap--wide">
         <div className="foot__brand">
-          <img className="foot__logo" src={LOGO.src} alt={LOGO.alt} width={LOGO_SIZE.width} height={LOGO_SIZE.height} loading="lazy" />
-          <img className="foot__tagline" src={TAGLINE_CREAM} alt={TAGLINE.alt} lang="ms" width={555} height={105} loading="lazy" />
-          <p className="foot__support">Good food brings people together</p>
-          <BrandValues className="values--on-green" />
+          <div className="foot__lockup">
+            <img className="foot__logo" src={LOGO.src} alt={LOGO.alt} width={LOGO_SIZE.width} height={LOGO_SIZE.height} loading="lazy" />
+            <img className="foot__tagline" src={TAGLINE_CREAM} alt={TAGLINE.alt} lang="ms" width={555} height={105} loading="lazy" />
+          </div>
+          <p className="foot__line">Good food brings people together.</p>
         </div>
         <div className="foot__grid">
           <div>
@@ -141,9 +140,6 @@ export function SiteFooter() {
               <a href={COMPANY.email.href}>{COMPANY.email.label}</a>
             </p>
             <SocialIcons className="foot__social" links={SOCIAL_LINKS} label="Follow us" />
-            <div className="foot__certs">
-              <img src={CERT_STRIP.src} alt={CERT_STRIP.alt} loading="lazy" />
-            </div>
           </div>
           {FOOTER_COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
@@ -158,6 +154,10 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
+        <div className="foot__certs">
+          <h2 className="foot__heading">Certifications</h2>
+          <CertMarks />
+        </div>
         <div className="foot__bottom">
           <span>{LEGAL.copyright}</span>
           <span>{LEGAL.links}</span>
@@ -167,7 +167,7 @@ export function SiteFooter() {
   )
 }
 
-/** Frame for the inner corporate pages (About, Investor Relations, Onsite Outlets, 404). */
+/** Frame for the inner corporate pages (About, Products, Investor Relations, distributors, 404). */
 export function Layout() {
   return (
     <>

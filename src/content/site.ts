@@ -2,6 +2,7 @@
  * Site-wide content from the design handoff (design_handoff_bestari_website/README.md, theme.css, site.js).
  * Page-specific data lives in each page folder.
  */
+import type { DistributorGroup } from './catalogue'
 import { IR_BASE, IR_NAV, irPath, sectionHref } from './ir-nav'
 
 export interface LinkItem {
@@ -25,11 +26,18 @@ export const ROUTES = {
   products: '/products',
   investors: IR_BASE,
   shop: '/shop',
-  onsiteOutlets: '/onsite-outlets',
-  /** Old URL for Onsite Outlets, kept so shared links still land on the page. */
+  distributors: '/distributors',
+  /** Old URLs for the distributors page, kept so shared links still land on it. */
   legacyWhereToBuy: '/where-to-buy',
+  legacyOnsiteOutlets: '/onsite-outlets',
+  /** Out of the menus since the December 2026 review; the page still opens from its own link. */
   sustainability: '/sustainability',
 } as const
+
+/** The distributors page opened on one group's tab. */
+export function distributorPath(group: DistributorGroup['id']): string {
+  return `${ROUTES.distributors}#tab-${group}`
+}
 
 /** The guideline's logo, with its chef mascot on a transparent ground (289 × 147). */
 export const LOGO: ImageAsset = { src: asset('brand/logo-chef.png'), alt: 'Bestari Food Berhad' }
@@ -54,31 +62,19 @@ export const HERO_DISH: ImageAsset = {
   alt: 'A plate of crispy fried chicken with broccoli and peppers, garlic and black pepper beside it',
 }
 
-export type BrandValueId = 'quality' | 'flavour' | 'kitchen' | 'easy'
+export type BrandValueId = 'quality' | 'flavour' | 'kitchen'
 
 export interface BrandValue {
   id: BrandValueId
   label: string
 }
 
-/** The three circled values on the guideline's catalogue cover and back cover. */
+/** The three circled values on the guideline's catalogue cover. */
 export const BRAND_VALUES: readonly BrandValue[] = [
   { id: 'quality', label: 'Quality Ingredients' },
   { id: 'flavour', label: 'Delicious Flavours' },
   { id: 'kitchen', label: 'For Every Kitchen' },
 ]
-
-/** The values on the catalogue's product pages, where the third one is how easy the product is. */
-export const PRODUCT_VALUES: readonly BrandValue[] = [
-  { id: 'quality', label: 'Quality Ingredients' },
-  { id: 'flavour', label: 'Delicious Flavours' },
-  { id: 'easy', label: 'Easy to Prepare' },
-]
-
-export const CERT_STRIP: ImageAsset = {
-  src: asset('about-cert.jpg'),
-  alt: 'ISO 22000, HACCP, Buatan Malaysia, MeSTI and Halal Malaysia certifications',
-}
 
 export const COMPANY = {
   name: 'Bestari Food Berhad',
@@ -104,7 +100,6 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'About Us', href: ROUTES.about },
   { label: 'Products', href: ROUTES.products },
   { label: 'Investor Relations', href: ROUTES.investors, children: IR_MENU },
-  { label: 'Sustainability', href: ROUTES.sustainability },
 ]
 
 export const SHOP_CTA: LinkItem = { label: 'Shop online', href: ROUTES.shop }
@@ -120,7 +115,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'About us', href: ROUTES.about },
       { label: 'Our journey', href: `${ROUTES.about}#journey` },
-      { label: 'Sustainability', href: ROUTES.sustainability },
       { label: 'Contact', href: COMPANY.email.href },
     ],
   },
@@ -138,7 +132,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Our products', href: ROUTES.products },
       { label: 'Shop Today', href: ROUTES.shop },
-      { label: 'Onsite Outlets', href: ROUTES.onsiteOutlets },
+      { label: 'Our distributors', href: ROUTES.distributors },
       { label: 'Bulk / F&B', href: `${ROUTES.shop}#trade` },
     ],
   },

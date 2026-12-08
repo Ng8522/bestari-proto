@@ -30,11 +30,13 @@ describe('Sustainability page', () => {
     expect(screen.getByRole('link', { name: 'Explore our pillars' })).toHaveAttribute('href', `#${PILLARS_SECTION.id}`)
   })
 
-  it('marks Sustainability as the current page in the header', () => {
+  it('opens from its own link but is in neither the header nor the footer menu', () => {
     renderAt(ROUTES.sustainability)
 
-    const nav = screen.getByRole('navigation', { name: 'Main' })
-    expect(within(nav).getByRole('link', { name: 'Sustainability' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('heading', { level: 1, name: HERO.title })).toBeInTheDocument()
+    for (const landmark of [screen.getByRole('banner'), screen.getByRole('contentinfo')]) {
+      expect(within(landmark).queryByRole('link', { name: 'Sustainability' })).not.toBeInTheDocument()
+    }
   })
 
   it('shows one pillar at a time, picked from the pillar tabs', async () => {
@@ -81,14 +83,5 @@ describe('Sustainability page', () => {
       'href',
       CONTACT.link.href,
     )
-  })
-
-  it('is linked from the footer of the other corporate pages', async () => {
-    const { user } = renderAt(ROUTES.about)
-    const footerLink = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Sustainability' })
-    expect(footerLink).toHaveAttribute('href', ROUTES.sustainability)
-
-    await user.click(footerLink)
-    expect(screen.getByRole('heading', { level: 1, name: HERO.title })).toBeInTheDocument()
   })
 })

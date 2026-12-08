@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { useDocumentTitle } from '../../components/routing'
 import { ROUTES } from '../../content/site'
 import { NotFoundPage } from '../NotFoundPage'
-import { categoryLabel, findProductLine, missingSpecs, moreProducts, packCount, packPhoto, specRows } from './catalogue'
+import { categoryLabel, choiceCount, findProductLine, missingSpecs, moreProducts, packPhoto, specRows } from './catalogue'
 import type { Pack, ProductLine } from './data'
 import { BuyLinks, ProductGrid } from './parts'
 import './products.css'
@@ -51,7 +51,7 @@ function ProductDetail({ line }: { line: ProductLine }) {
           </header>
           <PackFigure line={line} pack={pack} />
           <div className="pd__details">
-            <PackPicker packs={line.packs} selectedId={pack.id} onSelect={setPackId} />
+            <PackPicker line={line} selectedId={pack.id} onSelect={setPackId} />
             <PackDetails pack={pack} />
             <BuyLinks />
           </div>
@@ -85,20 +85,20 @@ function PackFigure({ line, pack }: { line: ProductLine; pack: Pack }) {
 }
 
 interface PackPickerProps {
-  packs: readonly Pack[]
+  line: ProductLine
   selectedId: string
   onSelect: (id: string) => void
 }
 
 /** Native radio buttons styled as chips: arrow keys move between packs, and the choice shows straight away. */
-function PackPicker({ packs, selectedId, onSelect }: PackPickerProps) {
+function PackPicker({ line, selectedId, onSelect }: PackPickerProps) {
   return (
     <fieldset className="pd__packs">
       <legend>
-        Choose a pack <span aria-hidden="true">· {packCount(packs.length)}</span>
+        Choose {line.choice === 'option' ? 'an' : 'a'} {line.choice} <span aria-hidden="true">· {choiceCount(line)}</span>
       </legend>
       <div className="pd__chips">
-        {packs.map((pack) => (
+        {line.packs.map((pack) => (
           <label key={pack.id} className="pd__chip">
             <input
               type="radio"

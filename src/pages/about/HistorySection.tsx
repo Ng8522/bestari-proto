@@ -79,9 +79,9 @@ interface HistoryCardViewProps {
 function HistoryCardView({ card }: HistoryCardViewProps) {
   return (
     <article className={card.isFuture ? 'yc fut' : 'yc'} style={card.background ? { background: card.background } : undefined}>
-      {card.image ? <img src={asset(card.image)} alt="" /> : null}
       {card.tag ? <span className="tag">{card.tag}</span> : null}
       <div className="y">{card.label}</div>
+      {card.image ? <img src={asset(card.image)} alt="" /> : null}
       <div>
         <h3>{card.title}</h3>
         <p>{card.body}</p>

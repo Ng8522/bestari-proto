@@ -3,9 +3,10 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../../App'
-import { ROUTES } from '../../content/site'
-import { PRODUCT_CATEGORIES } from '../products/data'
-import { FEATURE_SPREAD, HEADER_SCRIM_OFFSET_PX, RANGE_GROUPS } from './data'
+import { distributorPath, ROUTES } from '../../content/site'
+import { categoryPath, findProductLine } from '../products/catalogue'
+import { PRODUCT_CATEGORIES, PRODUCT_LINES } from '../products/data'
+import { HEADER_SCRIM_OFFSET_PX, RANGE_GROUPS } from './data'
 
 function renderHome() {
   const user = userEvent.setup()
@@ -60,20 +61,19 @@ describe('Home page', () => {
     expect(document.title).toBe('Bestari Food Berhad | Mudah dan Sedap!')
   })
 
-  it('has five sections, each with a headline and a supporting message, as in the layout structure', () => {
+  it('has four sections, each with a headline and a supporting message, as in the layout structure', () => {
     renderHome()
     const main = screen.getByRole('main')
     const sections = Array.from(main.children).filter((child) => child.tagName === 'SECTION')
-    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'catalogue', 'products', 'ipo'])
+    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'ipo'])
     expect(sections.map((section) => section.querySelector('h1, h2')?.textContent)).toEqual([
       'Your Kitchen Solution',
       'Mudah & sedap since 2004.',
-      'Fried Coating Range',
-      'Our Product Range: Kitchen Essentials',
+      'Our Products',
       'Bestari Food Berhad is going public.',
     ])
     // No banner slider, recipe videos, news or careers any more.
-    for (const gone of ['featured', 'latest', 'careers']) expect(document.getElementById(gone)).toBeNull()
+    for (const gone of ['featured', 'latest', 'careers', 'catalogue']) expect(document.getElementById(gone)).toBeNull()
     expect(screen.queryByRole('list', { name: 'Recipe videos' })).toBeNull()
 
     // About us: the supporting message, the three values and one way into the story.
@@ -98,44 +98,48 @@ describe('Home page', () => {
     expect(within(intro).getByText(/Masak\s*lebih mudah,\s*lebih sedap/)).toHaveAttribute('lang', 'ms')
     expect(within(intro).getByRole('img', { name: 'mudah dan sedap!' })).toBeInTheDocument()
     expect(within(intro).getByRole('img', { name: /crispy fried chicken/ })).toBeInTheDocument()
+  })
 
-    // The catalogue spread: the range, its values, the five flavours with their sizes, and the box packs.
-    const spread = screen.getByRole('region', { name: FEATURE_SPREAD.title })
-    expect(within(spread).getByRole('heading', { level: 3, name: 'Multipurpose Crispy Frying Flour Mix' })).toBeInTheDocument()
-    expect(within(spread).getByText('Easy to Prepare')).toBeInTheDocument()
-    const flavours = within(spread)
-      .getAllByRole('figure')
-      .map((figure) => figure.textContent)
-    expect(flavours.slice(0, 5)).toEqual(['Hot & Spicy, 1 kg', 'Original, 1 kg', 'Garlic, 1 kg', 'Kaw Kaw, 1 kg', 'Mala, 520 g'])
-    expect(flavours.slice(5)).toEqual(FEATURE_SPREAD.boxPacks.map((pack) => `${pack.name}, 150 g`))
-    expect(within(spread).getByRole('link', { name: /See every pack/ })).toHaveAttribute(
-      'href',
-      `${ROUTES.products}/${FEATURE_SPREAD.productSlug}`,
+  it('lumps the whole range into one Our Products section, a tab per category', async () => {
+    const { user } = renderHome()
+    const products = screen.getByRole('region', { name: 'Our Products' })
+    expect(within(products).getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+      ...PRODUCT_CATEGORIES.map((category) => category.label),
+      'Bulk packs',
+    ])
+    for (const group of RANGE_GROUPS) {
+      await user.click(within(products).getByRole('tab', { name: group.label }))
+      const panel = within(products).getByRole('tabpanel')
+      expect(within(panel).getByText(group.labelMs)).toHaveAttribute('lang', 'ms')
+      expect(within(panel).getAllByRole('figure').map((figure) => figure.textContent?.split(',')[0])).toEqual(
+        group.packs.map((pack) => pack.name),
+      )
+      expect(within(panel).getByRole('link', { name: new RegExp(`See all ${group.label}`, 'i') })).toHaveAttribute(
+        'href',
+        categoryPath(group.id),
+      )
+    }
+  })
+
+  it('shows every product of the catalogue once across the category tabs', () => {
+    const shown = RANGE_GROUPS.flatMap((group) => group.packs.map((pack) => pack.slug))
+    expect([...shown].sort()).toEqual(PRODUCT_LINES.map((line) => line.slug).sort())
+    RANGE_GROUPS.forEach((group) =>
+      group.packs.forEach((pack) => expect(findProductLine(pack.slug)?.category).toBe(group.id)),
     )
   })
 
-  it('lays the product range out like the catalogue: each range with its Malay name and its packs', () => {
-    renderHome()
-    const ranges = document.getElementById('products') as HTMLElement
-    RANGE_GROUPS.forEach((group) => {
-      const section = within(ranges).getByRole('region', { name: group.label })
-      expect(within(section).getByText(group.labelMs)).toHaveAttribute('lang', 'ms')
-      expect(within(section).getAllByRole('figure').map((figure) => figure.textContent?.split(',')[0])).toEqual(
-        group.packs.map((pack) => pack.name),
-      )
-    })
-    const mash = within(ranges).getAllByRole('figure').find((figure) => figure.textContent?.startsWith('Mashed Potatoes'))
-    expect(mash).toHaveTextContent('Mashed Potatoes, 110 g + 20 g gravy')
-  })
-
-  it('shows the four product ranges as tiles that open the products page', () => {
-    renderHome()
-    const ranges = within(document.getElementById('products') as HTMLElement).getAllByRole('link')
-    expect(ranges).toHaveLength(PRODUCT_CATEGORIES.length)
-    ranges.forEach((link, index) => {
-      expect(link).toHaveTextContent(PRODUCT_CATEGORIES[index].label)
-      expect(link).toHaveAttribute('href', ROUTES.products)
-    })
+  it('includes the brown bulk packs, with a marked space for their photo', async () => {
+    const { user } = renderHome()
+    const products = screen.getByRole('region', { name: 'Our Products' })
+    await user.click(within(products).getByRole('tab', { name: 'Bulk packs' }))
+    const panel = within(products).getByRole('tabpanel')
+    expect(within(panel).getByRole('heading', { level: 3, name: 'Brown bulk packs' })).toBeInTheDocument()
+    expect(within(panel).getByText('[ brown bulk pack photo ]')).toHaveAttribute('aria-hidden', 'true')
+    expect(within(panel).getByRole('link', { name: /Ask a food service distributor/ })).toHaveAttribute(
+      'href',
+      distributorPath('food-service'),
+    )
   })
 
   it('shows only the settled IPO figures and one way into Investor Relations', () => {
@@ -158,7 +162,7 @@ describe('Home header', () => {
     expect(within(nav).getByRole('link', { name: 'About Us' })).toHaveAttribute('href', ROUTES.about)
     expect(within(nav).getByRole('link', { name: 'Products' })).toHaveAttribute('href', ROUTES.products)
     expect(within(nav).getByRole('link', { name: 'Investor Relations' })).toHaveAttribute('href', ROUTES.investors)
-    expect(within(nav).getByRole('link', { name: 'Sustainability' })).toHaveAttribute('href', ROUTES.sustainability)
+    expect(within(nav).queryByRole('link', { name: 'Sustainability' })).not.toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'News' })).not.toBeInTheDocument()
     const shopLinks = within(screen.getByRole('banner')).getAllByRole('link', { name: /Shop online/ })
     shopLinks.forEach((link) => expect(link).toHaveAttribute('href', ROUTES.shop))

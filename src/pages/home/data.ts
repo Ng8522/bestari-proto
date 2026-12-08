@@ -1,8 +1,9 @@
 /**
- * Home page content. The page has five sections, each laid out like the Brand Identity Guideline's layout
- * structure: the brand hero, about us, the Fried Coating Range spread, Our Product Range and going public.
+ * Home page content. The page has four sections, each laid out like the Brand Identity Guideline's layout
+ * structure: the brand hero, about us, Our Products and going public.
  */
 import { IR_MENU, ROUTES, type NavItem } from '../../content/site'
+import { categoryPath } from '../products/catalogue'
 import { PRODUCT_CATEGORIES, type ProductCategoryId } from '../products/data'
 
 export { BRAND_VALUES, HERO_DISH, KITCHEN_BACKDROP, LOGO as HOME_LOGO, TAGLINE } from '../../content/site'
@@ -13,7 +14,6 @@ export const HEADER_LINKS: NavItem[] = [
   { label: 'About Us', href: ROUTES.about },
   { label: 'Products', href: ROUTES.products },
   { label: 'Investor Relations', href: ROUTES.investors, children: IR_MENU },
-  { label: 'Sustainability', href: ROUTES.sustainability },
 ]
 
 /** The header turns solid once the page has scrolled this share of the viewport height. */
@@ -22,41 +22,7 @@ export const HEADER_SOLID_RATIO = 0.85
 /** Scrolling more than this many pixels gives the header a green backdrop, so the page never shows through the links. */
 export const HEADER_SCRIM_OFFSET_PX = 8
 
-// ---------- Catalogue spread: the guideline's "Fried Coating Range" pages, built as a section ----------
-
-export interface SpreadPack {
-  /** Pack id in the products data (crispy-frying-flour-mix). */
-  id: string
-  name: string
-}
-
-export const FEATURE_SPREAD = {
-  productSlug: 'crispy-frying-flour-mix',
-  kicker: 'Your Kitchen Solution',
-  title: 'Fried Coating Range',
-  caps: 'Crispy goodness made easy',
-  text: 'Our fried coating range helps you create crispy, golden and delicious dishes effortlessly. Made with quality ingredients, it locks in flavour and gives you that perfect crunch, every time.',
-  productKicker: 'Fried Coating Range',
-  productLead: 'Makes fried chicken crispy, juicy and delicious with every bite.',
-  /** The gold script badge on the catalogue page. */
-  badge: ['Same', 'Great Taste', 'Since 2004'],
-  /** In the catalogue's order. */
-  packs: [
-    { id: 'hot-spicy-1kg', name: 'Hot & Spicy' },
-    { id: 'original-1kg', name: 'Original' },
-    { id: 'garlic-1kg', name: 'Garlic' },
-    { id: 'kaw-kaw-1kg', name: 'Kaw Kaw' },
-    { id: 'mala-520g', name: 'Mala' },
-  ],
-  boxPacks: [
-    { id: 'hot-spicy-150g', name: 'Hot & Spicy' },
-    { id: 'original-150g', name: 'Original' },
-    { id: 'tom-yum-150g', name: 'Tom Yum' },
-    { id: 'black-pepper-150g', name: 'Black Pepper' },
-  ],
-} as const
-
-// ---------- Our Product Range: the guideline's range pages, built as a section ----------
+// ---------- Our Products: the guideline's range pages, built as a section with a tab per category ----------
 
 export interface RangePack {
   /** Product page slug and pack id in the products data. */
@@ -78,7 +44,7 @@ export interface RangeGroup {
 }
 
 const RANGE_PACKS: Record<ProductCategoryId, { labelMs: string; packs: readonly RangePack[] }> = {
-  frying: {
+  coating: {
     labelMs: 'Tepung Goreng',
     packs: [
       { slug: 'crispy-frying-flour-mix', packId: 'original-1kg', name: 'Crispy Frying Flour' },
@@ -93,22 +59,23 @@ const RANGE_PACKS: Record<ProductCategoryId, { labelMs: string; packs: readonly 
       { slug: 'chicken-stock', packId: '1kg', name: 'Chicken Stock' },
       { slug: 'golden-salted-egg', packId: '800g', name: 'Golden Salted Egg' },
       { slug: 'rasa-sedap', packId: '230g', name: 'Rasa Sedap' },
-      { slug: 'instant-curry-premix', packId: 'chicken-meat', name: 'Curry Premix' },
     ],
   },
-  dessert: {
-    labelMs: 'Pencuci Mulut & Sampingan',
+  instant: {
+    labelMs: 'Pracampur Segera',
     packs: [
-      { slug: 'custard', packId: 'original', name: 'Custard Powder' },
+      { slug: 'instant-curry-premix', packId: 'chicken-meat', name: 'Curry Premix' },
       { slug: 'instant-mashed-potatoes', packId: 'black-pepper-gravy', name: 'Mashed Potatoes', size: '110 g + 20 g gravy' },
+      { slug: 'custard', packId: 'original', name: 'Custard Powder' },
     ],
   },
-  pantry: {
-    labelMs: 'Bahan Dapur',
+  ingredients: {
+    labelMs: 'Bahan Makanan',
     packs: [
       { slug: 'spices', packId: 'chilli-100g', name: 'Spices' },
       { slug: 'starches', packId: 'potato', name: 'Potato Starch' },
       { slug: 'himalayan-rock-salt', packId: 'crystal', name: 'Himalayan Rock Salt' },
+      { slug: 'msg', packId: '1kg', name: 'Flavour Enhancer MSG' },
     ],
   },
 }
@@ -118,6 +85,6 @@ export const RANGE_GROUPS: readonly RangeGroup[] = PRODUCT_CATEGORIES.map((categ
   id: category.id,
   label: category.label,
   labelMs: RANGE_PACKS[category.id].labelMs,
-  href: ROUTES.products,
+  href: categoryPath(category.id),
   packs: RANGE_PACKS[category.id].packs,
 }))
