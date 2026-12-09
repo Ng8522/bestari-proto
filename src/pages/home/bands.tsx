@@ -14,10 +14,11 @@ import { KITCHEN_BACKDROP, RANGE_GROUPS, type RangeGroup } from './data'
 const IPO_FIGURES = IPO_GLANCE.filter((figure) => !figure.isPlaceholder)
 
 /*
- * Sections 2 to 4 of the home page. Each follows the guideline's layout structure: a headline, the
- * supporting message in spaced capitals between gold rules, then one big food or packaging image. The
- * social post and the range pages are the guideline's brand applications built as
- * live sections, not pictures of them. Styles are in styles/bands.css and components/brand.css.
+ * Sections 2, 3 and 5 of the home page; 4, the cooking videos, is CookingVideos.tsx. Each follows the
+ * guideline's layout structure: a headline, the supporting message in spaced capitals between gold rules,
+ * then one big food or packaging image. The social post and the range pages are the guideline's brand
+ * applications built as live sections, not pictures of them. Styles are in styles/bands.css and
+ * components/brand.css.
  */
 
 /** The guideline's lockup: the logo over the "mudah dan sedap!" lettering. */
@@ -88,11 +89,11 @@ const PRODUCT_TABS: readonly TabItem<RangeGroup['id'] | typeof BULK_CATEGORY.id>
 
 /**
  * 03 Our Products: the whole range in one section, a tab per category plus the brown bulk packs, over the
- * guideline's kitchen table. The Signature Wave after it runs over the table.
+ * guideline's kitchen table, whose front edge is closed by a gold line.
  */
 export function OurProducts() {
   return (
-    <section className="band band--light band--kitchen" id="products" aria-labelledby="our-products-title">
+    <section className="band band--light band--kitchen gold-edge" id="products" aria-labelledby="our-products-title">
       <img className="band__backdrop" src={KITCHEN_BACKDROP.src} alt="" width={1600} height={900} loading="lazy" />
       <div className="wrap wrap--wide">
         <h2 id="our-products-title">Our Products</h2>
@@ -103,7 +104,7 @@ export function OurProducts() {
   )
 }
 
-/** 04 Going public (Bestari Green): the IPO headline, the supporting message, its settled figures and one way into Investor Relations. */
+/** 05 Going public (Bestari Green): the IPO headline, the supporting message, its settled figures and one way into Investor Relations. */
 export function IpoBand() {
   return (
     <section className="band band--deep gold-edge" id="ipo" aria-labelledby="ipo-title">

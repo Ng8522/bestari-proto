@@ -37,23 +37,11 @@
   z-index: 2;
 }
 
-/* Product ranges into the purpose band (Bestari green): pulled up over the kitchen table at the foot of
-   the ranges band, as the wave sits over the table in the guideline's applications. */
-.home .wave--to-brand {
-  position: relative;
-  z-index: 1;
-  margin-top: calc(-1 * var(--wave-h));
-}
-
-/* Recipe videos (cream) into the IPO band: Bestari Green. */
-.home .wave--to-deep {
-  background: var(--cream);
-}
-
-/* A wave that sits between two sections must not leave a hairline gap at fractional zoom. */
-.home .wave--to-brand,
+/* Cooking videos (their sand ground) into the IPO band: Bestari Green. The margin keeps a hairline gap from showing
+   between the two at fractional zoom. */
 .home .wave--to-deep {
   margin-bottom: -1px;
+  background: var(--videos-ground);
 }
 
 /* ---------- 01 Brand hero (BrandHero.tsx) ---------- */

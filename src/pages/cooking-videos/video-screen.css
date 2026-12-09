@@ -1,0 +1,279 @@
+/* The Cooking Videos page's player with its list (VideoScreen.tsx). */
+
+/* ---------- The player, with the list beside it ---------- */
+.cv__screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.cv__frame {
+  position: relative;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--brand);
+}
+
+.cv__frame > img,
+.cv__frame > iframe,
+.cv__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.cv__poster {
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* The frame clips anything outside it, so the focus ring is drawn inside. */
+.cv__poster:focus-visible {
+  outline: 4px solid var(--saffron);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* YouTube's smaller pictures are 4:3 with black bars above and below; covering a 16:9 box crops exactly those. */
+.cv__frame > img {
+  object-fit: cover;
+}
+
+.cv__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border: 2px solid var(--bestari-gold-light);
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--bestari-cream);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+
+.cv__poster:hover .cv__play {
+  transform: scale(1.06);
+  background: var(--bestari-green-2);
+}
+
+.cv__details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px 24px;
+  /* Room for the fullest details, so the list beside it does not change height from one video to the next. */
+  min-height: 124px;
+  margin-top: 18px;
+  color: var(--ink-2);
+}
+
+.cv__details h3 {
+  font-size: var(--fs-serif-lg);
+  color: var(--brand);
+}
+
+.cv__episode {
+  font-weight: 700;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.cv__product {
+  margin-top: 8px;
+  font-size: var(--fs-sans-sm);
+}
+
+.cv__product a {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.cv__product a:hover {
+  text-decoration: underline;
+}
+
+/* English | Bahasa Melayu: two halves of one pill. */
+.cv__languages {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.cv__languages button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-weight: 700;
+  font-size: var(--fs-sans-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cv__languages button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bestari-cream);
+}
+
+/* ---------- The list: as tall as the player beside it, scrolling inside ---------- */
+.cv__side {
+  position: relative;
+}
+
+.cv__list {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bestari-green-2) transparent;
+}
+
+.cv-item {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cv-item:hover {
+  background: var(--cream);
+}
+
+.cv-item[aria-current] {
+  background: rgba(0, 98, 71, 0.12);
+}
+
+/* The list clips what is outside it, so the ring is drawn inside the row. */
+.cv-item:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.cv-item__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--cream);
+}
+
+.cv-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cv-item__time {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--brand);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: var(--fs-mono-xs);
+  line-height: 18px;
+  color: var(--bestari-cream);
+}
+
+.cv-item__text {
+  display: grid;
+  gap: 2px;
+}
+
+.cv-item__title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--fs-sans-md);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cv-item__ms {
+  font-size: var(--fs-sans-xs);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+/* ---------- Small laptops: the list is at its narrowest, so the titles get more of it ---------- */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .cv-item {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .cv-item__title {
+    font-size: var(--fs-sans-sm);
+  }
+}
+
+/* ---------- Tablet and phone: the list goes under the player ---------- */
+@media (max-width: 900px) {
+  .cv__screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .cv__details {
+    min-height: 0;
+  }
+
+  .cv__list {
+    position: static;
+    max-height: 440px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cv__play {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+  }
+
+  .cv-item {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* High-contrast mode drops background fills, so the chosen language and video get an outline instead. */
+@media (forced-colors: active) {
+  .cv__languages button[aria-pressed='true'],
+  .cv-item[aria-current] {
+    outline: 3px solid CanvasText;
+    outline-offset: -3px;
+  }
+}

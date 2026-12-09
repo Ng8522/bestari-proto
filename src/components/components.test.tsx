@@ -82,12 +82,14 @@ describe('SiteFooter', () => {
   it('shows each certification as its own mark', () => {
     renderAt(ROUTES.home)
     const certifications = within(screen.getByRole('contentinfo')).getByRole('list', { name: 'Certifications' })
-    expect(within(certifications).getAllByRole('img').map((mark) => mark.getAttribute('aria-label') ?? mark.getAttribute('alt'))).toEqual([
+    const marks = within(certifications).getAllByRole('img')
+    marks.forEach((mark) => expect(mark.getAttribute('src')).toMatch(/certs\/[\w-]+\.svg$/))
+    expect(marks.map((mark) => mark.getAttribute('alt'))).toEqual([
       'ISO 22000 food safety management, system certified',
       'HACCP food safety management, system certified',
-      'Buatan Malaysia',
+      'Buatan Malaysia, Made in Malaysia',
       'MeSTI, Kementerian Kesihatan Malaysia',
-      'Halal Malaysia, MS1500:2009, 1018-05/2004',
+      'Halal Malaysia, MS1500, 1018-05/2004',
     ])
   })
 

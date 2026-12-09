@@ -1,0 +1,57 @@
+/* Cooking Videos. Scoped under .cv; the player and its list are in video-screen.css, the hero is the shared PageHero and the tabs are styled in components/brand.css. */
+.cv__series {
+  padding: clamp(36px, 4.4vw, 56px) 0 64px;
+}
+
+.cv .tabs {
+  margin-bottom: 22px;
+}
+
+/* A link to one series scrolls to its tab: stop clear of the sticky header. */
+.cv .tabs button {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.cv__intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 18px;
+  color: var(--ink-2);
+}
+
+.cv__intro a {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.cv__intro a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 900px) {
+  .cv__series {
+    padding-bottom: 56px;
+  }
+
+  .cv .tabs button {
+    scroll-margin-top: calc(var(--nav-h) + 74px);
+  }
+}
+
+@media (max-width: 560px) {
+  .cv .tabs button {
+    height: 40px;
+    padding: 0 14px;
+  }
+}
+
+/* High-contrast mode drops background fills, so the chosen tab gets an outline instead. */
+@media (forced-colors: active) {
+  .cv .tabs button[aria-selected='true'] {
+    outline: 3px solid CanvasText;
+    outline-offset: -3px;
+  }
+}

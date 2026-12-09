@@ -125,9 +125,11 @@
   width: 100%;
 }
 
+/* The dish's faded edges (garlic, pepper bowl, greens) tuck behind the packs: the packs are always drawn
+   on top, so no pack is ever covered. */
 .scene__dish {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   flex: none;
   width: clamp(340px, 46vw, 680px);
   height: auto;
@@ -136,7 +138,7 @@
 
 .scene__packs {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   gap: clamp(4px, 0.8vw, 12px);
@@ -173,29 +175,27 @@
   display: grid;
   place-items: center;
   flex: 0 1 136px;
-  height: 96px;
+  height: 120px;
   padding: 8px 12px;
   border-radius: 12px;
   background: #fff;
-  /* The marks are printed in black on every pack. */
-  color: #1d1d1b;
 }
 
-.certs svg {
-  width: 100%;
-  max-width: 106px;
-  height: auto;
-}
-
+/* Vectors: each fills its tile, at its own proportions. */
 .certs img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 80px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 
-/* ---------- Category tabs (Tabs, pill variant) on the home and products pages ---------- */
+.certs .certs__on-green {
+  background: var(--bestari-green);
+}
+
+/* ---------- Category tabs (Tabs, pill variant) on the home, products and cooking videos pages ---------- */
 .prod .tabs,
+.cv .tabs,
 .home .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -203,6 +203,7 @@
 }
 
 .prod .tabs button,
+.cv .tabs button,
 .home .tabs button {
   height: 44px;
   padding: 0 18px;
@@ -218,11 +219,13 @@
 }
 
 .prod .tabs button:hover,
+.cv .tabs button:hover,
 .home .tabs button:hover {
   border-color: var(--ink);
 }
 
 .prod .tabs button[aria-selected='true'],
+.cv .tabs button[aria-selected='true'],
 .home .tabs button[aria-selected='true'] {
   background: var(--ink);
   border-color: var(--ink);

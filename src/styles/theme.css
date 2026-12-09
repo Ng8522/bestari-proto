@@ -580,9 +580,16 @@ p {
   margin-bottom: 0;
 }
 
-/* Room for all five marks on one row. */
+/* All five marks on one row, as large as it allows, so their small print reads. */
 .foot__certs .certs {
-  flex: 0 1 720px;
+  flex: 1 1 560px;
+  max-width: 880px;
+}
+
+@media (min-width: 601px) {
+  .foot__certs .certs li {
+    flex-basis: calc((100% - 40px) / 5);
+  }
 }
 
 .foot__bottom {
@@ -639,18 +646,34 @@ p {
 }
 
 /* Just above the 900px fold, the bar is at its tightest. */
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   :root {
     --nav-logo-h: 52px;
   }
 
   .nav__bar,
   .nav__links {
-    gap: 14px;
+    gap: 12px;
+  }
+
+  /* Six links have to fit beside the logo and the Shop button. */
+  .nav__links {
+    font-size: 13px;
   }
 
   .nav__bar > .nav__shop {
     padding-inline: 18px;
+  }
+}
+
+/* The last few pixels for six links: slimmer margins, and the Shop button without its arrow. */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .nav .nav__bar {
+    padding-inline: 24px;
+  }
+
+  .nav__bar > .nav__shop .arr {
+    display: none;
   }
 }
 

@@ -1,6 +1,7 @@
-/* Home: sections 2 to 4 (bands.tsx). Each follows the guideline's layout structure: a centred headline, the
-   supporting message in spaced capitals between gold rules, then one big food or packaging image. The
-   grounds are Warm Cream and Bestari Green, from the brand palette. */
+/* Home: sections 2, 3 and 5 (bands.tsx; section 4, the cooking videos, is videos.css). Each follows the
+   guideline's layout structure: a centred headline, the supporting message in spaced capitals between gold
+   rules, then one big food or packaging image. The grounds are Warm Cream and Bestari Green, from the brand
+   palette. */
 .home .band {
   padding-block: clamp(40px, 4.8vw, 68px);
   text-align: center;
@@ -172,13 +173,11 @@
 
 /* ---------- 03 Our Products ---------- */
 /* As in the guideline's range pages: the packs stand on the soft-focus kitchen table under a cream light
-   that keeps the titles clear. The Signature Wave that follows (.wave--to-brand) is pulled up over the
-   table's front edge, so the band leaves room for it. */
+   that keeps the titles clear. */
 .home .band--kitchen {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-bottom: calc(clamp(24px, 3vw, 44px) + var(--wave-h));
 }
 
 .home .band__backdrop {
@@ -241,7 +240,7 @@
   margin-inline: auto;
 }
 
-/* ---------- 04 Going public ---------- */
+/* ---------- 05 Going public ---------- */
 .home .figures {
   width: 100%;
   margin-top: 8px;

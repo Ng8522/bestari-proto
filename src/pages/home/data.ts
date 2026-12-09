@@ -1,8 +1,9 @@
 /**
- * Home page content. The page has four sections, each laid out like the Brand Identity Guideline's layout
- * structure: the brand hero, about us, Our Products and going public.
+ * Home page content. The page has five sections, each laid out like the Brand Identity Guideline's layout
+ * structure: the brand hero, about us, Our Products, cooking videos and going public.
  */
 import { IR_MENU, ROUTES, type NavItem } from '../../content/site'
+import { VIDEO_SERIES, type CookingVideo } from '../cooking-videos/data'
 import { categoryPath } from '../products/catalogue'
 import { PRODUCT_CATEGORIES, type ProductCategoryId } from '../products/data'
 
@@ -13,7 +14,9 @@ export const HEADER_LINKS: NavItem[] = [
   { label: 'Home', href: '#top' },
   { label: 'About Us', href: ROUTES.about },
   { label: 'Products', href: ROUTES.products },
+  { label: 'Cooking Videos', href: ROUTES.cookingVideos },
   { label: 'Investor Relations', href: ROUTES.investors, children: IR_MENU },
+  { label: 'Halal Policy', href: ROUTES.halalPolicy },
 ]
 
 /** The header turns solid once the page has scrolled this share of the viewport height. */
@@ -88,3 +91,13 @@ export const RANGE_GROUPS: readonly RangeGroup[] = PRODUCT_CATEGORIES.map((categ
   href: categoryPath(category.id),
   packs: RANGE_PACKS[category.id].packs,
 }))
+
+// ---------- Cooking videos ----------
+
+export interface HomeVideo {
+  seriesLabel: string
+  video: CookingVideo
+}
+
+/** The first video of every series on the Cooking Videos page, so a new #ResipiBestari episode shows up here by itself. */
+export const HOME_VIDEOS: readonly HomeVideo[] = VIDEO_SERIES.map((series) => ({ seriesLabel: series.label, video: series.videos[0] }))

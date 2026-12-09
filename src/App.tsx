@@ -4,6 +4,8 @@ import { Layout } from './components/chrome'
 import { ScrollManager } from './components/routing'
 import { ROUTES } from './content/site'
 import { AboutPage } from './pages/about/AboutPage'
+import { CookingVideosPage } from './pages/cooking-videos/CookingVideosPage'
+import { HalalPolicyPage } from './pages/halal/HalalPolicyPage'
 import { HomePage } from './pages/home/HomePage'
 import { IrHomePage } from './pages/investors/home/IrHomePage'
 import { IrLayout } from './pages/investors/IrLayout'
@@ -29,6 +31,7 @@ export function AppRoutes() {
           <Route path={ROUTES.about} element={<AboutPage />} />
           <Route path={ROUTES.products} element={<ProductsPage />} />
           <Route path={`${ROUTES.products}/:slug`} element={<ProductDetailPage />} />
+          <Route path={ROUTES.cookingVideos} element={<CookingVideosPage />} />
           <Route path={ROUTES.investors} element={<IrLayout />}>
             <Route index element={<IrHomePage />} />
             <Route path="contact" element={<IrContactPage />} />
@@ -38,6 +41,7 @@ export function AppRoutes() {
           <Route path={ROUTES.distributors} element={<WhereToBuyPage />} />
           <Route path={ROUTES.legacyWhereToBuy} element={<Navigate to={ROUTES.distributors} replace />} />
           <Route path={ROUTES.legacyOnsiteOutlets} element={<Navigate to={ROUTES.distributors} replace />} />
+          <Route path={ROUTES.halalPolicy} element={<HalalPolicyPage />} />
           <Route path={ROUTES.sustainability} element={<SustainabilityPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -1,0 +1,334 @@
+/* ---------- 04 Cooking videos (CookingVideos.tsx) ---------- */
+/* White cards set slightly askew in a row that runs off the screen's edges and scrolls sideways, over a sand
+   ground that dips into a V under them. The last card leads to the Cooking Videos page. */
+.home {
+  /* Warm Cream with a little Bestari Gold, under a fine grain. The Signature Wave after the section sits on it too. */
+  --videos-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .16 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    #eee1c6;
+}
+
+.home .band--videos {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(28px, 3.2vw, 44px);
+  /* Room under the row for the ground's V. */
+  padding-bottom: clamp(28px, 3.4vw, 48px);
+}
+
+/* The ground: level at the sides, curving down into a V at the middle. */
+.home .band--videos::before {
+  content: '';
+  position: absolute;
+  top: 58%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: var(--videos-ground);
+  clip-path: polygon(
+    0 0,
+    10% 3.2%,
+    20% 12.8%,
+    30% 28.8%,
+    40% 51.2%,
+    50% 80%,
+    60% 51.2%,
+    70% 28.8%,
+    80% 12.8%,
+    90% 3.2%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* ---------- The row ---------- */
+/* Full width, with the first card in line with the headline's column (.wrap: 1200px less 40px a side). It
+   stops with a card at its start (scroll snap) and glides when the arrows move it. Its own scrollbar is
+   hidden: the arrows and the bar under it (.vcards__controls) stand in for it. */
+.home .vcards {
+  --vcards-pad: max(40px, calc((100% - var(--wrap)) / 2 + 40px));
+  display: flex;
+  gap: clamp(20px, 2.6vw, 36px);
+  /* Room above and below for the tilted corners and the shadows. */
+  padding: 20px var(--vcards-pad) 22px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--vcards-pad);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  list-style: none;
+  text-align: left;
+}
+
+.home .vcards::-webkit-scrollbar {
+  display: none;
+}
+
+/* A mouse can drag the row (useCardRow.ts), so pressing and moving it never selects the cards' words and
+   pictures. While it is dragged, the row follows the pointer exactly: no snapping, no gliding. */
+@media (hover: hover) and (pointer: fine) {
+  .home .vcards {
+    cursor: grab;
+    user-select: none;
+  }
+}
+
+.home .vcards.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.home .vcards.is-dragging a,
+.home .vcards.is-dragging button {
+  cursor: grabbing;
+}
+
+/* ---------- Under the row: the arrows and the bar between them ---------- */
+.home .vcards__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(100% - 40px, 520px);
+  margin: 0 auto;
+}
+
+.home .vcards__controls[hidden] {
+  display: none;
+}
+
+.home .vcards__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--bestari-green);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--bestari-green);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.home .vcards__arrow:hover:not([aria-disabled='true']) {
+  background: var(--bestari-green);
+  color: var(--bestari-cream);
+}
+
+.home .vcards__arrow[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.home .vcards__track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(205, 157, 83, 0.35);
+}
+
+/* How much of the row is on screen, and where: set from the row's scroll position (useCardRow.ts). */
+.home .vcards__thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--thumb-start, 0) * 100%);
+  width: calc(var(--thumb-size, 1) * 100%);
+  border-radius: 999px;
+  background: var(--bestari-green);
+}
+
+/* ---------- A card ---------- */
+.home .vcard {
+  flex: none;
+  width: clamp(250px, 26vw, 340px);
+  padding: 14px 14px 20px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(74, 52, 18, 0.08),
+    0 16px 34px rgba(74, 52, 18, 0.16);
+  scroll-snap-align: start;
+  transform: rotate(-2.5deg);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.home .vcard:nth-child(even) {
+  transform: translateY(12px) rotate(2deg);
+}
+
+/* A card straightens up when it is focused or playing, and when a mouse rests on it: not while the row is
+   dragged or scrolled under the pointer, where the cards would twitch one after another. */
+.home .vcard:focus-within,
+.home .vcard[data-playing] {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home .vcards:not(.is-dragging) .vcard:hover {
+    transform: none;
+  }
+}
+
+.home .vcard__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--brand);
+}
+
+.home .vcard__play {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.home .vcard__play img,
+.home .vcard__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* The card clips what is outside the picture, so the focus ring is drawn inside. */
+.home .vcard__play:focus-visible {
+  outline: 4px solid var(--saffron);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* The round play button, and the arrow on the last card. */
+.home .vcard__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--bestari-gold-light);
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--bestari-cream);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.home .vcard__play .vcard__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -28px 0 0 -28px;
+}
+
+.home .vcard__play:hover .vcard__icon,
+.home .vcard__more:hover .vcard__icon {
+  transform: scale(1.08);
+}
+
+.home .vcard__time {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--brand);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: var(--fs-mono-xs);
+  line-height: 18px;
+  color: var(--bestari-cream);
+}
+
+.home .vcard__meta {
+  display: block;
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.home .vcard__title {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--bestari-green);
+}
+
+/* ---------- The last card: View more ---------- */
+.home .vcard--more {
+  display: flex;
+}
+
+.home .vcard__more {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1.5px dashed rgba(205, 157, 83, 0.7);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.home .vcard__more .vcard__icon {
+  margin-bottom: 10px;
+}
+
+.home .vcard__more .vcard__meta {
+  margin-top: 0;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Phones: the row starts at the screen's own margin ---------- */
+@media (max-width: 900px) {
+  .home .vcards {
+    --vcards-pad: 20px;
+  }
+}
+
+/* The arrows jump straight to the next cards instead of gliding. */
+@media (prefers-reduced-motion: reduce) {
+  .home .vcards {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .home .band--videos::before {
+    top: 66%;
+  }
+
+  .home .vcards {
+    gap: 18px;
+  }
+
+  .home .vcard {
+    width: min(78vw, 300px);
+  }
+}
+
+/* High-contrast mode drops the white card and its shadow, so each card keeps an outline. */
+@media (forced-colors: active) {
+  .home .vcard {
+    outline: 1px solid CanvasText;
+  }
+}

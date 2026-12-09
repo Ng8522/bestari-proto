@@ -285,6 +285,6 @@
 }
 
 /* Cream tiles on the white card. */
-.about .hq .certs li {
+.about .hq .certs li:not(.certs__on-green) {
   background: var(--cream);
 }

@@ -24,13 +24,16 @@ export const ROUTES = {
   home: '/',
   about: '/about-us',
   products: '/products',
+  /** The address bestarifood.com already uses, so links shared from it keep working. */
+  cookingVideos: '/cookingvideos',
   investors: IR_BASE,
   shop: '/shop',
   distributors: '/distributors',
+  halalPolicy: '/halal-policy',
   /** Old URLs for the distributors page, kept so shared links still land on it. */
   legacyWhereToBuy: '/where-to-buy',
   legacyOnsiteOutlets: '/onsite-outlets',
-  /** Out of the menus since the December 2026 review; the page still opens from its own link. */
+  /** For B2B and investor readers, so it is not in the public menus (Halal Policy is); it opens from its own link. */
   sustainability: '/sustainability',
 } as const
 
@@ -99,7 +102,9 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Home', href: ROUTES.home },
   { label: 'About Us', href: ROUTES.about },
   { label: 'Products', href: ROUTES.products },
+  { label: 'Cooking Videos', href: ROUTES.cookingVideos },
   { label: 'Investor Relations', href: ROUTES.investors, children: IR_MENU },
+  { label: 'Halal Policy', href: ROUTES.halalPolicy },
 ]
 
 export const SHOP_CTA: LinkItem = { label: 'Shop online', href: ROUTES.shop }
@@ -115,6 +120,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'About us', href: ROUTES.about },
       { label: 'Our journey', href: `${ROUTES.about}#journey` },
+      { label: 'Halal policy', href: ROUTES.halalPolicy },
       { label: 'Contact', href: COMPANY.email.href },
     ],
   },
@@ -131,6 +137,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Shop',
     links: [
       { label: 'Our products', href: ROUTES.products },
+      { label: 'Cooking videos', href: ROUTES.cookingVideos },
       { label: 'Shop Today', href: ROUTES.shop },
       { label: 'Our distributors', href: ROUTES.distributors },
       { label: 'Bulk / F&B', href: `${ROUTES.shop}#trade` },
@@ -147,11 +154,14 @@ export interface SocialLink extends LinkItem {
   platform: SocialPlatform
 }
 
-/** Footer social icons. Placeholder URLs: swap in the brand's real page links when they are confirmed. */
+/** Bestari's own channel: the one every video on the cooking videos page belongs to. */
+export const YOUTUBE_CHANNEL = 'https://www.youtube.com/@BestariFood'
+
+/** Footer social icons. Facebook and Instagram are placeholder URLs: swap in the real page links when they are confirmed. */
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
   { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
-  { platform: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/' },
+  { platform: 'youtube', label: 'YouTube', href: YOUTUBE_CHANNEL },
 ]
 
 export const LEGAL = {

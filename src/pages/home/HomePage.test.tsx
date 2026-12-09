@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../../App'
 import { distributorPath, ROUTES } from '../../content/site'
+import { VIDEO_SERIES, type VideoSeriesId } from '../cooking-videos/data'
 import { categoryPath, findProductLine } from '../products/catalogue'
 import { PRODUCT_CATEGORIES, PRODUCT_LINES } from '../products/data'
 import { HEADER_SCRIM_OFFSET_PX, RANGE_GROUPS } from './data'
@@ -16,6 +17,28 @@ function renderHome() {
     </MemoryRouter>,
   )
   return { user }
+}
+
+/** The first video of one series on the Cooking Videos page. */
+function firstVideoOf(id: VideoSeriesId) {
+  const series = VIDEO_SERIES.find((candidate) => candidate.id === id)
+  if (!series) throw new Error(`No video series ${id}`)
+  return series.videos[0]
+}
+
+/**
+ * jsdom lays nothing out: give the card row the sizes it has on a screen 1000px wide (cards 300px wide, 900px
+ * of the row hidden to the right) and a scroll position that can be set. Returns the stand-in for scrollBy.
+ */
+function sizeCardRow(row: HTMLElement) {
+  Object.defineProperty(row, 'clientWidth', { configurable: true, value: 1000 })
+  Object.defineProperty(row, 'scrollWidth', { configurable: true, value: 1900 })
+  Object.defineProperty(row, 'scrollLeft', { configurable: true, writable: true, value: 0 })
+  Object.defineProperty(row.firstElementChild, 'offsetWidth', { configurable: true, value: 300 })
+  const scrollBy = vi.fn()
+  row.scrollBy = scrollBy
+  fireEvent.scroll(row)
+  return scrollBy
 }
 
 function setScrollY(value: number) {
@@ -61,20 +84,20 @@ describe('Home page', () => {
     expect(document.title).toBe('Bestari Food Berhad | Mudah dan Sedap!')
   })
 
-  it('has four sections, each with a headline and a supporting message, as in the layout structure', () => {
+  it('has five sections, each with a headline and a supporting message, as in the layout structure', () => {
     renderHome()
     const main = screen.getByRole('main')
     const sections = Array.from(main.children).filter((child) => child.tagName === 'SECTION')
-    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'ipo'])
+    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'videos', 'ipo'])
     expect(sections.map((section) => section.querySelector('h1, h2')?.textContent)).toEqual([
       'Your Kitchen Solution',
       'Mudah & sedap since 2004.',
       'Our Products',
+      'Cook along with Bestari.',
       'Bestari Food Berhad is going public.',
     ])
-    // No banner slider, recipe videos, news or careers any more.
+    // No banner slider, news or careers any more.
     for (const gone of ['featured', 'latest', 'careers', 'catalogue']) expect(document.getElementById(gone)).toBeNull()
-    expect(screen.queryByRole('list', { name: 'Recipe videos' })).toBeNull()
 
     // About us: the supporting message, the three values and one way into the story.
     const intro = document.getElementById('about') as HTMLElement
@@ -142,6 +165,114 @@ describe('Home page', () => {
     )
   })
 
+  it('shows a card for the first video of every series, then View more for all of them', () => {
+    renderHome()
+    const videos = screen.getByRole('region', { name: 'Cook along with Bestari.' })
+    expect(within(videos).getByText('Cooking videos')).toHaveClass('support')
+    const cards = within(within(videos).getByRole('list', { name: 'Cooking videos' })).getAllByRole('listitem')
+    expect(cards).toHaveLength(VIDEO_SERIES.length + 1)
+    VIDEO_SERIES.forEach((series, index) => {
+      expect(within(cards[index]).getByRole('heading', { level: 3, name: series.videos[0].title })).toBeInTheDocument()
+      expect(within(cards[index]).getByText(series.label)).toBeInTheDocument()
+    })
+    const viewMore = within(cards[VIDEO_SERIES.length]).getByRole('link', { name: /View more/ })
+    expect(viewMore).toHaveAttribute('href', ROUTES.cookingVideos)
+  })
+
+  it('plays a video inside its card, one at a time, and asks nothing of YouTube’s player before that', async () => {
+    const { user } = renderHome()
+    const videos = screen.getByRole('region', { name: 'Cook along with Bestari.' })
+    expect(document.querySelector('iframe')).toBeNull()
+    // The pictures come from YouTube too: they wait until the visitor scrolls near them.
+    const pictures = videos.querySelectorAll('img')
+    expect(pictures).toHaveLength(VIDEO_SERIES.length)
+    pictures.forEach((picture, index) => {
+      expect(picture).toHaveAttribute('loading', 'lazy')
+      expect(picture.getAttribute('src')).toContain(`i.ytimg.com/vi/${VIDEO_SERIES[index].videos[0].youtubeId}/`)
+    })
+
+    const curry = firstVideoOf('curry')
+    await user.click(within(videos).getByRole('button', { name: `Play video: ${curry.title}` }))
+    const player = within(videos).getByTitle(`Bestari video: ${curry.title}`)
+    expect(player).toHaveAttribute('src', `https://www.youtube-nocookie.com/embed/${curry.youtubeId}?autoplay=1&rel=0`)
+    expect(player.closest('li')).toHaveTextContent(curry.title)
+    // The play button is gone: keyboard and screen reader users land on the player, which is named by its title.
+    expect(player).toHaveFocus()
+
+    const episode = firstVideoOf('resipi-bestari')
+    await user.click(within(videos).getByRole('button', { name: `Play video: ${episode.title}` }))
+    expect(videos.querySelectorAll('iframe')).toHaveLength(1)
+    expect(within(videos).getByTitle(`Bestari video: ${episode.title}`)).toHaveFocus()
+    // The first card is a picture with a play button again.
+    expect(within(videos).getByRole('button', { name: `Play video: ${curry.title}` })).toBeInTheDocument()
+  })
+
+  it('moves the card row a screenful at a time with arrow buttons that stop at its ends', async () => {
+    const { user } = renderHome()
+    const videos = screen.getByRole('region', { name: 'Cook along with Bestari.' })
+    const row = within(videos).getByRole('list', { name: 'Cooking videos' })
+    const scrollBy = sizeCardRow(row)
+    const previous = within(videos).getByRole('button', { name: 'Previous videos' })
+    const next = within(videos).getByRole('button', { name: 'Next videos' })
+    expect(previous).toHaveAttribute('aria-controls', row.id)
+    expect(previous).toHaveAttribute('aria-disabled', 'true')
+    expect(next).toHaveAttribute('aria-disabled', 'false')
+
+    // Three 300px cards fit in 1000px: one press moves on by three.
+    await user.click(next)
+    expect(scrollBy).toHaveBeenLastCalledWith({ left: 900 })
+
+    row.scrollLeft = 900
+    fireEvent.scroll(row)
+    expect(next).toHaveAttribute('aria-disabled', 'true')
+    expect(previous).toHaveAttribute('aria-disabled', 'false')
+    // At the end the button stays put for keyboard users, and does nothing.
+    await user.click(next)
+    expect(scrollBy).toHaveBeenCalledTimes(1)
+    await user.click(previous)
+    expect(scrollBy).toHaveBeenLastCalledWith({ left: -900 })
+  })
+
+  it('lets a mouse drag the card row without starting the video it was pressed on', () => {
+    renderHome()
+    const videos = screen.getByRole('region', { name: 'Cook along with Bestari.' })
+    const row = within(videos).getByRole('list', { name: 'Cooking videos' })
+    sizeCardRow(row)
+    const first = firstVideoOf('how-to-use')
+    const play = within(videos).getByRole('button', { name: `Play video: ${first.title}` })
+
+    fireEvent.pointerDown(play, { pointerType: 'mouse', button: 0, clientX: 600 })
+    fireEvent.pointerMove(play, { pointerType: 'mouse', clientX: 400 })
+    expect(row.scrollLeft).toBe(200)
+    fireEvent.pointerUp(play, { pointerType: 'mouse', clientX: 400 })
+    fireEvent.click(play)
+    expect(videos.querySelector('iframe')).toBeNull()
+
+    // A press that hardly moves is still a click.
+    fireEvent.pointerDown(play, { pointerType: 'mouse', button: 0, clientX: 600 })
+    fireEvent.pointerMove(play, { pointerType: 'mouse', clientX: 598 })
+    fireEvent.pointerUp(play, { pointerType: 'mouse', clientX: 598 })
+    fireEvent.click(play)
+    expect(within(videos).getByTitle(`Bestari video: ${first.title}`)).toBeInTheDocument()
+    expect(row.scrollLeft).toBe(200)
+  })
+
+  it('still plays from the keyboard after a mouse drag ends outside the card row', () => {
+    renderHome()
+    const videos = screen.getByRole('region', { name: 'Cook along with Bestari.' })
+    const row = within(videos).getByRole('list', { name: 'Cooking videos' })
+    sizeCardRow(row)
+    const curry = firstVideoOf('curry')
+    const play = within(videos).getByRole('button', { name: `Play video: ${curry.title}` })
+
+    fireEvent.pointerDown(play, { pointerType: 'mouse', button: 0, clientX: 600 })
+    fireEvent.pointerMove(play, { pointerType: 'mouse', clientX: 300 })
+    fireEvent.pointerLeave(row, { pointerType: 'mouse' })
+    // Enter or Space on a button: a click with no mouse behind it (detail 0).
+    fireEvent.click(play, { detail: 0 })
+    expect(within(videos).getByTitle(`Bestari video: ${curry.title}`)).toBeInTheDocument()
+  })
+
   it('shows only the settled IPO figures and one way into Investor Relations', () => {
     renderHome()
     const ipo = document.getElementById('ipo') as HTMLElement
@@ -162,6 +293,7 @@ describe('Home header', () => {
     expect(within(nav).getByRole('link', { name: 'About Us' })).toHaveAttribute('href', ROUTES.about)
     expect(within(nav).getByRole('link', { name: 'Products' })).toHaveAttribute('href', ROUTES.products)
     expect(within(nav).getByRole('link', { name: 'Investor Relations' })).toHaveAttribute('href', ROUTES.investors)
+    expect(within(nav).getByRole('link', { name: 'Halal Policy' })).toHaveAttribute('href', ROUTES.halalPolicy)
     expect(within(nav).queryByRole('link', { name: 'Sustainability' })).not.toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'News' })).not.toBeInTheDocument()
     const shopLinks = within(screen.getByRole('banner')).getAllByRole('link', { name: /Shop online/ })
