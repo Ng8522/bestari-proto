@@ -245,14 +245,15 @@ describe('Home page', () => {
     fireEvent.pointerMove(play, { pointerType: 'mouse', clientX: 400 })
     expect(row.scrollLeft).toBe(200)
     fireEvent.pointerUp(play, { pointerType: 'mouse', clientX: 400 })
-    fireEvent.click(play)
+    // A mouse click counts its presses (detail 1); a keyboard's has none.
+    fireEvent.click(play, { detail: 1 })
     expect(videos.querySelector('iframe')).toBeNull()
 
     // A press that hardly moves is still a click.
     fireEvent.pointerDown(play, { pointerType: 'mouse', button: 0, clientX: 600 })
     fireEvent.pointerMove(play, { pointerType: 'mouse', clientX: 598 })
     fireEvent.pointerUp(play, { pointerType: 'mouse', clientX: 598 })
-    fireEvent.click(play)
+    fireEvent.click(play, { detail: 1 })
     expect(within(videos).getByTitle(`Bestari video: ${first.title}`)).toBeInTheDocument()
     expect(row.scrollLeft).toBe(200)
   })
