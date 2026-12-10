@@ -18,8 +18,8 @@ export function OriginSection() {
           <h2 id="origin-title">A crispy idea that changed fried chicken night.</h2>
           <p>Bestari began as a maker of just one product: a Crispy Fried Chicken Coating Mix.</p>
           <p>
-            Then we noticed something. Our customers found real joy in frying chicken at home, because a traditionally
-            time-consuming dish had become simple. It saved families the cost of dining out, and it brought them closer
+            Then we noticed something. Our customers found real joy in frying chicken at home because the mix made a
+            time-consuming dish easier to prepare. It saved families the cost of dining out, and it brought them closer
             together.
           </p>
           <div className="psst">

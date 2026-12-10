@@ -209,7 +209,7 @@ export interface StructureOwner {
 
 const PERCENT_SCALE = 10
 
-/** The holding company's shareholders after the IPO: the selling shareholder, then the public as one box. */
+/** The holding company's shareholders on listing: the major shareholder, then the public as one box. */
 export function structureOwners(): StructureOwner[] {
   const major = POST_IPO_HOLDINGS.find((holding) => holding.label === IPO_TERMS.sellingShareholder)
   const others = POST_IPO_HOLDINGS.filter((holding) => holding !== major)

@@ -67,10 +67,6 @@
     justify-self: center;
   }
 
-  .ir .donut::after {
-    inset: 48px;
-  }
-
   .ir .people {
     grid-template-columns: 1fr;
   }

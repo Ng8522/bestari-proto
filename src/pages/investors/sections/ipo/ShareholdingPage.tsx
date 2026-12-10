@@ -41,7 +41,7 @@ const HOLDING_ROWS: readonly HoldingRow[] = [
 const HOLDING_COLUMNS: readonly Column<HoldingRow>[] = [
   { key: 'label', header: 'Shareholder', render: (row) => row.label, isRowHeader: true },
   { key: 'basis', header: 'Basis', render: (row) => row.basis },
-  { key: 'percent', header: '% after IPO', render: (row) => row.percent.toFixed(1), align: 'right' },
+  { key: 'percent', header: '% on listing', render: (row) => row.percent.toFixed(1), align: 'right' },
 ]
 
 /** The owner's role in the Group, where the prospectus names them as a director or key manager. */
@@ -57,28 +57,28 @@ const OWNER_COLUMNS: readonly Column<Owner>[] = [
   { key: 'percent', header: '% of Core Perpetual', render: (owner) => owner.percent, align: 'right' },
 ]
 
-type ShareholdingTab = 'after-ipo' | 'owners'
+type ShareholdingTab = 'on-listing' | 'owners'
 
-/** Shareholding Structure: who owns Bestari Food Berhad after the IPO, and who owns the selling shareholder. */
+/** Shareholding Structure: who owns Bestari Food Berhad on listing, and who owns its major shareholder. */
 export function IpoShareholdingPage() {
   return <SectionTabs tabs={SHAREHOLDING_TABS} />
 }
 
-function AfterIpo() {
+function OnListing() {
   return (
-    <Panel title="Shareholding after the IPO" sub={`Percentage of the enlarged share capital of ${IPO_TERMS.enlargedShares}`}>
+    <Panel title="Shareholding on listing" sub={`Percentage of the enlarged share capital of ${IPO_TERMS.enlargedShares}`}>
       <Donut
-        label="Shareholding after the IPO"
+        label="Shareholding on listing"
         slices={HOLDING_SLICES}
         centre={
           <span>
-            <b>{POST_IPO_SHARES}</b>shares post-IPO
+            <b>{POST_IPO_SHARES}</b>shares on listing
           </span>
         }
       />
       <div className="ipo-total-last">
         <DataTable
-          caption="Shareholding after the IPO"
+          caption="Shareholding on listing"
           columns={HOLDING_COLUMNS}
           rows={HOLDING_ROWS}
           rowKey={(row) => row.label}
@@ -90,9 +90,9 @@ function AfterIpo() {
   )
 }
 
-function SellingShareholderOwners() {
+function MajorShareholderOwners() {
   return (
-    <Panel title={`Shareholders of ${IPO_TERMS.sellingShareholder}`} sub="The major shareholder and selling shareholder">
+    <Panel title={`Shareholders of ${IPO_TERMS.sellingShareholder}`} sub="Our major shareholder">
       <DataTable
         caption={`Shareholders of ${IPO_TERMS.sellingShareholder}`}
         columns={OWNER_COLUMNS}
@@ -106,6 +106,6 @@ function SellingShareholderOwners() {
 }
 
 const SHAREHOLDING_TABS: readonly SectionTab<ShareholdingTab>[] = [
-  { id: 'after-ipo', label: 'After the IPO', content: <AfterIpo /> },
-  { id: 'owners', label: 'Selling shareholder', content: <SellingShareholderOwners /> },
+  { id: 'on-listing', label: 'On listing', content: <OnListing /> },
+  { id: 'owners', label: 'Core Perpetual Sdn Bhd', content: <MajorShareholderOwners /> },
 ]

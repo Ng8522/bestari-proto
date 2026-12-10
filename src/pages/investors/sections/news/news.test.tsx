@@ -108,7 +108,7 @@ describe('News Centre › Press Releases', () => {
     expect(items[0]).toHaveTextContent('23 Oct 2026')
     expect(items[0]).toHaveTextContent('SC approval')
     items.forEach((item) => expect(item).toHaveTextContent('Done'))
-    expect(main.getByRole('link', { name: 'IPO Timetable' })).toHaveAttribute('href', irPath('ipo-centre', 'timetable'))
+    expect(main.getByRole('link', { name: 'Listing Timetable' })).toHaveAttribute('href', irPath('listing-centre', 'timetable'))
   })
 })
 

@@ -10,8 +10,8 @@ import { BULK_CATEGORY } from '../products/data'
 import { BulkPacks } from '../products/parts'
 import { KITCHEN_BACKDROP, RANGE_GROUPS, type RangeGroup } from './data'
 
-/** Only the settled IPO figures; the price and listing date stay on the IR pages until they are set. */
-const IPO_FIGURES = IPO_GLANCE.filter((figure) => !figure.isPlaceholder)
+/** Only the settled figures of the offering; the price and listing date stay on the IR pages until they are set. */
+const LISTING_FIGURES = IPO_GLANCE.filter((figure) => !figure.isPlaceholder)
 
 /*
  * Sections 2, 3 and 5 of the home page; 4, the cooking videos, is CookingVideos.tsx. Each follows the
@@ -104,18 +104,24 @@ export function OurProducts() {
   )
 }
 
-/** 05 Going public (Bestari Green): the IPO headline, the supporting message, its settled figures and one way into Investor Relations. */
-export function IpoBand() {
+/**
+ * 05 Listing (Bestari Green): the headline, the supporting message, the settled figures of the offering and one way
+ * into Investor Relations. Each value fits on one line, with any "Up to" on a small line above it, so the values
+ * share a baseline and the labels line up under them.
+ */
+export function ListingBand() {
   return (
-    <section className="band band--deep gold-edge" id="ipo" aria-labelledby="ipo-title">
+    <section className="band band--deep gold-edge" id="listing" aria-labelledby="listing-title">
       <div className="wrap">
-        <h2 id="ipo-title">Bestari Food Berhad is going public.</h2>
-        <p className="support">Main Market of Bursa Malaysia · SC approved 23 Oct 2026</p>
+        <h2 id="listing-title">Bestari Food Berhad is preparing for listing.</h2>
+        <p className="support">Proposed listing on the Main Market of Bursa Malaysia</p>
         <dl className="figures">
-          {IPO_FIGURES.map((figure) => (
+          {LISTING_FIGURES.map((figure) => (
             <div key={figure.label}>
               <dt>{figure.label}</dt>
-              <dd>{figure.value}</dd>
+              <dd>
+                <small>{figure.qualifier}</small> <span>{figure.value}</span>
+              </dd>
             </div>
           ))}
         </dl>

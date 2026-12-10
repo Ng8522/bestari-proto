@@ -32,7 +32,7 @@ export const TERMS_SECTIONS: readonly TermsSection[] = [
     title: 'Not an offer',
     paragraphs: [
       'Nothing on this website is an offer for subscription or purchase of, or an invitation to subscribe for or purchase, any securities of ours, in Malaysia or anywhere else. It is not directed at anyone in a jurisdiction where publishing or using it would be unlawful.',
-      'Applications for shares in our initial public offering may be made only on the basis of the prospectus registered with the Securities Commission Malaysia (SC), in the manner it sets out. The draft prospectus on the SC’s prospectus exposure page is unregistered, incomplete and may change.',
+      'Applications for the shares offered with our listing may be made only on the basis of the prospectus registered with the Securities Commission Malaysia (SC), in the manner it sets out. The draft prospectus on the SC’s prospectus exposure page is unregistered, incomplete and may change.',
       'The SC’s approval of our listing, and its registration of our prospectus, do not mean that the SC recommends the offering or takes responsibility for the merits of our shares.',
     ],
   },
@@ -40,7 +40,7 @@ export const TERMS_SECTIONS: readonly TermsSection[] = [
     id: 'terms-forward-looking',
     title: 'Forward-looking statements',
     paragraphs: [
-      'Some content describes our plans, expectations and intentions, such as how we intend to use the proceeds of our IPO. These forward-looking statements are based on our current views and assumptions, and involve risks and uncertainties that could make actual results differ materially.',
+      'Some content describes our plans, expectations and intentions, such as how we intend to use the proceeds of our listing. These forward-looking statements are based on our current views and assumptions, and involve risks and uncertainties that could make actual results differ materially.',
       'Do not place undue reliance on them. We are not obliged to update them, except where the law or the Bursa Malaysia Main Market Listing Requirements require it.',
     ],
   },

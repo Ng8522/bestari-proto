@@ -11,7 +11,7 @@ const SEN_PER_RINGGIT = 100
 
 type CalculatorTab = 'calculator' | 'example'
 
-/** Hypothetical figures for the worked example: not our IPO price, which is not fixed yet, nor a forecast. */
+/** Hypothetical figures for the worked example: not the offer price, which is not fixed yet, nor a forecast. */
 const EXAMPLE: InvestmentInput = { lots: 10, buyPrice: 1, sellPrice: 1.1, dividendSen: 3 }
 
 const EXAMPLE_FIELDS: CalculatorFields = {
@@ -122,7 +122,7 @@ function WorkedExample({ onUse }: { onUse: () => void }) {
     >
       <DataTable caption="Worked example" columns={STEP_COLUMNS} rows={exampleSteps(EXAMPLE)} rowKey={(step) => step.label} minWidth={520} />
       <Notice tone="pending">
-        These prices are hypothetical, for illustration only. They are not our IPO price, which has not been fixed,
+        These prices are hypothetical, for illustration only. They are not the price of the shares we are offering, which has not been fixed,
         nor a forecast of our share price or dividends. This calculator is not investment advice.
       </Notice>
     </Panel>

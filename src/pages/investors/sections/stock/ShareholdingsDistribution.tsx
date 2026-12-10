@@ -54,7 +54,7 @@ function SizeOfHoldings(): ReactElement {
 function ShareholdingOnListing(): ReactElement {
   return (
     <div className="grid-2">
-      <Panel title="Shareholding on listing" sub={`Of ${POST_IPO_SHARES} shares, after the IPO`}>
+      <Panel title="Shareholding on listing" sub={`Of ${POST_IPO_SHARES} shares, on listing`}>
         <Donut label="Shareholding on listing" slices={LISTING_SLICES} centre={`${POST_IPO_SHARES} shares`} />
         <p className="note">Source: {PROSPECTUS_SOURCE}.</p>
       </Panel>

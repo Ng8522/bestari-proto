@@ -48,7 +48,7 @@ function CorporateMilestones(): ReactElement {
         ))}
       </ol>
       <p className="note">
-        The dates still to come are on the <Link to={irPath('ipo-centre', 'timetable')}>IPO Timetable</Link>.
+        The dates still to come are on the <Link to={irPath('listing-centre', 'timetable')}>Listing Timetable</Link>.
       </p>
     </Panel>
   )

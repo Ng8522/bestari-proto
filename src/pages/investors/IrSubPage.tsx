@@ -1,11 +1,14 @@
 import { Link, Navigate, useParams } from 'react-router'
-import { IR_BASE, findPage, findSection, sectionHref } from '../../content/ir-nav'
+import { IR_BASE, findPage, findSection, irPath, renamedSection, sectionHref } from '../../content/ir-nav'
 import { getPageComponent } from './registry'
 import { PAGE_TITLE_ID, PageHeader } from './ui/PageParts'
 
 /** /investor-relations/:section/:page — the sub-page's title and intro, then its content. */
 export function IrSubPage() {
   const params = useParams()
+  const renamed = renamedSection(params.section)
+  if (renamed) return <Navigate to={irPath(renamed, params.page)} replace />
+
   const section = findSection(params.section)
   if (!section?.slug) return <IrNotFound />
 
@@ -25,7 +28,11 @@ export function IrSubPage() {
 
 /** /investor-relations/:section — goes to the section's first sub-page. */
 export function IrSectionIndex() {
-  const section = findSection(useParams().section)
+  const slug = useParams().section
+  const renamed = renamedSection(slug)
+  if (renamed) return <Navigate to={irPath(renamed)} replace />
+
+  const section = findSection(slug)
   if (!section?.slug || section.pages.length === 0) return <IrNotFound />
   return <Navigate to={sectionHref(section)} replace />
 }

@@ -15,13 +15,11 @@ export interface PurposeSegment {
 }
 
 export const PURPOSE_SEGMENTS: readonly PurposeSegment[] = [
-  {
-    text: 'Every great meal starts with incredible ingredients, and ours begins with our name. We make super easy, ready-to-cook, ',
-  },
-  { text: 'Halal', isHighlight: true },
-  { text: ' food products so that ' },
-  { text: 'everyone can cook delicious food easily', isHighlight: true },
-  { text: ', and families can spend more time together.' },
+  { text: 'Every great meal starts with incredible ingredients. Our ready-to-cook ' },
+  { text: 'halal', isHighlight: true },
+  { text: ' products make it easy for ' },
+  { text: 'anyone to prepare a delicious meal', isHighlight: true },
+  { text: ', giving families more time together.' },
 ]
 
 export interface HistoryCard {
@@ -73,8 +71,8 @@ export const HISTORY_CARDS: readonly HistoryCard[] = [
   {
     id: 'bursa',
     label: '2026',
-    title: 'Ready for Bursa',
-    body: 'In Oct 2026 the SC approved our Main Market listing and classified us Shariah-compliant.',
+    title: 'Preparing for listing',
+    body: 'In October 2026, Bestari received approval from the Securities Commission Malaysia for its proposed listing on the Main Market of Bursa Malaysia.',
     background: 'var(--ink)',
     tag: 'Milestone',
   },
@@ -170,7 +168,7 @@ export const ALSO_LIKE: readonly AlsoLikeCard[] = [
   {
     href: ROUTES.investors,
     eyebrow: 'Investor Relations',
-    label: 'IPO, board & financials',
+    label: 'Listing, board & financials',
     background: 'var(--brand-deep)',
   },
   { href: ROUTES.shop, eyebrow: 'Shop Today', label: 'Shop our products', background: 'var(--brand)' },

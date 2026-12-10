@@ -145,24 +145,34 @@
   list-style: none;
 }
 
+/* Each card takes five of the grid's rows (name, role, chips, facts, "Full profile") through subgrid, so across a
+   row the names, roles, facts and "Full profile" links line up however many lines each one runs to. */
 .ir .person-grid > li {
   display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
 
 .ir .person {
   display: grid;
-  gap: 16px;
-  align-content: start;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 0;
 }
 
-.ir .person-head {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
+/* The head's wrappers step aside so the avatar, name, role and chips sit in the card's own grid. */
+.ir .person-head,
+.ir .person-head > div {
+  display: contents;
 }
 
 .ir .person-avatar {
-  flex: 0 0 56px;
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
   display: grid;
   place-items: center;
   width: 56px;
@@ -179,17 +189,26 @@
 }
 
 .ir .person .person-name {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
   font-size: var(--fs-serif-sm);
   line-height: 1.25;
 }
 
 .ir .person-role {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
   margin-top: 2px;
   color: var(--ink-2);
   font-size: var(--fs-sans-sm);
 }
 
 .ir .person-chips {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -204,10 +223,13 @@
 }
 
 .ir .person-facts {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: start;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 16px;
-  margin: 0;
+  margin: 16px 0 0;
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
@@ -230,6 +252,13 @@
   margin: 2px 0 0;
   font-size: var(--fs-sans-sm);
   font-weight: 600;
+}
+
+.ir .person-more {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  align-self: start;
+  margin-top: 16px;
 }
 
 .ir .person-more summary {
@@ -276,8 +305,11 @@
     gap: 4px;
   }
 
+  .ir .person {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
   .ir .person-avatar {
-    flex-basis: 48px;
     width: 48px;
     height: 48px;
   }

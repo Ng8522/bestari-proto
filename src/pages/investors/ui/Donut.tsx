@@ -24,7 +24,7 @@ export function donutGradient(slices: readonly DonutSlice[]): string {
 }
 
 interface DonutProps {
-  /** Screen-reader summary, e.g. "Shareholding after the IPO". */
+  /** Screen-reader summary, e.g. "Shareholding on listing". */
   label: string
   slices: readonly DonutSlice[]
   /** Text in the hole. */

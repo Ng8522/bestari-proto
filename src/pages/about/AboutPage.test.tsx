@@ -51,13 +51,13 @@ describe('About page', () => {
     const { container } = renderPage()
     const statement = container.querySelector('.purpose .big')
     expect(statement).toHaveTextContent(
-      'Every great meal starts with incredible ingredients, and ours begins with our name. We make super easy, ready-to-cook, Halal food products so that everyone can cook delicious food easily, and families can spend more time together.',
+      'Every great meal starts with incredible ingredients. Our ready-to-cook halal products make it easy for anyone to prepare a delicious meal, giving families more time together.',
     )
     const highlights = Array.from(statement?.querySelectorAll('.hl') ?? []).map((node) => node.textContent)
-    expect(highlights).toEqual(['Halal', 'everyone can cook delicious food easily'])
+    expect(highlights).toEqual(['halal', 'anyone to prepare a delicious meal'])
     // jsdom reports a zero-size box at the top of the viewport, so scroll progress is complete.
     const words = statement?.querySelectorAll('.word') ?? []
-    expect(words.length).toBeGreaterThan(30)
+    expect(words.length).toBeGreaterThan(25)
     expect(statement?.querySelectorAll('.word.on')).toHaveLength(words.length)
   })
 
@@ -116,9 +116,16 @@ describe('About page', () => {
     const year = container.querySelector('.origin .yr b')
     expect(year).toHaveTextContent('2004')
     expect(year?.nextElementSibling?.tagName).toBe('IMG')
-    // Each history card: the year, then its pack, then the words.
-    container.querySelectorAll('.yc:has(img)').forEach((card) => {
-      expect(card.querySelector('.y')?.nextElementSibling?.tagName).toBe('IMG')
+    // Each history card: the year, then the milestone and its description, then its pack at the foot.
+    const cards = container.querySelectorAll('.yc')
+    expect(cards.length).toBeGreaterThan(0)
+    cards.forEach((card) => {
+      const text = card.querySelector('.y')?.nextElementSibling
+      expect(text).toHaveClass('yc-text')
+      expect(text?.querySelector('h3')).not.toBeNull()
+      expect(text?.querySelector('p')).not.toBeNull()
+      const pack = card.querySelector('img')
+      if (pack) expect(text?.nextElementSibling).toBe(pack)
     })
   })
 
@@ -145,7 +152,7 @@ describe('About page', () => {
 
   it('links on to investor relations and the shop', () => {
     renderPage()
-    expect(screen.getByRole('link', { name: /IPO, board & financials/ })).toHaveAttribute('href', ROUTES.investors)
+    expect(screen.getByRole('link', { name: /Listing, board & financials/ })).toHaveAttribute('href', ROUTES.investors)
     expect(screen.getByRole('link', { name: /Shop our products/ })).toHaveAttribute('href', ROUTES.shop)
   })
 

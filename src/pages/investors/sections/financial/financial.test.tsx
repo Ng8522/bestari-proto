@@ -165,7 +165,10 @@ describe('Segmental Analysis', () => {
     expect(tabLabels()).toEqual(['Revenue mix', 'Segment revenue', 'By market'])
     expect(screen.getByLabelText('Financial year')).toHaveValue('FY2025')
     const donut = screen.getByRole('img', { name: /^Revenue by business segment, FY2025:/ })
-    expect(donut).toHaveAccessibleName(/Food premixes 81\.8%, Food ingredients 14\.4%/)
+    // As printed in the prospectus: the four shares add up to 100.0%.
+    expect(donut).toHaveAccessibleName(/Food premixes 81\.8%, Food ingredients 14\.4%, Equipment 2\.0%, Other products & services 1\.8%/)
+    const swatches = Array.from(document.querySelectorAll('.donut-legend .swatch')).map((swatch) => (swatch as HTMLElement).style.background)
+    expect(new Set(swatches).size).toBe(swatches.length)
     expect(donut.getAttribute('aria-label')).not.toMatch(/of which/)
     expect(screen.getByText('RM175.3m')).toBeInTheDocument()
   })
@@ -189,6 +192,8 @@ describe('Segmental Analysis', () => {
     const segments = screen.getByRole('table', { name: 'Revenue by business segment, FY2023–FY2025' })
     expect(rowOf(segments, 'Total revenue')).toHaveTextContent('137,865100.0%160,691100.0%175,323100.0%')
     expect(rowOf(segments, 'Food premixes')).toHaveTextContent('104,37875.7%')
+    expect(rowOf(segments, 'Food ingredients')).toHaveTextContent('24,44317.7%27,23517.0%25,23214.4%')
+    expect(rowOf(segments, 'Other products & services')).toHaveTextContent('3,2441.8%')
 
     await user.click(screen.getByRole('tab', { name: 'By market' }))
     const markets = screen.getByRole('table', { name: 'Revenue by market, FY2023–FY2025' })

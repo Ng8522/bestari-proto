@@ -24,7 +24,7 @@ export function PresentationsPage() {
 
 function InvestorPresentations() {
   return (
-    <Panel title="Investor presentations" sub="Slides about the Group and our IPO, for investors and analysts.">
+    <Panel title="Investor presentations" sub="Slides about the Group and our listing, for investors and analysts.">
       <DocTable caption="Investor presentations" documents={INVESTOR_PRESENTATIONS} />
     </Panel>
   )

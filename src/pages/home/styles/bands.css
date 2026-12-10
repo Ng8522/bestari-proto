@@ -240,7 +240,7 @@
   margin-inline: auto;
 }
 
-/* ---------- 05 Going public ---------- */
+/* ---------- 05 Listing ---------- */
 .home .figures {
   width: 100%;
   margin-top: 8px;
@@ -249,10 +249,14 @@
   gap: 24px;
 }
 
-/* Each figure reads value first, label under it. */
+/* Each figure reads value first, label under it, packed to the top: the values are one line each, so they share a
+   baseline across the row and the labels start level under them. The figure is a size container so its value can
+   shrink to fit its column instead of wrapping. */
 .home .figures div {
+  container-type: inline-size;
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 6px;
   padding-top: 14px;
   border-top: 1.5px solid rgba(205, 157, 83, 0.55);
@@ -261,9 +265,24 @@
 .home .figures dd {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: var(--fs-serif-lg);
+  /* "133.32m shares", the longest value, is about 7.2em wide: 13cqi keeps it inside its column. */
+  font-size: min(var(--fs-serif-lg), 13cqi);
   line-height: 1.1;
-  /* No tabular-nums here: Lora's tnum also widens the word space ("Up to"). */
+  white-space: nowrap;
+  /* No tabular-nums here: Lora's tnum also widens the word space. */
+  color: var(--bestari-gold-light);
+}
+
+/* "Up to" on its own small line; the line is kept (empty) for values without it, so all values sit level. */
+.home .figures dd small {
+  display: block;
+  min-height: 1.5em;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--fs-mono-sm);
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--bestari-gold-light);
 }
 

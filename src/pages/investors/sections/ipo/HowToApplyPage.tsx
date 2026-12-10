@@ -18,7 +18,7 @@ export function IpoHowToApplyPage() {
         <p>
           Applications open when the registered prospectus is issued:{' '}
           {applicationsOpen?.isDatePlaceholder ? <Ph>{applicationsOpen.date}</Ph> : applicationsOpen?.date}. What
-          follows is a general guide to how Malaysian IPO applications usually work.{' '}
+          follows is a general guide to how share applications for a new Main Market listing usually work.{' '}
           <b>See the registered prospectus for the exact procedures and dates.</b>
         </p>
       </Notice>
@@ -72,7 +72,7 @@ function Faq() {
       </div>
       <p className="note">
         Still have a question? <Link to={irPath('contact')}>Contact Investor Relations</Link>, or see the{' '}
-        <Link to={irPath('ipo-centre', 'timetable')}>IPO timetable</Link>.
+        <Link to={irPath('listing-centre', 'timetable')}>listing timetable</Link>.
       </p>
     </Panel>
   )

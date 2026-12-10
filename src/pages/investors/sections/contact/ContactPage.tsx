@@ -25,12 +25,12 @@ const OTHER_CONTACTS: readonly ContactCard[] = [
   },
   {
     title: 'Issuing house',
-    role: 'IPO share applications and balloting.',
+    role: 'Share applications and balloting.',
     lines: directoryLines('Issuing house'),
   },
   {
     title: 'Principal adviser',
-    role: 'Principal adviser, sole underwriter and sole placement agent for the IPO.',
+    role: 'Principal adviser, sole underwriter and sole placement agent for the listing.',
     lines: directoryLines('Principal adviser, sole underwriter & sole placement agent'),
   },
   {

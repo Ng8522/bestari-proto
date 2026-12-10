@@ -43,7 +43,7 @@ export const CATEGORY_GUIDE: Readonly<Record<AnnouncementCategory, string>> = {
   'Changes in Shareholdings': 'Notices of changes in the interests of substantial shareholders and directors.',
   'Annual Report': 'The annual report, with the audited financial statements.',
   Circulars: 'Circulars and statements to shareholders.',
-  Prospectus: 'The IPO prospectus and related notices.',
+  Prospectus: 'Our prospectus and related notices.',
   Others: 'Announcements outside the categories above.',
 }
 

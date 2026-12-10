@@ -104,7 +104,7 @@ function GrowthPlansPanel() {
         ))}
       </ol>
       <p className="note">
-        Amounts and timeframes: see <Link to={irPath('ipo-centre', 'use-of-proceeds')}>Utilisation of Proceeds</Link>.
+        Amounts and timeframes: see <Link to={irPath('listing-centre', 'use-of-proceeds')}>Utilisation of Proceeds</Link>.
       </p>
     </Panel>
   )

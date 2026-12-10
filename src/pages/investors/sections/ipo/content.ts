@@ -9,10 +9,10 @@ import { ALLOCATION, ALLOCATION_TOTAL } from '../../data'
 /* Important notice (the disclaimer gate in front of every IPO Centre page) */
 
 export const IPO_NOTICE: readonly string[] = [
-  'The information in the IPO Centre is about the proposed initial public offering (IPO) of Bestari Food Berhad and its listing on the Main Market of Bursa Malaysia Securities Berhad. It is provided for information only.',
+  'The information in the Listing Centre is about the proposed offering of shares in Bestari Food Berhad and their listing on the Main Market of Bursa Malaysia Securities Berhad. It is provided for information only.',
   'It does not constitute or form part of any offer or invitation to subscribe for or purchase, or any solicitation of an offer to subscribe for or purchase, any shares of Bestari Food Berhad, in Malaysia or in any other jurisdiction.',
   'This information is intended only for persons in Malaysia. It is not for distribution in, and must not be accessed from, any jurisdiction where doing so would be unlawful.',
-  'Any application for IPO shares may only be made on the basis of the prospectus registered with the Securities Commission Malaysia (SC). Read the registered prospectus in full, and consult your own professional advisers, before making any investment decision.',
+  'Any application for the shares offered may only be made on the basis of the prospectus registered with the Securities Commission Malaysia (SC). Read the registered prospectus in full, and consult your own professional advisers, before making any investment decision.',
   'Figures shown here are taken from the draft prospectus on the SC’s prospectus exposure page and may change in the registered prospectus.',
 ]
 
@@ -54,7 +54,7 @@ export const OFFER_STRUCTURE: readonly OfferRow[] = [
     shares: IPO_TERMS.retail,
     detail: `${trancheDescription('public')}; ${trancheDescription('pink').toLowerCase()} (pink form).`,
   },
-  { component: 'Total IPO shares', shares: ALLOCATION_TOTAL.replace(' IPO shares', ' shares'), detail: 'Public issue plus offer for sale.' },
+  { component: 'Total shares offered', shares: ALLOCATION_TOTAL.replace(' shares offered', ' shares'), detail: 'Public issue plus offer for sale.' },
   { component: 'Enlarged share capital on listing', shares: IPO_TERMS.enlargedShares, detail: 'All shares in issue after the public issue.' },
 ]
 
@@ -154,7 +154,7 @@ export interface FaqEntry {
 export const IPO_FAQ: readonly FaqEntry[] = [
   {
     question: 'When do applications open?',
-    answer: 'Applications open when the registered prospectus is issued. The opening and closing dates have not been announced yet; they will be in the prospectus and in our IPO timetable.',
+    answer: 'Applications open when the registered prospectus is issued. The opening and closing dates have not been announced yet; they will be in the prospectus and in our listing timetable.',
   },
   {
     question: 'What is the minimum application?',

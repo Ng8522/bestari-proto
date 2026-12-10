@@ -15,7 +15,7 @@ const EMPTY_ENQUIRY: EnquiryValues = { name: '', email: '', subject: 'general', 
 
 export const ENQUIRY_SUBJECTS = [
   { value: 'general', label: 'General investor enquiry' },
-  { value: 'ipo', label: 'IPO and listing' },
+  { value: 'ipo', label: 'Listing and share applications' },
   { value: 'financial', label: 'Financial results' },
   { value: 'meetings', label: 'General meetings' },
   { value: 'media', label: 'Media enquiry' },

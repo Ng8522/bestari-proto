@@ -37,7 +37,7 @@ export function FaqPage() {
       </Panel>
       <Notice title="Still have a question?">
         Our IR team is happy to help: use the enquiry form on the <Link to={irPath('contact')}>IR Contact</Link> page.
-        Answers here are general information, not investment advice; for the IPO, read the registered prospectus.
+        Answers here are general information, not investment advice; for the share offering, read the registered prospectus.
       </Notice>
     </>
   )

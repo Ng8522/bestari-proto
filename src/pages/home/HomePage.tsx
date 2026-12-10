@@ -2,7 +2,7 @@ import { SiteFooter } from '../../components/chrome'
 import { useDocumentTitle } from '../../components/routing'
 import { SignatureWave } from '../../components/SignatureWave'
 import { BrandHero } from './BrandHero'
-import { IntroBand, IpoBand, OurProducts } from './bands'
+import { IntroBand, ListingBand, OurProducts } from './bands'
 import { CookingVideos } from './CookingVideos'
 import { HomeHeader } from './HomeHeader'
 import './home.css'
@@ -27,7 +27,7 @@ export function HomePage() {
         <OurProducts />
         <CookingVideos />
         <SignatureWave className="wave--to-deep" />
-        <IpoBand />
+        <ListingBand />
       </main>
       <SiteFooter />
     </div>

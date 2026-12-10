@@ -57,9 +57,10 @@ function CompanySnapshot() {
         <div className="ov-stack">
           <div className="card ov-text reveal">
             <p>
-              <b>{COMPANY.name}</b> is an investment holding company. Through its subsidiaries, the Group makes and
-              sells food premixes under the <b>Bestari</b> brand, supplies food ingredients and food processing
-              equipment, and provides spare parts and maintenance services.
+              <b>{COMPANY.name}</b> is an investment holding company. Through its subsidiaries, the Group produces
+              and sells food premixes, primarily under the <b>Bestari</b> brand. The Group also supplies food
+              ingredients, food processing and production equipment, and spare parts. It provides maintenance services
+              for the equipment it supplies.
             </p>
             <p>Its flagship fried chicken coating mix has been sold since 2004.</p>
           </div>

@@ -18,10 +18,12 @@ import {
   pointChange,
   segmentShares,
   segmentTotal,
+  sharesSummingTo100,
   toMillions,
 } from './metrics'
 
 const FY2023 = 0
+const FY2024 = 1
 const FY2025 = 2
 
 describe('growth', () => {
@@ -88,14 +90,22 @@ describe('segment shares', () => {
     expect(YEARS.map((_, index) => segmentTotal(SEGMENT_REVENUE, index))).toEqual(INCOME_STATEMENT.revenue)
   })
 
-  it('works out each segment’s share of the year’s revenue', () => {
-    expect(segmentShares(SEGMENT_REVENUE, FY2025).map((share) => share.percent)).toEqual([81.8, 14.4, 2, 1.9])
+  it('works out each segment’s share of the year’s revenue as the prospectus prints it', () => {
+    expect(segmentShares(SEGMENT_REVENUE, FY2025).map((share) => share.percent)).toEqual([81.8, 14.4, 2, 1.8])
+    expect(segmentShares(SEGMENT_REVENUE, FY2024).map((share) => share.percent)).toEqual([79, 17, 2.3, 1.7])
     expect(segmentShares(SEGMENT_REVENUE, FY2023).map((share) => share.percent)).toEqual([75.7, 17.7, 4.6, 2])
   })
 
-  it('gives shares that add up to 100% within rounding', () => {
-    const sum = segmentShares(SEGMENT_REVENUE, FY2025).reduce((total, share) => total + share.percent, 0)
-    expect(Math.abs(sum - 100)).toBeLessThanOrEqual(0.2)
+  it('gives shares that add up to exactly 100.0% every year', () => {
+    YEARS.forEach((_, index) => {
+      const tenths = segmentShares(SEGMENT_REVENUE, index).reduce((total, share) => total + Math.round(share.percent * 10), 0)
+      expect(tenths).toBe(1000)
+    })
+  })
+
+  it('rounds shares to a fixed total, giving the spare tenths to the largest remainders', () => {
+    expect(sharesSummingTo100([1, 1, 1])).toEqual([33.4, 33.3, 33.3])
+    expect(sharesSummingTo100([0, 0])).toEqual([0, 0])
   })
 })
 

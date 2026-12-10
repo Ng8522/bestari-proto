@@ -11,14 +11,17 @@ export function headingId(id: 'hero'): string {
 export interface Figure {
   label: string
   value: string
+  /** Read before the value, e.g. "Up to"; kept apart so every value fits on one line. */
+  qualifier?: string
   isPlaceholder?: boolean
 }
 
+/** The offering's key figures, for the Listing Centre and the home page banner. */
 export const IPO_GLANCE: readonly Figure[] = [
-  { label: 'Total IPO shares', value: 'Up to 133.32m' },
+  { label: 'Total shares offered', qualifier: 'Up to', value: '133.32m shares' },
   { label: 'Enlarged share capital', value: '450.0m shares' },
   { label: 'Public issue (new)', value: '77.07m shares' },
-  { label: 'Offer for sale', value: 'Up to 56.25m shares' },
+  { label: 'Offer for sale', qualifier: 'Up to', value: '56.25m shares' },
   { label: 'Retail price', value: 'RM 0.00 · TBA', isPlaceholder: true },
   { label: 'Listing date', value: 'TBA', isPlaceholder: true },
 ]
@@ -37,7 +40,7 @@ export const MD_QUOTE: Quote = {
   title: 'Managing Director, Bestari Food Berhad',
 }
 
-/* IPO structure */
+/* Offer structure */
 
 export interface AllocationTranche {
   id: string
@@ -51,7 +54,7 @@ export interface AllocationTranche {
   textColor?: string
 }
 
-export const ALLOCATION_TOTAL = 'Up to 133,320,300 IPO shares'
+export const ALLOCATION_TOTAL = 'Up to 133,320,300 shares offered'
 
 export const ALLOCATION: readonly AllocationTranche[] = [
   {
@@ -94,7 +97,8 @@ export const TIMETABLE: readonly Milestone[] = [
   { date: '6 Jul 2026', event: 'Draft prospectus lodged with SC', status: 'done' },
   { date: '23 Oct 2026', event: 'SC approval & Shariah-compliant status', status: 'done' },
   { date: 'TBA', isDatePlaceholder: true, event: 'Prospectus launch & applications open', status: 'upcoming' },
-  { date: 'TBA', isDatePlaceholder: true, event: 'Applications close & balloting', status: 'upcoming' },
+  { date: 'TBA', isDatePlaceholder: true, event: 'Close of applications', status: 'upcoming' },
+  { date: 'TBA', isDatePlaceholder: true, event: 'Balloting of applications', status: 'upcoming' },
   { date: 'TBA', isDatePlaceholder: true, event: 'Listing on Bursa Malaysia Main Market', status: 'upcoming' },
 ]
 
@@ -124,7 +128,7 @@ export const PROCEEDS: readonly ProceedsUse[] = [
     title: 'Marketing & promotion',
     description: 'Expand marketing and promotional activities to grow the Bestari brand.',
   },
-  { number: '04', title: 'Listing expenses', description: 'Pay the estimated costs of the IPO and listing exercise.' },
+  { number: '04', title: 'Listing expenses', description: 'Pay the estimated costs of the listing exercise.' },
 ]
 
 /* Key figures (financial years ended 31 December; source: draft prospectus) */
@@ -149,7 +153,7 @@ export const KPIS: readonly Kpi[] = [
   },
 ]
 
-/* Shareholding after the IPO */
+/* Shareholding on listing */
 
 export const POST_IPO_SHARES = '450.0m'
 

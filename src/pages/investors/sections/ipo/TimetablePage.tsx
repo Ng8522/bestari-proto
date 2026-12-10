@@ -47,9 +47,9 @@ function IndicativeTimetable() {
   return (
     <>
       <Panel title="Indicative timetable" sub="Dates still to be confirmed are marked TBA">
-        <StatGrid stats={timetableStats()} label="IPO progress" />
+        <StatGrid stats={timetableStats()} label="Listing progress" />
         <DataTable
-          caption="Indicative IPO timetable"
+          caption="Indicative listing timetable"
           columns={TIMETABLE_COLUMNS}
           rows={TIMETABLE}
           rowKey={(milestone) => milestone.event}
@@ -69,7 +69,7 @@ function IndicativeTimetable() {
 
 function Stages() {
   return (
-    <Panel title="What happens at each stage" sub="How a Main Market IPO generally runs in Malaysia">
+    <Panel title="What happens at each stage" sub="How a new Main Market listing generally runs in Malaysia">
       <ol className="ipo-steps">
         {IPO_STAGES.map((stage) => (
           <li key={stage.title}>
@@ -80,7 +80,7 @@ function Stages() {
       </ol>
       <p className="note">
         The registered prospectus sets out the exact steps and dates. See{' '}
-        <Link to={irPath('ipo-centre', 'how-to-apply')}>How to Apply</Link> for the ways to apply.
+        <Link to={irPath('listing-centre', 'how-to-apply')}>How to Apply</Link> for the ways to apply.
       </p>
     </Panel>
   )

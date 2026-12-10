@@ -6,9 +6,9 @@ export function AboutGroup(): ReactElement {
   return (
     <div className="corp-prose">
       <p>
-        <b>Bestari Food Berhad</b> is an investment holding company. Through its subsidiaries, the Group sells food
-        premixes, supplies food ingredients and food processing and production equipment, and provides spare parts and
-        maintenance services.
+        <b>Bestari Food Berhad</b> is an investment holding company. Through its subsidiaries, the Group produces and
+        sells food premixes, supplies food ingredients and food processing and production equipment, and provides
+        spare parts and maintenance services.
       </p>
       <p>
         Food premixes are blends of ingredients formulated in specific proportions for food preparation and processing.

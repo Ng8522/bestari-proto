@@ -88,13 +88,13 @@ describe('Home page', () => {
     renderHome()
     const main = screen.getByRole('main')
     const sections = Array.from(main.children).filter((child) => child.tagName === 'SECTION')
-    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'videos', 'ipo'])
+    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'videos', 'listing'])
     expect(sections.map((section) => section.querySelector('h1, h2')?.textContent)).toEqual([
       'Your Kitchen Solution',
       'Mudah & sedap since 2004.',
       'Our Products',
       'Cook along with Bestari.',
-      'Bestari Food Berhad is going public.',
+      'Bestari Food Berhad is preparing for listing.',
     ])
     // No banner slider, news or careers any more.
     for (const gone of ['featured', 'latest', 'careers', 'catalogue']) expect(document.getElementById(gone)).toBeNull()
@@ -274,13 +274,21 @@ describe('Home page', () => {
     expect(within(videos).getByTitle(`Bestari video: ${curry.title}`)).toBeInTheDocument()
   })
 
-  it('shows only the settled IPO figures and one way into Investor Relations', () => {
+  it('shows only the settled listing figures and one way into Investor Relations', () => {
     renderHome()
-    const ipo = document.getElementById('ipo') as HTMLElement
-    expect(within(ipo).getByText('Up to 133.32m')).toBeInTheDocument()
-    expect(within(ipo).getByText('450.0m shares')).toBeInTheDocument()
-    expect(within(ipo).queryByText('TBA')).toBeNull()
-    expect(within(ipo).getByRole('link', { name: /Go to Investor Relations/ })).toHaveAttribute('href', ROUTES.investors)
+    const listing = document.getElementById('listing') as HTMLElement
+    expect(within(listing).getByText('133.32m shares')).toBeInTheDocument()
+    expect(within(listing).getByText('450.0m shares')).toBeInTheDocument()
+    expect(within(listing).getAllByText('Up to')).toHaveLength(2)
+    expect(within(listing).queryByText('TBA')).toBeNull()
+    expect(within(listing).getByRole('link', { name: /Go to Investor Relations/ })).toHaveAttribute('href', ROUTES.investors)
+  })
+
+  it('does not mention the IPO or the SC approval in the listing banner', () => {
+    renderHome()
+    const listing = document.getElementById('listing') as HTMLElement
+    expect(within(listing).getByText('Proposed listing on the Main Market of Bursa Malaysia')).toBeInTheDocument()
+    expect(listing.textContent).not.toMatch(/\bIPO\b|SC approved/i)
   })
 
 })

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../../App'
 import { IR_BASE, IR_PAGE_ORDER, irPath, neighbours } from '../../content/ir-nav'
+import { IPO_NOTICE_STORAGE_KEY } from './sections/ipo/consent'
 import { parseIrPath } from './IrLayout'
 
 function renderAt(path: string) {
@@ -48,6 +49,17 @@ describe('Investor Relations hub', () => {
     },
   )
 
+  /* Media News lists press headlines word for word, so it is the one page that may still say "IPO". */
+  it.each(SUB_PAGES.filter((ref) => ref.page?.slug !== 'media-news').map((ref) => [ref.href]))(
+    '%s does not mention the IPO',
+    (href) => {
+      window.sessionStorage.setItem(IPO_NOTICE_STORAGE_KEY, 'agreed')
+      renderAt(href)
+      expect(document.body.textContent).not.toMatch(/\bIPO\b/)
+      window.sessionStorage.clear()
+    },
+  )
+
   it('marks the current section in the icon menu and links every section', () => {
     renderAt(irPath('financial-info', 'performance'))
     const menu = screen.getByRole('navigation', { name: 'Investor Relations' })
@@ -86,7 +98,7 @@ describe('Investor Relations hub', () => {
 
   it('survives a malformed hash instead of crashing', () => {
     renderAt(`${IR_BASE}#%E0%A4%A`)
-    expect(screen.getByRole('heading', { level: 1, name: /going public/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /preparing for listing/ })).toBeInTheDocument()
   })
 
   it('keeps focus on the sub-page tab that was followed (the menus are not remounted)', async () => {
@@ -103,17 +115,28 @@ describe('Investor Relations hub', () => {
     renderAt(`${IR_BASE}#board`)
     expect(screen.getByRole('heading', { level: 2, name: 'Directors’ Profile' })).toBeInTheDocument()
   })
+
+  it('sends links to the old IPO Centre on to the Listing Centre', () => {
+    renderAt('/investor-relations/ipo-centre/timetable')
+    expect(screen.getByRole('heading', { level: 1, name: 'Listing Centre' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Listing Timetable' })).toBeInTheDocument()
+  })
+
+  it('sends the old IPO Centre section link to the Listing Centre’s first page', () => {
+    renderAt('/investor-relations/ipo-centre')
+    expect(screen.getByRole('heading', { level: 2, name: 'Listing Overview' })).toBeInTheDocument()
+  })
 })
 
 describe('IR Home', () => {
   it('shows the hero, then the widgets, key figures and every section one tab at a time', async () => {
     const { user } = renderAt(IR_BASE)
-    expect(screen.getByRole('heading', { level: 1, name: /going public/ })).toBeInTheDocument()
-    // A short hero: the supporting message carries the listing facts; the IPO figures are on the IPO Centre.
-    const hero = screen.getByRole('region', { name: /going public/ })
-    expect(within(hero).getByText('Main Market of Bursa Malaysia · Shariah-compliant')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /preparing for listing/ })).toBeInTheDocument()
+    // A short hero: the supporting message carries the listing facts; the offer figures are in the Listing Centre.
+    const hero = screen.getByRole('region', { name: /preparing for listing/ })
+    expect(within(hero).getByText('Proposed Main Market listing · Shariah-compliant')).toBeInTheDocument()
     expect(within(hero).queryAllByRole('list')).toHaveLength(0)
-    expect(screen.queryByRole('heading', { name: 'IPO at a glance' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Listing at a glance' })).toBeNull()
     const tabList = screen.getByRole('tablist', { name: 'Investor updates' })
     expect(within(tabList).getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Latest updates',

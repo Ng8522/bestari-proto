@@ -9,7 +9,16 @@ import { SourceNote } from '../ipo/parts'
 import { LATEST_YEAR, YEARS, YEAR_OPTIONS, YEAR_RANGE, type YearLabel } from './figures'
 import { formatPct, formatRmMillion, formatThousands, percentOf, segmentShares, segmentTotal } from './metrics'
 
-const SEGMENT_COLOURS: readonly string[] = ['var(--brand)', 'var(--saffron)', 'var(--ink-2)', 'var(--saffron-soft)']
+/**
+ * One brand colour per segment, in SEGMENT_REVENUE order, and no two alike: green, gold, mid green, pale gold.
+ * Neighbours around the ring alternate green and gold, so each slice stands apart from the next.
+ */
+const SEGMENT_COLOURS: readonly string[] = [
+  'var(--bestari-green)',
+  'var(--bestari-gold)',
+  'var(--bestari-green-2)',
+  'var(--bestari-gold-light)',
+]
 
 type SegmentalTab = 'mix' | 'revenue' | 'market'
 
@@ -34,7 +43,10 @@ function SegmentRevenue() {
           minWidth={760}
         />
       </div>
-      <SourceNote>Shares are worked out from the RM’000 figures. Breakdown lines are already inside their segment.</SourceNote>
+      <SourceNote>
+        Shares are worked out from the RM’000 figures and rounded to add up to 100.0%, as in the prospectus. Breakdown
+        lines are already inside their segment.
+      </SourceNote>
     </Panel>
   )
 }
@@ -113,8 +125,11 @@ function SegmentName({ row }: { row: SegmentRow }) {
   )
 }
 
-const shareOf = (row: SegmentRow, index: number): string =>
-  formatPct(percentOf(row.values[index], segmentTotal(SEGMENT_REVENUE, index)))
+/** A row's share of the year's revenue: the segments as the prospectus prints them (adding up to 100.0%), the rest worked out. */
+function shareOf(row: SegmentRow, index: number): string {
+  const segment = row.isSubLine ? undefined : segmentShares(SEGMENT_REVENUE, index).find((share) => share.name === row.name)
+  return formatPct(segment ? segment.percent : percentOf(row.values[index], segmentTotal(SEGMENT_REVENUE, index)))
+}
 
 const SEGMENT_COLUMNS: readonly Column<SegmentRow>[] = [
   { key: 'name', header: 'Segment', render: (row) => <SegmentName row={row} />, isRowHeader: true },

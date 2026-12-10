@@ -72,6 +72,8 @@ export function Notice({ tone = 'info', title, children }: NoticeProps) {
 export interface Stat {
   label: string
   value: string
+  /** Read before the value in a smaller size, e.g. "Up to". */
+  qualifier?: string
   /** Small line under the value. */
   detail?: string
   isPlaceholder?: boolean
@@ -90,7 +92,10 @@ export function StatGrid({ stats, label }: StatGridProps) {
         <div key={stat.label} className="stat">
           <dt>{stat.label}</dt>
           <dd>
-            <b>{stat.isPlaceholder ? <Ph>{stat.value}</Ph> : stat.value}</b>
+            <b>
+              {stat.qualifier && <span className="stat-qualifier">{stat.qualifier} </span>}
+              {stat.isPlaceholder ? <Ph>{stat.value}</Ph> : stat.value}
+            </b>
             {stat.detail && <small>{stat.detail}</small>}
           </dd>
         </div>

@@ -51,16 +51,16 @@ export const IR_NAV = [
     ],
   },
   {
-    slug: 'ipo-centre',
-    label: 'IPO Centre',
+    slug: 'listing-centre',
+    label: 'Listing Centre',
     icon: 'rocket',
     pages: [
-      page('overview', 'IPO Overview', 'The key terms of our initial public offering on the Main Market of Bursa Malaysia.'),
-      page('timetable', 'IPO Timetable', 'The indicative dates from prospectus launch to listing.'),
+      page('overview', 'Listing Overview', 'The key terms of our share offering and proposed listing on the Main Market of Bursa Malaysia.'),
+      page('timetable', 'Listing Timetable', 'The indicative dates from prospectus launch to listing.'),
       page('use-of-proceeds', 'Utilisation of Proceeds', 'How we plan to use the money raised from the public issue.'),
-      page('shareholding', 'Shareholding Structure', 'Who will own Bestari Food Berhad after the IPO.'),
+      page('shareholding', 'Shareholding Structure', 'Who will own Bestari Food Berhad on listing.'),
       page('competitive-strengths', 'Competitive Strengths', 'What sets the Group apart, and where we plan to grow.'),
-      page('how-to-apply', 'How to Apply', 'Ways to apply for IPO shares, and answers to common questions.'),
+      page('how-to-apply', 'How to Apply', 'Ways to apply for the shares offered, and answers to common questions.'),
     ],
   },
   {
@@ -115,7 +115,7 @@ export const IR_NAV = [
       page('annual-reports', 'Annual Reports', 'Annual reports with audited financial statements, governance and sustainability reports.'),
       page('quarterly-reports', 'Quarterly Reports', 'Our quarterly financial results, by financial year.'),
       page('circulars', 'Circulars', 'Circulars and statements to shareholders.'),
-      page('prospectus', 'Prospectus', 'Our IPO prospectus and related documents.'),
+      page('prospectus', 'Prospectus', 'Our prospectus and related documents.'),
       page('analyst-coverage', 'Analyst Coverage', 'Research houses that cover Bestari Food Berhad, and their latest calls.'),
       page('presentations', 'Corporate Presentations', 'Slides from our investor briefings and results presentations.'),
     ],
@@ -181,14 +181,22 @@ export function neighbours(href: string): { previous?: IrPageRef; next?: IrPageR
 export const LEGACY_IR_ANCHORS: Readonly<Record<string, string>> = {
   corporate: irPath('corporate-info', 'general-information'),
   board: irPath('corporate-info', 'directors-profile'),
-  ipo: irPath('ipo-centre', 'overview'),
+  ipo: irPath('listing-centre', 'overview'),
   governance: irPath('governance', 'policy-disclosures'),
   financials: irPath('financial-info', 'highlights'),
   stock: irPath('stock-info', 'price-ticker'),
-  shareholding: irPath('ipo-centre', 'shareholding'),
+  shareholding: irPath('listing-centre', 'shareholding'),
   news: irPath('news', 'bursa-announcements'),
   reports: irPath('reports', 'annual-reports'),
   resources: irPath('resources', 'corporate-calendar'),
   'ir-alerts': irPath('resources', 'news-alerts'),
   contact: irPath('contact'),
+}
+
+/** Sections that have been renamed, old slug → new slug, so links shared before the rename still land. */
+const RENAMED_SECTIONS: ReadonlyMap<string, string> = new Map([['ipo-centre', 'listing-centre']])
+
+/** The current slug of a section that has been renamed, or undefined. */
+export function renamedSection(slug: string | undefined): string | undefined {
+  return slug === undefined ? undefined : RENAMED_SECTIONS.get(slug)
 }

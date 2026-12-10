@@ -154,7 +154,7 @@ export const KEY_MANAGEMENT: readonly Manager[] = [
     name: 'Chang Kok Leong',
     designation: 'Head of Engineering',
     age: 48,
-    since: 'With the Group since 2015',
+    since: 'Joined the Group in 2015 and was appointed Head of Engineering in March 2026.',
     qualifications: ['BSc Food Technology, Universiti Sains Malaysia'],
     notes: [],
   },
@@ -289,10 +289,10 @@ export const IPO_TERMS = {
   institutional: 'Up to 100,000,000 shares',
   retail: '33,320,300 shares (22.5m to the Malaysian public, about 10.8m to eligible persons)',
   sellingShareholder: 'Core Perpetual Sdn Bhd',
-  approvalNote: 'The IPO must be completed within six months of the SC’s approval on 23 Oct 2026.',
+  approvalNote: 'The listing exercise must be completed within six months of the SC’s approval on 23 Oct 2026.',
 } as const
 
-/** Shareholding after the IPO (%). */
+/** Shareholding on listing (%). */
 export const POST_IPO_HOLDINGS: readonly { label: string; percent: number }[] = [
   { label: 'Core Perpetual Sdn Bhd', percent: 70.4 },
   { label: 'Institutional investors', percent: 22.2 },

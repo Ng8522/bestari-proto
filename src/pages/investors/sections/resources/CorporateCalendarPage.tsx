@@ -45,7 +45,7 @@ const RECURRING_COLUMNS: readonly Column<RecurringDate>[] = [
 
 type CalendarTab = 'key-dates' | 'regular-dates'
 
-/** Investor Resources › Corporate Calendar: IPO milestones and shareholder dates, by year and status. */
+/** Investor Resources › Corporate Calendar: listing milestones and shareholder dates, by year and status. */
 export function CorporateCalendarPage() {
   return (
     <>
@@ -82,7 +82,7 @@ function KeyDates() {
   }
 
   return (
-    <Panel title="Key dates" sub="IPO milestones and shareholder dates. Dates shown as TBA are confirmed in the registered prospectus or announced to Bursa Malaysia.">
+    <Panel title="Key dates" sub="Listing milestones and shareholder dates. Dates shown as TBA are confirmed in the registered prospectus or announced to Bursa Malaysia.">
       <FilterBar label="Filter the corporate calendar" onReset={reset}>
         <SelectField id="ir-calendar-year" label="Year" value={year} options={YEAR_OPTIONS} onChange={setYear} />
         <SelectField id="ir-calendar-status" label="Status" value={status} options={STATUS_OPTIONS} onChange={setStatus} />

@@ -75,13 +75,37 @@ export interface SegmentShare {
   percent: number
 }
 
-/** Each main segment's revenue and share of the year's total. */
+const TENTHS_IN_WHOLE = PERCENT * ONE_DECIMAL
+
+/**
+ * Each value's share of their sum (%), to one decimal place, adding up to exactly 100.0 as the prospectus prints
+ * them: every share is rounded down to a tenth, then the tenths left over go to the largest remainders (the first
+ * of equal remainders wins). All zeros give all zeros.
+ */
+export function sharesSummingTo100(values: readonly number[]): number[] {
+  const total = values.reduce((sum, value) => sum + value, 0)
+  if (total === 0) return values.map(() => 0)
+  const exactTenths = values.map((value) => (value / total) * TENTHS_IN_WHOLE)
+  const floors = exactTenths.map(Math.floor)
+  const spare = TENTHS_IN_WHOLE - floors.reduce((sum, tenths) => sum + tenths, 0)
+  const byRemainder = exactTenths
+    .map((tenths, index) => ({ index, remainder: tenths - floors[index] }))
+    .sort((a, b) => b.remainder - a.remainder)
+  const bumped = new Set(byRemainder.slice(0, spare).map((entry) => entry.index))
+  return floors.map((tenths, index) => (tenths + (bumped.has(index) ? 1 : 0)) / ONE_DECIMAL)
+}
+
+/** Each main segment's revenue and share of the year's total; the shares add up to 100.0%. */
 export function segmentShares(segments: readonly SegmentRevenue[], yearIndex: number): SegmentShare[] {
-  const total = segmentTotal(segments, yearIndex)
-  return mainSegments(segments).map((segment) => {
-    const value = segment.values[yearIndex] ?? 0
-    return { name: segment.name, description: segment.description, value, percent: percentOf(value, total) }
-  })
+  const main = mainSegments(segments)
+  const values = main.map((segment) => segment.values[yearIndex] ?? 0)
+  const percents = sharesSummingTo100(values)
+  return main.map((segment, index) => ({
+    name: segment.name,
+    description: segment.description,
+    value: values[index],
+    percent: percents[index],
+  }))
 }
 
 /* Formatting */

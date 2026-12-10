@@ -68,8 +68,8 @@ export function ProspectusPage() {
   return (
     <>
       <Notice title="Read the registered prospectus before you invest">
-        Only the prospectus registered with the Securities Commission Malaysia is the basis for applying for our IPO
-        shares. The exposure draft is unregistered and incomplete: its figures and terms may change, and it is not an
+        Only the prospectus registered with the Securities Commission Malaysia is the basis for applying for the shares we
+        offer. The exposure draft is unregistered and incomplete: its figures and terms may change, and it is not an
         offer or invitation to buy securities. {IPO_TERMS.approvalNote}
       </Notice>
       <SectionTabs tabs={PROSPECTUS_TABS} />

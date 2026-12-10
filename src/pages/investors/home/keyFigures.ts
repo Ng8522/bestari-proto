@@ -34,7 +34,7 @@ export function latestYearStats(): Stat[] {
       value: `${sharePct(grossProfit[last], revenue[last])}%`,
       detail: `${sharePct(grossProfit[last - 1], revenue[last - 1])}% in ${prior}`,
     },
-    { label: 'Earnings per share', value: `${EPS_SEN[last].toFixed(1)} sen`, detail: 'On 450.0m shares after the IPO' },
+    { label: 'Earnings per share', value: `${EPS_SEN[last].toFixed(1)} sen`, detail: 'On the enlarged 450.0m shares' },
   ]
 }
 

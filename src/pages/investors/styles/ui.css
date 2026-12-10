@@ -159,7 +159,13 @@
   gap: 14px;
 }
 
+/* Each tile takes two of the grid's rows (label, value) through subgrid: across a row the labels start level and
+   the values start level, so the figures share a baseline however many lines a label wraps to. */
 .ir .stat {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 6px;
   padding: 18px 20px;
   border-radius: var(--radius);
   background: var(--cream);
@@ -178,8 +184,15 @@
 
 .ir .stat dd {
   display: grid;
+  align-content: start;
   gap: 4px;
-  margin-top: 6px;
+  margin: 0;
+}
+
+.ir .stat-qualifier {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
 .ir .stat dd b {

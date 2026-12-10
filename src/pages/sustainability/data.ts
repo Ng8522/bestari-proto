@@ -121,7 +121,7 @@ export const PILLARS: readonly Pillar[] = [
     highlights: [
       { title: 'Safe workplaces', text: 'Safety briefings, protective gear and routine checks on every shift.' },
       { title: 'Skills for tomorrow', text: 'Training in food safety, Halal assurance and new automated equipment.' },
-      { title: 'Shared success', text: 'Eligible employees were offered IPO shares, so our people can own a part of Bestari.' },
+      { title: 'Shared success', text: 'Eligible employees are offered shares in our listing, so our people can own a part of Bestari.' },
     ],
     stats: [{ label: 'employees' }, { label: 'training hours per employee' }, { label: 'lost-time injuries' }],
     tone: 'saffron',

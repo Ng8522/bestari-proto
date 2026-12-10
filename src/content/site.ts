@@ -127,7 +127,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Investors',
     links: [
-      { label: 'IPO Centre', href: irPath('ipo-centre', 'overview') },
+      { label: 'Listing Centre', href: irPath('listing-centre', 'overview') },
       { label: 'Financial info', href: irPath('financial-info', 'highlights') },
       { label: 'Board of directors', href: irPath('corporate-info', 'directors-profile') },
       { label: 'IR contact', href: irPath('contact') },

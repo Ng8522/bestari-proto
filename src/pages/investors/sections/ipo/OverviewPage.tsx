@@ -23,8 +23,8 @@ export function IpoOverviewPage() {
 
 function GlancePanel() {
   return (
-    <Panel title="IPO at a glance" sub="Main Market of Bursa Malaysia Securities Berhad">
-      <StatGrid stats={IPO_GLANCE} label="IPO key figures" />
+    <Panel title="Listing at a glance" sub="Main Market of Bursa Malaysia Securities Berhad">
+      <StatGrid stats={IPO_GLANCE} label="Key figures of the offering" />
       <SourceNote>The retail price and listing date will be in the registered prospectus.</SourceNote>
     </Panel>
   )
@@ -33,10 +33,10 @@ function GlancePanel() {
 function OfferStructure() {
   return (
     <>
-      <Panel title="Offer structure" sub="How the IPO shares are made up and who they are offered to">
+      <Panel title="Offer structure" sub="How the shares offered are made up and who they are offered to">
         <div className="ipo-total-last">
           <DataTable
-            caption="Offer structure of the IPO"
+            caption="Offer structure"
             columns={OFFER_COLUMNS}
             rows={OFFER_STRUCTURE}
             rowKey={(row) => row.component}
@@ -55,7 +55,7 @@ function ApprovalAndProspectus() {
     <>
       <Notice title="Approval">
         <p>
-          The Securities Commission Malaysia (SC) approved the IPO on 23 Oct 2026, and Bestari Food Berhad’s shares are
+          The Securities Commission Malaysia (SC) approved our proposed listing on 23 Oct 2026, and Bestari Food Berhad’s shares are
           classified as Shariah-compliant by the SC’s Shariah Advisory Council. {IPO_TERMS.approvalNote}
         </p>
       </Notice>
@@ -64,11 +64,11 @@ function ApprovalAndProspectus() {
   )
 }
 
-const ALLOCATION_SUMMARY = `Allocation of IPO shares: ${ALLOCATION.map((tranche) => `${tranche.barLabel} ${tranche.amount}`).join(', ')}`
+const ALLOCATION_SUMMARY = `Allocation of the shares offered: ${ALLOCATION.map((tranche) => `${tranche.barLabel} ${tranche.amount}`).join(', ')}`
 
 function AllocationPanel() {
   return (
-    <Panel title="Allocation of IPO shares" sub={ALLOCATION_TOTAL} className="ipo-alloc">
+    <Panel title="Allocation of the shares offered" sub={ALLOCATION_TOTAL} className="ipo-alloc">
       <div className="alloc-bar" role="img" aria-label={ALLOCATION_SUMMARY}>
         {ALLOCATION.map((tranche) => (
           <div key={tranche.id} style={{ flex: tranche.weight, background: tranche.color, color: tranche.textColor }}>
@@ -91,7 +91,7 @@ function AllocationPanel() {
 
 function KeyPartiesPanel() {
   return (
-    <Panel title="Key parties" sub="Advisers and agents for the IPO">
+    <Panel title="Key parties" sub="Advisers and agents for the listing">
       <dl className="info ipo-parties">
         {KEY_PARTY_LABELS.map((label) => (
           <div key={label}>
@@ -114,7 +114,7 @@ function ProspectusPanel() {
   return (
     <Panel title="Prospectus" sub="Draft prospectus on the SC’s prospectus exposure page">
       <p>
-        The draft prospectus gives early access to information about the IPO. It is not the registered prospectus, and
+        The draft prospectus gives early access to information about the offering. It is not the registered prospectus, and
         its contents may change. Applications can only be made on the basis of the registered prospectus, once it is
         issued.
       </p>
@@ -122,7 +122,7 @@ function ProspectusPanel() {
         <ExternalLink className="btn btn-brand" href={SC_EXPOSURE_URL}>
           Read the draft prospectus <span aria-hidden="true">↗</span>
         </ExternalLink>
-        <Link className="btn btn-ghost" to={irPath('ipo-centre', 'how-to-apply')}>
+        <Link className="btn btn-ghost" to={irPath('listing-centre', 'how-to-apply')}>
           How to apply
         </Link>
       </p>

@@ -37,7 +37,8 @@ const BUYING: FaqItem = {
         System (CDS) account, which holds your shares, and a trading account with the broker.
       </p>
       <p>
-        To apply for shares in the IPO itself, see <Link to={irPath('ipo-centre', 'how-to-apply')}>How to Apply</Link>.
+        To apply for the shares we are offering on listing, see{' '}
+        <Link to={irPath('listing-centre', 'how-to-apply')}>How to Apply</Link>.
       </p>
     </>
   ),
@@ -63,7 +64,7 @@ const LISTING_DATE: FaqItem = {
     <p>
       The Securities Commission Malaysia approved our listing on {SC_APPROVAL_DATE}. {IPO_TERMS.approvalNote} The
       listing date is <Ph>TBA</Ph> and will be set out in the registered prospectus; see the{' '}
-      <Link to={irPath('ipo-centre', 'timetable')}>IPO Timetable</Link>.
+      <Link to={irPath('listing-centre', 'timetable')}>Listing Timetable</Link>.
     </p>
   ),
 }

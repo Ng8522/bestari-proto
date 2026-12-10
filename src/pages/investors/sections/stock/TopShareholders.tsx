@@ -21,14 +21,14 @@ const TOP_COLUMNS: readonly Column<TopHolder>[] = [
 function holderStats(holding: { label: string; percent: number }): readonly Stat[] {
   const approxShares = (SHARES_IN_ISSUE * holding.percent) / 100 / MILLION
   return [
-    { label: '% of issued shares', value: `${holding.percent}%`, detail: 'On listing, after the IPO' },
+    { label: '% of issued shares', value: `${holding.percent}%`, detail: 'On listing' },
     {
       label: 'Shares held (approx.)',
       value: `${approxShares.toFixed(1)} million`,
       detail: `${holding.percent}% of ${formatCount(SHARES_IN_ISSUE)} shares`,
     },
     {
-      label: 'Role in the IPO',
+      label: 'Role in the offering',
       value: 'Selling shareholder',
       detail: `Offer for sale: ${IPO_TERMS.offerForSale.toLowerCase()}`,
     },

@@ -1,5 +1,5 @@
 /**
- * Corporate calendar rows, built from the IPO timetable (data.ts) and the shareholder calendar
+ * Corporate calendar rows, built from the listing timetable (data.ts) and the shareholder calendar
  * (content/sections.ts). Dates still "TBA" render as placeholders; nothing is added that those sources lack.
  */
 import { CALENDAR } from '../../content/sections'
@@ -32,8 +32,9 @@ export interface CalendarRow {
 const DETAILS: Readonly<Record<string, string>> = {
   'Draft prospectus lodged with SC': `Draft prospectus posted on the SC’s prospectus exposure page; updated ${DRAFT_UPDATED}.`,
   'SC approval & Shariah-compliant status': IPO_TERMS.approvalNote,
-  'Prospectus launch & applications open': 'The registered prospectus is issued and applications for IPO shares open.',
-  'Applications close & balloting': 'Applications close, followed by the ballot for the shares offered to the public.',
+  'Prospectus launch & applications open': 'The registered prospectus is issued and applications for the shares offered open.',
+  'Close of applications': 'The last day to apply for the shares offered.',
+  'Balloting of applications': 'If the retail offering is oversubscribed, the issuing house holds a ballot to decide which applications succeed.',
   'Listing on Bursa Malaysia Main Market': 'Our shares start trading and our stock code is assigned.',
   'First annual general meeting': 'The notice, proxy form and papers will be posted under Shareholders Meeting.',
   'Financial year end': `Our financial year ends on ${FINANCIAL_YEAR_END} every year.`,
@@ -56,7 +57,7 @@ function toRow(event: string, date: string, isDatePlaceholder: boolean, status: 
 
 const TIMETABLE_EVENTS = new Set(TIMETABLE.map((milestone) => milestone.event))
 
-/** The IPO timetable in order, then the calendar dates it does not cover (first AGM, financial year end). */
+/** The listing timetable in order, then the calendar dates it does not cover (first AGM, financial year end). */
 export const CALENDAR_ROWS: readonly CalendarRow[] = [
   ...TIMETABLE.map((milestone) =>
     toRow(milestone.event, milestone.date, Boolean(milestone.isDatePlaceholder), milestone.status),

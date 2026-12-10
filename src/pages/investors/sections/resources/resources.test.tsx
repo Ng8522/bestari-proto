@@ -46,7 +46,7 @@ function bodyRows(table: HTMLElement): HTMLElement[] {
 }
 
 describe('Corporate Calendar', () => {
-  it('lists the IPO timetable and shareholder dates with status chips and placeholder dates', () => {
+  it('lists the listing timetable and shareholder dates with status chips and placeholder dates', () => {
     const { page } = renderPage('corporate-calendar')
     expect(tabLabels('corporate-calendar')).toEqual(['Key dates', 'Regular dates'])
     expect(within(page).getByRole('note')).toHaveTextContent('More dates after listing')
@@ -56,6 +56,10 @@ describe('Corporate Calendar', () => {
     TIMETABLE.forEach((milestone) => expect(table).toHaveTextContent(milestone.event))
     expect(table).toHaveTextContent('First annual general meeting')
     expect(table).toHaveTextContent('31 Dec, yearly')
+    // Closing and balloting are separate events, each with its own date.
+    expect(within(table).getByRole('rowheader', { name: 'Close of applications' })).toBeInTheDocument()
+    expect(within(table).getByRole('rowheader', { name: 'Balloting of applications' })).toBeInTheDocument()
+    expect(table).not.toHaveTextContent('Applications close & balloting')
     expect(within(table).getAllByText('Done')).toHaveLength(TIMETABLE.filter((m) => m.status === 'done').length)
     within(table)
       .getAllByText('TBA')
@@ -75,7 +79,7 @@ describe('Corporate Calendar', () => {
     ])
 
     await user.selectOptions(within(page).getByLabelText('Year'), 'tba')
-    expect(count).toHaveTextContent('4 events')
+    expect(count).toHaveTextContent('5 events')
 
     await user.selectOptions(within(page).getByLabelText('Status'), 'done')
     expect(table).toHaveTextContent('No events match these filters.')

@@ -69,20 +69,20 @@ function DividendPolicy() {
 
 function Plans() {
   return (
-    <Panel title="Plans and use of IPO proceeds" sub={`${PROCEEDS_SOURCE}. Source: ${PROSPECTUS_SOURCE}.`}>
+    <Panel title="Plans and use of listing proceeds" sub={`${PROCEEDS_SOURCE}. Source: ${PROSPECTUS_SOURCE}.`}>
       <p className="corp-text">
         The Group plans to use the proceeds of the public issue to build a new production facility in Banting, equip it
         with new machinery, grow the Bestari brand and pay the costs of the listing.
       </p>
       <DataTable
-        caption="Planned use of IPO proceeds"
+        caption="Planned use of listing proceeds"
         columns={PLAN_COLUMNS}
         rows={PROCEEDS}
         rowKey={(use) => use.title}
         minWidth={680}
       />
-      <Link className="corp-more" to={irPath('ipo-centre', 'use-of-proceeds')}>
-        Utilisation of proceeds in the IPO Centre <span aria-hidden="true">→</span>
+      <Link className="corp-more" to={irPath('listing-centre', 'use-of-proceeds')}>
+        Utilisation of proceeds in the Listing Centre <span aria-hidden="true">→</span>
       </Link>
     </Panel>
   )

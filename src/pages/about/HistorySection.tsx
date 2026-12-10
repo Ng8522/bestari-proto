@@ -81,11 +81,11 @@ function HistoryCardView({ card }: HistoryCardViewProps) {
     <article className={card.isFuture ? 'yc fut' : 'yc'} style={card.background ? { background: card.background } : undefined}>
       {card.tag ? <span className="tag">{card.tag}</span> : null}
       <div className="y">{card.label}</div>
-      {card.image ? <img src={asset(card.image)} alt="" /> : null}
-      <div>
+      <div className="yc-text">
         <h3>{card.title}</h3>
         <p>{card.body}</p>
       </div>
+      {card.image ? <img src={asset(card.image)} alt="" /> : null}
     </article>
   )
 }

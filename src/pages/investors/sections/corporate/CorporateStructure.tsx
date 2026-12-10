@@ -7,7 +7,7 @@ import { SectionTabs, type SectionTab } from '../../ui/SectionTabs'
 import { groupSubsidiaries, structureOwners, type SubsidiaryGroup } from './content'
 
 const INTEREST_NOTE =
-  'Effective interests apply once the pre-IPO acquisitions of the subsidiaries are completed, as set out in the draft prospectus. Shareholdings in the holding company are after the IPO.'
+  'Effective interests apply once the Group completes its acquisitions of the subsidiaries ahead of the listing, as set out in the draft prospectus. Shareholdings in the holding company are those on listing.'
 
 const SUBSIDIARY_COLUMNS: readonly Column<Subsidiary>[] = [
   { key: 'name', header: 'Subsidiary', render: (subsidiary) => subsidiary.name, isRowHeader: true },
@@ -28,7 +28,7 @@ const InterestNotice = () => <Notice title="About these interests">{INTEREST_NOT
 function GroupStructure() {
   return (
     <>
-      <Panel title="Group structure" sub="After the IPO and the pre-IPO acquisitions">
+      <Panel title="Group structure on listing" sub="The ownership percentages apply once our shares are listed">
         <OrgChart groups={groupSubsidiaries()} />
       </Panel>
       <InterestNotice />
@@ -69,7 +69,7 @@ function OrgChart({ groups }: OrgChartProps) {
       <figcaption className="visually-hidden">
         Group structure: {COMPANY.name} and its {SUBSIDIARIES.length} subsidiaries, by business activity.
       </figcaption>
-      <ul className="oc-tier" aria-label="Shareholders after the IPO">
+      <ul className="oc-tier" aria-label="Shareholders on listing">
         {structureOwners().map((owner) => (
           <li key={owner.label} className={owner.isPublic ? 'oc-box oc-box--public' : 'oc-box oc-box--owner'}>
             <b>{owner.label}</b>
@@ -81,7 +81,6 @@ function OrgChart({ groups }: OrgChartProps) {
       <span className="oc-link" aria-hidden="true" />
       <div className="oc-box oc-box--root">
         <b>{COMPANY.name}</b>
-        <small>Investment holding company, seeking listing on the Main Market of Bursa Malaysia</small>
       </div>
       <span className="oc-link" aria-hidden="true" />
       <ul className="oc-groups" aria-label="Subsidiaries by business activity">

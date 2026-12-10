@@ -9,7 +9,7 @@ import { IPO_NOTICE_STORAGE_KEY, hasAgreedToIpoNotice, rememberIpoNoticeAgreemen
 
 function renderPage(page: string) {
   return render(
-    <MemoryRouter initialEntries={[irPath('ipo-centre', page)]}>
+    <MemoryRouter initialEntries={[irPath('listing-centre', page)]}>
       <AppRoutes />
     </MemoryRouter>,
   )
@@ -42,27 +42,27 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('IPO Centre important notice', () => {
+describe('Listing Centre important notice', () => {
   it('hides the page until the visitor agrees, then shows it and remembers the choice', async () => {
     const user = userEvent.setup()
     renderPage('overview')
 
-    expect(screen.getByRole('heading', { level: 2, name: 'IPO Overview' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Listing Overview' })).toBeInTheDocument()
     const notice = screen.getByRole('region', { name: 'Important notice' })
     expect(notice).toHaveTextContent(/does not constitute or form part of any offer or invitation to subscribe/)
     expect(notice).toHaveTextContent(/intended only for persons in Malaysia/)
     expect(notice).toHaveTextContent(/prospectus registered with the Securities Commission Malaysia/)
-    expect(screen.queryByRole('heading', { name: 'IPO at a glance' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Listing at a glance' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'I agree' }))
 
     expect(screen.queryByRole('region', { name: 'Important notice' })).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 3, name: 'IPO at a glance' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Listing at a glance' })).toBeInTheDocument()
     expect(document.activeElement).toHaveClass('ipo-content')
     expect(window.sessionStorage.getItem(IPO_NOTICE_STORAGE_KEY)).toBe('agreed')
   })
 
-  it('does not ask again on another IPO page in the same session', async () => {
+  it('does not ask again on another Listing Centre page in the same session', async () => {
     const user = userEvent.setup()
     renderPage('overview')
     await user.click(screen.getByRole('button', { name: 'I agree' }))
@@ -84,7 +84,7 @@ describe('IPO Centre important notice', () => {
 
     await user.click(disagree)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Bestari Food Berhad is going public.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Bestari Food Berhad is preparing for listing.' })).toBeInTheDocument()
   })
 
   it('still opens when browser storage is blocked', async () => {
@@ -94,7 +94,7 @@ describe('IPO Centre important notice', () => {
 
     await user.click(screen.getByRole('button', { name: 'I agree' }))
 
-    expect(screen.getByRole('heading', { level: 3, name: 'Shareholding after the IPO' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Shareholding on listing' })).toBeInTheDocument()
   })
 
   it('treats blocked storage as not agreed, without throwing', () => {
@@ -104,10 +104,10 @@ describe('IPO Centre important notice', () => {
   })
 })
 
-describe('IPO Centre pages', () => {
+describe('Listing Centre pages', () => {
   it.each([
-    ['overview', 'IPO Overview'],
-    ['timetable', 'IPO Timetable'],
+    ['overview', 'Listing Overview'],
+    ['timetable', 'Listing Timetable'],
     ['use-of-proceeds', 'Utilisation of Proceeds'],
     ['shareholding', 'Shareholding Structure'],
     ['competitive-strengths', 'Competitive Strengths'],
@@ -118,25 +118,27 @@ describe('IPO Centre pages', () => {
     expect(screen.getByRole('button', { name: 'I agree' })).toBeInTheDocument()
   })
 
-  it('shows the IPO overview one section per tab: key figures, offer, allocation, parties and prospectus link', async () => {
+  it('shows the listing overview one section per tab: key figures, offer, allocation, parties and prospectus link', async () => {
     const user = userEvent.setup()
     renderAgreed('overview')
-    expect(screen.getByRole('tablist', { name: 'IPO Overview' })).toBeInTheDocument()
+    expect(screen.getByRole('tablist', { name: 'Listing Overview' })).toBeInTheDocument()
     expect(tabLabels()).toEqual(['At a glance', 'Offer & allocation', 'Key parties', 'Approval & prospectus'])
 
-    const glance = screen.getByLabelText('IPO key figures')
+    const glance = screen.getByLabelText('Key figures of the offering')
     expect(glance).toBeVisible()
-    expect(within(glance).getByText('Up to 133.32m')).toBeInTheDocument()
+    expect(within(glance).getByText('Total shares offered')).toBeInTheDocument()
+    expect(within(glance).getByText('Up to 133.32m shares')).toBeInTheDocument()
     expect(within(glance).getByText('RM 0.00 · TBA')).toHaveClass('ph')
-    expect(screen.queryByRole('table', { name: 'Offer structure of the IPO' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('table', { name: 'Offer structure' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('tab', { name: 'Offer & allocation' }))
-    const offer = screen.getByRole('table', { name: 'Offer structure of the IPO' })
+    const offer = screen.getByRole('table', { name: 'Offer structure' })
     expect(offer).toBeVisible()
     expect(rowOf(offer, 'Public issue')).toHaveTextContent('77,070,300 new shares')
     expect(rowOf(offer, 'Offer for sale')).toHaveTextContent('Core Perpetual Sdn Bhd')
     expect(rowOf(offer, 'Enlarged share capital')).toHaveTextContent('450,000,000 shares')
-    expect(screen.getByRole('img', { name: /^Allocation of IPO shares: Institutional up to 100\.0m/ })).toBeVisible()
+    expect(rowOf(offer, 'Total shares offered')).toHaveTextContent('Up to 133,320,300 shares')
+    expect(screen.getByRole('img', { name: /^Allocation of the shares offered: Institutional up to 100\.0m/ })).toBeVisible()
 
     await user.click(screen.getByRole('tab', { name: 'Key parties' }))
     expect(screen.getByText('RHB Investment Bank Berhad')).toBeVisible()
@@ -153,11 +155,14 @@ describe('IPO Centre pages', () => {
     const user = userEvent.setup()
     renderAgreed('timetable')
     expect(tabLabels()).toEqual(['Timetable', 'Stages'])
-    const table = screen.getByRole('table', { name: 'Indicative IPO timetable' })
-    expect(within(table).getAllByRole('row')).toHaveLength(6)
+    const table = screen.getByRole('table', { name: 'Indicative listing timetable' })
+    expect(within(table).getAllByRole('row')).toHaveLength(7)
     expect(rowOf(table, 'SC approval')).toHaveTextContent('23 Oct 2026Done')
+    // Closing and balloting are separate events, each with its own date.
+    expect(rowOf(table, 'Close of applications')).toHaveTextContent('TBAUpcoming')
+    expect(rowOf(table, 'Balloting of applications')).toHaveTextContent('TBAUpcoming')
     expect(rowOf(table, 'Listing on Bursa Malaysia')).toHaveTextContent('TBAUpcoming')
-    expect(screen.getByText('2 of 5')).toBeInTheDocument()
+    expect(screen.getByText('2 of 6')).toBeInTheDocument()
     expect(screen.getByText('Six-month approval window')).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'What happens at each stage' })).not.toBeInTheDocument()
 
@@ -182,17 +187,20 @@ describe('IPO Centre pages', () => {
     expect(screen.getByRole('table', { name: 'Status of utilisation of proceeds' })).toBeVisible()
   })
 
-  it('shows the shareholding after the IPO and the owners of Core Perpetual', async () => {
+  it('shows the shareholding on listing and the owners of Core Perpetual', async () => {
     const user = userEvent.setup()
     renderAgreed('shareholding')
-    expect(tabLabels()).toEqual(['After the IPO', 'Selling shareholder'])
-    expect(screen.getByRole('img', { name: /^Shareholding after the IPO: Core Perpetual Sdn Bhd 70\.4%/ })).toBeInTheDocument()
-    const holdings = screen.getByRole('table', { name: 'Shareholding after the IPO' })
+    expect(tabLabels()).toEqual(['On listing', 'Core Perpetual Sdn Bhd'])
+    expect(screen.getByRole('img', { name: /^Shareholding on listing: Core Perpetual Sdn Bhd 70\.4%/ })).toBeInTheDocument()
+    expect(screen.getByText('shares on listing')).toBeInTheDocument()
+    const holdings = screen.getByRole('table', { name: 'Shareholding on listing' })
     expect(rowOf(holdings, 'Total')).toHaveTextContent('100.0')
 
     expect(screen.queryByRole('table', { name: 'Shareholders of Core Perpetual Sdn Bhd' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'Selling shareholder' }))
+    await user.click(screen.getByRole('tab', { name: 'Core Perpetual Sdn Bhd' }))
+    const ownersPanel = screen.getByRole('region', { name: 'Shareholders of Core Perpetual Sdn Bhd' })
+    expect(ownersPanel).not.toHaveTextContent(/selling shareholder/i)
     const owners = screen.getByRole('table', { name: 'Shareholders of Core Perpetual Sdn Bhd' })
     expect(rowOf(owners, 'Lai Kok Siong')).toHaveTextContent('Managing Director40')
     expect(rowOf(owners, 'Lew Tai @ Kong Lew Tai')).toHaveTextContent('—30')

@@ -12,7 +12,7 @@ import type { PageComponents } from './sections/stub'
 /** Sub-page components by section slug, then page slug (the slugs in IR_NAV). */
 const SECTION_PAGES: Readonly<Record<string, PageComponents>> = {
   'corporate-info': CORPORATE_PAGES,
-  'ipo-centre': IPO_PAGES,
+  'listing-centre': IPO_PAGES,
   governance: GOVERNANCE_PAGES,
   'financial-info': FINANCIAL_PAGES,
   'stock-info': STOCK_PAGES,

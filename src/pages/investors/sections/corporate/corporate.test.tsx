@@ -66,7 +66,7 @@ describe('Corporate Info content', () => {
     expect(groupSubsidiaries([])).toEqual([])
   })
 
-  it('shows the selling shareholder and the public as the holding company’s owners', () => {
+  it('shows the major shareholder and the public as the holding company’s owners', () => {
     expect(structureOwners()).toEqual([
       expect.objectContaining({ label: 'Core Perpetual Sdn Bhd', percent: 70.4, isPublic: false }),
       expect.objectContaining({ label: 'Public shareholders', percent: 29.6, isPublic: true }),
@@ -148,6 +148,10 @@ describe('Corporate Info pages', () => {
     expect(within(cfo).getByText('Chief Financial Officer')).toBeInTheDocument()
     expect(within(cfo).getByText('CFO since Jul 2025')).toBeInTheDocument()
     expect(within(cfo).queryByText('Board member')).not.toBeInTheDocument()
+    const engineering = within(team).getByRole('article', { name: 'Chang Kok Leong' })
+    expect(
+      within(engineering).getByText('Joined the Group in 2015 and was appointed Head of Engineering in March 2026.'),
+    ).toBeInTheDocument()
     const md = within(team).getByRole('article', { name: 'Lai Kok Siong' })
     expect(within(md).getByText('Board member')).toBeInTheDocument()
 
@@ -160,20 +164,23 @@ describe('Corporate Info pages', () => {
     renderPage('corporate-structure')
     expectTabs('corporate-structure', ['Group structure', 'Subsidiaries'])
     expect(screen.queryByRole('table', { name: 'Subsidiaries of Bestari Food Berhad' })).not.toBeInTheDocument()
-    const owners = screen.getByRole('list', { name: 'Shareholders after the IPO' })
+    expect(screen.getByRole('heading', { level: 3, name: 'Group structure on listing' })).toBeInTheDocument()
+    const owners = screen.getByRole('list', { name: 'Shareholders on listing' })
     expect(within(owners).getByText('Core Perpetual Sdn Bhd')).toBeInTheDocument()
     expect(within(owners).getByText('70.4%')).toBeInTheDocument()
     const groups = screen.getByRole('list', { name: 'Subsidiaries by business activity' })
     expect(within(groups).getAllByRole('heading', { level: 4 })).toHaveLength(3)
     expect(within(groups).getAllByText('100%')).toHaveLength(SUBSIDIARIES.length)
+    // The centre box names the holding company and nothing else.
+    expect(document.querySelector('.oc-box--root')).toHaveTextContent(/^Bestari Food Berhad$/)
 
-    expect(screen.getByRole('note')).toHaveTextContent(/once the pre-IPO acquisitions of the subsidiaries are completed/)
+    expect(screen.getByRole('note')).toHaveTextContent(/once the Group completes its acquisitions of the subsidiaries/)
 
     await user.click(screen.getByRole('tab', { name: 'Subsidiaries' }))
     const table = screen.getByRole('table', { name: 'Subsidiaries of Bestari Food Berhad' })
     expect(within(table).getAllByRole('row')).toHaveLength(SUBSIDIARIES.length + 1)
     expect(within(table).getByRole('rowheader', { name: 'Synerchem (S)' })).toBeInTheDocument()
-    expect(screen.getByRole('note')).toHaveTextContent(/once the pre-IPO acquisitions of the subsidiaries are completed/)
+    expect(screen.getByRole('note')).toHaveTextContent(/once the Group completes its acquisitions of the subsidiaries/)
   })
 
   it('Chairman’s Statement shows the Chairman, the pending statement and the MD’s quote', async () => {
