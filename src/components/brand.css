@@ -174,10 +174,10 @@
 .certs li {
   display: grid;
   place-items: center;
-  flex: 0 1 136px;
-  height: 120px;
-  padding: 8px 12px;
-  border-radius: 12px;
+  flex: 0 1 100px;
+  height: 84px;
+  padding: 6px 10px;
+  border-radius: 10px;
   background: #fff;
 }
 

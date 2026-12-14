@@ -582,10 +582,10 @@ p {
   margin-bottom: 0;
 }
 
-/* All five marks on one row, as large as it allows, so their small print reads. */
+/* All five marks on one row, each about 100px wide: big enough to recognise, small enough to stay quiet. */
 .foot__certs .certs {
-  flex: 1 1 560px;
-  max-width: 880px;
+  flex: 1 1 480px;
+  max-width: 560px;
 }
 
 @media (min-width: 601px) {

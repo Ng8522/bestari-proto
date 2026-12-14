@@ -288,3 +288,19 @@
 .about .hq .certs li:not(.certs__on-green) {
   background: var(--cream);
 }
+
+/* Never four and one: three then two in a narrow card, all five on one row (four gaps of 10px) once each tile can
+   be at least 80px wide. The list is its own size container, so this follows the card, not the window. */
+.about .hq .certs {
+  container-type: inline-size;
+}
+
+.about .hq .certs li {
+  flex-basis: calc((100% - 20px) / 3);
+}
+
+@container (min-width: 440px) {
+  .about .hq .certs li {
+    flex-basis: calc((100% - 40px) / 5);
+  }
+}
