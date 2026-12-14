@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { POST_IPO_HOLDINGS, PROSPECTUS_SOURCE, IPO_TERMS } from '../../content/prospectus'
 import { CORE_PERPETUAL_OWNERS, POST_IPO_SHARES, type Owner } from '../../data'
 import { DataTable, type Column } from '../../ui/DataTable'
-import { Donut, type DonutSlice } from '../../ui/Donut'
+import { Donut, donutColour, type DonutSlice } from '../../ui/Donut'
 import { Notice, Panel, Pending } from '../../ui/PageParts'
 import { SectionTabs, type SectionTab } from '../../ui/SectionTabs'
 import { distributionTotal } from './calc'
@@ -11,12 +11,11 @@ import { formatCount, formatPercent, orDash } from './format'
 
 const DISTRIBUTION_CAPTION = 'Distribution of shareholdings by size of holdings'
 const HEADERS = ['Size of holdings', 'No. of holders', '% of holders', 'No. of shares', '% of shares'] as const
-const SLICE_COLORS = ['var(--brand)', 'var(--saffron)', 'var(--brand-deep)'] as const
 
 const LISTING_SLICES: readonly DonutSlice[] = POST_IPO_HOLDINGS.map((holding, index) => ({
   label: holding.label,
   percent: holding.percent,
-  color: SLICE_COLORS[index % SLICE_COLORS.length],
+  color: donutColour(index),
 }))
 
 const OWNER_COLUMNS: readonly Column<Owner>[] = [

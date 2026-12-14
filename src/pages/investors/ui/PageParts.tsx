@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 import { Ph } from '../../../components/text'
 
 /** Id of every IR sub-page's H2, so sections and landmarks can point at it. */
@@ -84,10 +84,25 @@ interface StatGridProps {
   label: string
 }
 
+/** Most tiles in one row on a desktop. */
+const MAX_STAT_COLUMNS = 4
+
+/** Columns that fill the rows evenly: 6 tiles sit 3 + 3 and 5 sit 3 + 2, never with one tile alone on a row. */
+export function statColumns(count: number): number {
+  if (count <= 0) return 1
+  const rows = Math.ceil(count / MAX_STAT_COLUMNS)
+  return Math.ceil(count / rows)
+}
+
 /** Key figures as a grid of tiles (label above a large value). */
 export function StatGrid({ stats, label }: StatGridProps) {
+  const columns = statColumns(stats.length)
   return (
-    <dl className="stat-grid" aria-label={label}>
+    <dl
+      className={columns === 1 ? 'stat-grid stat-grid--single' : 'stat-grid'}
+      aria-label={label}
+      style={{ '--stat-cols': columns } as CSSProperties}
+    >
       {stats.map((stat) => (
         <div key={stat.label} className="stat">
           <dt>{stat.label}</dt>

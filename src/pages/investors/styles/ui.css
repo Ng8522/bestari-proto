@@ -153,17 +153,24 @@
 }
 
 /* ---------- Key-figure tiles ---------- */
+/* --stat-cols (set by StatGrid) is the most columns, chosen to balance the rows: six tiles sit 3 + 3, never 5 + 1.
+   No tile gets narrower than 160px, so in a narrow card the grid drops to fewer columns. */
 .ir .stat-grid {
+  --stat-gap: 14px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(max(160px, calc((100% - (var(--stat-cols, 4) - 1) * var(--stat-gap)) / var(--stat-cols, 4))), 1fr)
+  );
+  gap: var(--stat-gap);
 }
 
-/* Each tile takes two of the grid's rows (label, value) through subgrid: across a row the labels start level and
-   the values start level, so the figures share a baseline however many lines a label wraps to. */
+/* Each tile takes three of the grid's rows (label, value, detail) through subgrid, and the dd passes its two rows on
+   to the value and the detail. Across a row the labels start level and the values sit on one baseline, however many
+   lines a label wraps to and whether or not a value has an "Up to" line above it. */
 .ir .stat {
   display: grid;
-  grid-row: span 2;
+  grid-row: span 3;
   grid-template-rows: subgrid;
   row-gap: 6px;
   padding: 18px 20px;
@@ -184,21 +191,32 @@
 
 .ir .stat dd {
   display: grid;
-  align-content: start;
-  gap: 4px;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 6px;
   margin: 0;
 }
 
+/* "Up to" is a small line above the value, so the value itself stays on one line. */
 .ir .stat-qualifier {
-  font-size: 0.8em;
+  display: block;
+  font-size: var(--fs-sans-xs);
   font-weight: 600;
+  line-height: 1.3;
   color: var(--ink-2);
 }
 
 .ir .stat dd b {
+  align-self: last baseline;
   font-size: var(--fs-sans-lg);
   color: var(--brand-deep);
   line-height: 1.2;
+}
+
+/* On a phone a placeholder such as "RM 0.00 · TBA" wraps: each line keeps its own whole chip. */
+.ir .stat dd .ph {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .ir .stat dd small {
@@ -462,11 +480,9 @@
 }
 
 @media (max-width: 560px) {
-  .ir .stat-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .ir .stat dd b {
+  /* Two tiles a row on phones; a lone tile keeps the full width. */
+  .ir .stat-grid:not(.stat-grid--single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ir .filter-field {

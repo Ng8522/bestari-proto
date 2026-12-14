@@ -6,6 +6,21 @@ export interface DonutSlice {
   color: string
 }
 
+/**
+ * Slice colours for every donut, in order: green, gold, sage, pale gold. Neighbours alternate green and gold, and no
+ * two are alike: each pair is at least ΔE 15 apart for normal vision and 8.5 under colour-blindness simulation
+ * (checked with the dataviz palette validator). Secondary Green is not here: beside Bestari Green it reads as the same colour.
+ */
+export const DONUT_COLOURS: readonly string[] = [
+  'var(--bestari-green)',
+  'var(--bestari-gold)',
+  'var(--chart-sage)',
+  'var(--bestari-gold-light)',
+]
+
+/** The colour for the slice at this position. */
+export const donutColour = (index: number): string => DONUT_COLOURS[index % DONUT_COLOURS.length]
+
 interface GradientStops {
   stops: readonly string[]
   end: number

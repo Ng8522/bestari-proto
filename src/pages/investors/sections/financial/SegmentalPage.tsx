@@ -1,24 +1,13 @@
 import { useState } from 'react'
 import { GEOGRAPHIC_SPLIT, SEGMENT_REVENUE } from '../../content/prospectus'
 import { DataTable, type Column } from '../../ui/DataTable'
-import { Donut, type DonutSlice } from '../../ui/Donut'
+import { Donut, donutColour, type DonutSlice } from '../../ui/Donut'
 import { SelectField } from '../../ui/Filters'
 import { Panel } from '../../ui/PageParts'
 import { SectionTabs, type SectionTab } from '../../ui/SectionTabs'
 import { SourceNote } from '../ipo/parts'
 import { LATEST_YEAR, YEARS, YEAR_OPTIONS, YEAR_RANGE, type YearLabel } from './figures'
 import { formatPct, formatRmMillion, formatThousands, percentOf, segmentShares, segmentTotal } from './metrics'
-
-/**
- * One brand colour per segment, in SEGMENT_REVENUE order, and no two alike: green, gold, mid green, pale gold.
- * Neighbours around the ring alternate green and gold, so each slice stands apart from the next.
- */
-const SEGMENT_COLOURS: readonly string[] = [
-  'var(--bestari-green)',
-  'var(--bestari-gold)',
-  'var(--bestari-green-2)',
-  'var(--bestari-gold-light)',
-]
 
 type SegmentalTab = 'mix' | 'revenue' | 'market'
 
@@ -73,7 +62,7 @@ function SegmentMixPanel() {
   const slices: DonutSlice[] = segmentShares(SEGMENT_REVENUE, yearIndex).map((share, index) => ({
     label: share.name,
     percent: share.percent,
-    color: SEGMENT_COLOURS[index % SEGMENT_COLOURS.length],
+    color: donutColour(index),
   }))
   const subLines = SEGMENT_REVENUE.filter((segment) => segment.isSubLine)
   return (

@@ -1,17 +1,15 @@
 import { DIRECTORS, IPO_TERMS, KEY_MANAGEMENT, POST_IPO_HOLDINGS } from '../../content/prospectus'
 import { CORE_PERPETUAL_OWNERS, POST_IPO_SHARES, type Owner } from '../../data'
 import { DataTable, type Column } from '../../ui/DataTable'
-import { Donut, type DonutSlice } from '../../ui/Donut'
+import { Donut, donutColour, type DonutSlice } from '../../ui/Donut'
 import { Panel } from '../../ui/PageParts'
 import { SectionTabs, type SectionTab } from '../../ui/SectionTabs'
 import { SourceNote } from './parts'
 
-const HOLDING_COLOURS: readonly string[] = ['var(--brand)', 'var(--saffron)', 'var(--ink-2)']
-
 const HOLDING_SLICES: readonly DonutSlice[] = POST_IPO_HOLDINGS.map((holding, index) => ({
   label: holding.label,
   percent: holding.percent,
-  color: HOLDING_COLOURS[index % HOLDING_COLOURS.length],
+  color: donutColour(index),
 }))
 
 interface HoldingRow {

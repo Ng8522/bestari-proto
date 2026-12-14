@@ -4,10 +4,10 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { BarChart, niceMax } from './BarChart'
 import { DataTable, DocTable } from './DataTable'
-import { Donut, donutGradient } from './Donut'
+import { DONUT_COLOURS, Donut, donutColour, donutGradient } from './Donut'
 import { FilterBar, InputField, Segmented, SelectField, isWithinRange } from './Filters'
 import { Pagination, usePagination } from './Pagination'
-import { Notice, PageHeader, Panel, StatGrid } from './PageParts'
+import { Notice, PageHeader, Panel, StatGrid, statColumns } from './PageParts'
 import { SectionTabs } from './SectionTabs'
 import { emailError } from './validation'
 
@@ -167,6 +167,40 @@ describe('page parts', () => {
     expect(screen.getByRole('region', { name: 'Board' })).toHaveTextContent('As at listing')
     expect(screen.getByRole('note')).toHaveTextContent('Heads upSoon')
     expect(screen.getByText('TBA')).toHaveClass('ph')
+  })
+})
+
+describe('statColumns', () => {
+  it.each([
+    [0, 1],
+    [1, 1],
+    [3, 3],
+    [4, 4],
+    [5, 3],
+    [6, 3],
+    [7, 4],
+    [8, 4],
+  ])('puts %i tiles in %i columns so no row is left with one tile', (count, columns) => {
+    expect(statColumns(count)).toBe(columns)
+  })
+
+  it('sets the column count on the grid and marks a lone tile', () => {
+    const { rerender } = render(<StatGrid label="Figures" stats={[{ label: 'A', value: '1' }]} />)
+    expect(screen.getByLabelText('Figures')).toHaveClass('stat-grid--single')
+    const six = ['A', 'B', 'C', 'D', 'E', 'F'].map((label) => ({ label, value: '1' }))
+    rerender(<StatGrid label="Figures" stats={six} />)
+    const grid = screen.getByLabelText('Figures')
+    expect(grid).not.toHaveClass('stat-grid--single')
+    expect(grid.style.getPropertyValue('--stat-cols')).toBe('3')
+  })
+})
+
+describe('donut colours', () => {
+  it('gives every slice of a four-slice donut its own colour, in a fixed order', () => {
+    const colours = [0, 1, 2, 3].map(donutColour)
+    expect(new Set(colours).size).toBe(4)
+    expect(colours).toEqual(DONUT_COLOURS)
+    expect(donutColour(4)).toBe(DONUT_COLOURS[0])
   })
 })
 

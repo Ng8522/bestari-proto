@@ -127,7 +127,7 @@ describe('Listing Centre pages', () => {
     const glance = screen.getByLabelText('Key figures of the offering')
     expect(glance).toBeVisible()
     expect(within(glance).getByText('Total shares offered')).toBeInTheDocument()
-    expect(within(glance).getByText('Up to 133.32m shares')).toBeInTheDocument()
+    expect(within(glance).getByText('133.32m shares')).toHaveTextContent('Up to 133.32m shares')
     expect(within(glance).getByText('RM 0.00 · TBA')).toHaveClass('ph')
     expect(screen.queryByRole('table', { name: 'Offer structure' })).not.toBeInTheDocument()
 
@@ -199,7 +199,7 @@ describe('Listing Centre pages', () => {
     expect(screen.queryByRole('table', { name: 'Shareholders of Core Perpetual Sdn Bhd' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('tab', { name: 'Core Perpetual Sdn Bhd' }))
-    const ownersPanel = screen.getByRole('region', { name: 'Shareholders of Core Perpetual Sdn Bhd' })
+    const ownersPanel = screen.getByRole('tabpanel', { name: 'Core Perpetual Sdn Bhd' })
     expect(ownersPanel).not.toHaveTextContent(/selling shareholder/i)
     const owners = screen.getByRole('table', { name: 'Shareholders of Core Perpetual Sdn Bhd' })
     expect(rowOf(owners, 'Lai Kok Siong')).toHaveTextContent('Managing Director40')

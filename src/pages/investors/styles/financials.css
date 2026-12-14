@@ -172,8 +172,8 @@
   font-family: var(--serif);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  text-transform: uppercase;
-  /* "RM175.3M" is about 4.9em wide; 11cqi keeps it inside the hole's 60% text width. */
+  /* Lower-case m for million, as in the text around the charts. "RM175.3m" is under 4.9em wide; 11cqi keeps it
+     inside the hole's 60% text width. */
   font-size: min(var(--fs-serif-lg), 11cqi);
   line-height: 1.1;
   white-space: nowrap;

@@ -14,6 +14,8 @@
   --bestari-gold-light: #f3dc9a;
   --bestari-gold-grad: linear-gradient(100deg, #af7a34 0%, #fff1bd 28%, #cd9d53 52%, #fff1bd 74%, #af7a34 100%);
   --bestari-cream: #f8f4e6;
+  /* Charts only: a mid sage, so a third slice stands apart from both Bestari Green and the golds. */
+  --chart-sage: #5fa08a;
 
   /* The shared tokens every page uses, pointed at the palette. --cream is the page ground; --cream-2 is
      white, for cards and the odd alternate band that must stand off the cream. */
