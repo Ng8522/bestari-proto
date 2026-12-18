@@ -3,7 +3,7 @@
  * Page-specific data lives in each page folder.
  */
 import type { DistributorGroup } from './catalogue'
-import { IR_BASE, IR_NAV, irPath, sectionHref } from './ir-nav'
+import { ENQUIRY_FORM_ID, IR_BASE, IR_NAV, irPath, sectionHref } from './ir-nav'
 
 export interface LinkItem {
   label: string
@@ -103,6 +103,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'About Us', href: ROUTES.about },
   { label: 'Products', href: ROUTES.products },
   { label: 'Cooking Videos', href: ROUTES.cookingVideos },
+  { label: 'Distributors', href: ROUTES.distributors },
   { label: 'Investor Relations', href: ROUTES.investors, children: IR_MENU },
   { label: 'Halal Policy', href: ROUTES.halalPolicy },
 ]
@@ -121,7 +122,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'About us', href: ROUTES.about },
       { label: 'Our journey', href: `${ROUTES.about}#journey` },
       { label: 'Halal policy', href: ROUTES.halalPolicy },
-      { label: 'Contact', href: COMPANY.email.href },
+      // The enquiry form on the IR contact page, rather than the visitor's email app.
+      { label: 'Contact', href: `${irPath('contact')}#${ENQUIRY_FORM_ID}` },
     ],
   },
   {

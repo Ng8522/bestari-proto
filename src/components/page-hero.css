@@ -57,10 +57,23 @@
   padding-bottom: calc(var(--wave-h) + clamp(24px, 4vh, 48px));
 }
 
-/* 1. Tagline: the guideline's own lettering, under the header's logo. */
+/* 1. Logo + tagline: the guideline's lockup, the logo over its own lettering. */
+.pg-hero__lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pg-hero__logo {
+  width: auto;
+  height: clamp(64px, 9vh, 96px);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+}
+
 .pg-hero__tagline {
   width: clamp(170px, 16vw, 240px);
   height: auto;
+  margin-top: -4px;
 }
 
 /* 2. Headline. */

@@ -22,11 +22,12 @@ export function OriginSection() {
             time-consuming dish easier to prepare. It saved families the cost of dining out, and it brought them closer
             together.
           </p>
+          {/* Placeholder copy until Bestari confirms the note. */}
           <div className="psst">
-            <h3>Psst… why “Bestari”?</h3>
+            <h3>Lorem ipsum dolor?</h3>
             <p>
-              Our name inspires us to offer the <b>best</b> flavours with passionate recipes. That is where every Bestari
-              meal begins.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
+              magna aliqua.
             </p>
           </div>
         </div>
@@ -35,7 +36,7 @@ export function OriginSection() {
   )
 }
 
-/** 05 Green-deep "Mudah. Sedap. Bersama." with the labelled copy rows. */
+/** 05 Green-deep "Mudah. Sedap." with the labelled copy rows. */
 export function TrioSection() {
   return (
     <section className="trio" aria-labelledby="trio-title">

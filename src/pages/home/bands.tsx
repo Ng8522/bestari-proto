@@ -3,18 +3,14 @@ import { PackLineup } from '../../components/catalogue'
 import { SmartLink } from '../../components/routing'
 import { SignatureWave } from '../../components/SignatureWave'
 import { HERO_DISH, LOGO, LOGO_SIZE, ROUTES, TAGLINE } from '../../content/site'
-import { IPO_GLANCE } from '../investors/data'
 import { Tabs, type TabItem } from '../investors/Tabs'
 import { lineupPacks } from '../products/catalogue'
 import { BULK_CATEGORY } from '../products/data'
 import { BulkPacks } from '../products/parts'
 import { KITCHEN_BACKDROP, RANGE_GROUPS, type RangeGroup } from './data'
 
-/** Only the settled figures of the offering; the price and listing date stay on the IR pages until they are set. */
-const LISTING_FIGURES = IPO_GLANCE.filter((figure) => !figure.isPlaceholder)
-
 /*
- * Sections 2, 3 and 5 of the home page; 4, the cooking videos, is CookingVideos.tsx. Each follows the
+ * Sections 2 and 3 of the home page; 4, the cooking videos, is CookingVideos.tsx. Each follows the
  * guideline's layout structure: a headline, the supporting message in spaced capitals between gold rules,
  * then one big food or packaging image. The social post and the range pages are the guideline's brand
  * applications built as live sections, not pictures of them. Styles are in styles/bands.css and
@@ -33,8 +29,7 @@ function Lockup({ className }: { className: string }) {
 
 /**
  * 02 About us, on Bestari Green like the guideline's back cover: the headline, the supporting message, the
- * three circled values, and the guideline's social post built as a card (the lockup, "Masak lebih mudah,
- * lebih sedap" and the dish on the kitchen table, closed by the Signature Wave).
+ * three circled values, and the guideline's social post built as a card (the lockup, its line and the dish on the kitchen table, closed by the Signature Wave).
  */
 export function IntroBand() {
   return (
@@ -47,10 +42,11 @@ export function IntroBand() {
           <img className="masak__backdrop" src={KITCHEN_BACKDROP.src} alt="" width={1600} height={900} loading="lazy" />
           <div className="masak__copy">
             <Lockup className="masak__lockup" />
-            <p className="masak__title" lang="ms">
-              Masak <br />
-              lebih mudah, <br />
-              lebih sedap
+            {/* Placeholder copy until Bestari confirms the card's line. */}
+            <p className="masak__title">
+              Lorem <br />
+              ipsum dolor, <br />
+              sit amet
             </p>
           </div>
           <img className="masak__dish" src={HERO_DISH.src} alt={HERO_DISH.alt} width={536} height={270} loading="lazy" />
@@ -99,35 +95,6 @@ export function OurProducts() {
         <h2 id="our-products-title">Our Products</h2>
         <p className="support">From batter to seasoning</p>
         <Tabs idPrefix="range" labelledBy="our-products-title" tabs={PRODUCT_TABS} />
-      </div>
-    </section>
-  )
-}
-
-/**
- * 05 Listing (Bestari Green): the headline, the supporting message, the settled figures of the offering and one way
- * into Investor Relations. Each value fits on one line, with any "Up to" on a small line above it, so the values
- * share a baseline and the labels line up under them.
- */
-export function ListingBand() {
-  return (
-    <section className="band band--deep gold-edge" id="listing" aria-labelledby="listing-title">
-      <div className="wrap">
-        <h2 id="listing-title">Bestari Food Berhad is preparing for listing.</h2>
-        <p className="support">Proposed listing on the Main Market of Bursa Malaysia</p>
-        <dl className="figures">
-          {LISTING_FIGURES.map((figure) => (
-            <div key={figure.label}>
-              <dt>{figure.label}</dt>
-              <dd>
-                <small>{figure.qualifier}</small> <span>{figure.value}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <SmartLink className="btn btn-saffron" href={ROUTES.investors}>
-          Go to Investor Relations <span className="arr" aria-hidden="true">→</span>
-        </SmartLink>
       </div>
     </section>
   )

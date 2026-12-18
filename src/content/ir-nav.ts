@@ -33,6 +33,9 @@ export interface IrSectionNav {
 
 export const IR_BASE = '/investor-relations'
 
+/** Id of the enquiry form on the IR contact page, so other pages (the footer's Contact link) can open it. */
+export const ENQUIRY_FORM_ID = 'enquiry'
+
 const page = (slug: string, label: string, intro: string): IrPageNav => ({ slug, label, intro })
 
 export const IR_NAV = [

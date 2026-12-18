@@ -31,6 +31,10 @@
     flex-basis: 300px;
   }
 
+  .about .yc--wide {
+    flex-basis: min(400px, calc(100vw - 40px));
+  }
+
   .about .origin .yr {
     min-height: 440px;
   }
@@ -56,8 +60,11 @@
     padding: 64px 20px;
   }
 
+  /* A card grows past this when its words need more room (the rail stretches the others to match), so the
+     description is never cut off on a short phone. */
   .about .yc {
-    height: min(52vh, 440px);
+    height: auto;
+    min-height: min(52vh, 440px);
     padding: 26px;
   }
 

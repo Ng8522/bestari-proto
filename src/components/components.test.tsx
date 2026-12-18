@@ -30,6 +30,15 @@ describe('SiteHeader', () => {
     expect(within(nav).getByRole('link', { name: /Shop online/ })).toHaveAttribute('href', ROUTES.shop)
   })
 
+  it('lists Distributors between Cooking Videos and Investor Relations', () => {
+    renderAt(ROUTES.about)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    expect(within(nav).getByRole('link', { name: 'Distributors' })).toHaveAttribute('href', ROUTES.distributors)
+    const labels = within(nav).getAllByRole('link').map((link) => link.textContent)
+    const at = labels.indexOf('Distributors')
+    expect(labels.slice(at - 1, at + 2)).toEqual(['Cooking Videos', 'Distributors', 'Investor Relations'])
+  })
+
   it('opens every shop link in a new tab', () => {
     renderAt(ROUTES.about)
     const shopLinks = screen
@@ -97,7 +106,8 @@ describe('SiteFooter', () => {
     renderAt(ROUTES.home)
     const footer = screen.getByRole('contentinfo')
     expect(within(footer).getByRole('img', { name: 'mudah dan sedap!' })).toHaveAttribute('lang', 'ms')
-    expect(within(footer).getByText('Good food brings people together.')).toBeInTheDocument()
+    expect(within(footer).getByText('Conveniently Flavourful')).toBeInTheDocument()
+    expect(within(footer).queryByText(/Good food brings people together/)).not.toBeInTheDocument()
     expect(within(footer).queryByText('Quality Ingredients')).not.toBeInTheDocument()
   })
 
@@ -107,6 +117,19 @@ describe('SiteFooter', () => {
     expect(within(footer).getByRole('link', { name: 'Our distributors' })).toHaveAttribute('href', ROUTES.distributors)
     expect(screen.queryByRole('link', { name: 'Sustainability' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /outlet/i })).not.toBeInTheDocument()
+  })
+
+  it('sends Contact to the enquiry form, not the visitor’s email app', () => {
+    renderAt(ROUTES.about)
+    const contact = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Contact' })
+    const href = contact.getAttribute('href') ?? ''
+    expect(href).toBe(`${ROUTES.investors}/contact#enquiry`)
+    expect(href).not.toMatch(/^mailto:/)
+  })
+
+  it('has the enquiry form at the end of that link', () => {
+    renderAt(`${ROUTES.investors}/contact#enquiry`)
+    expect(screen.getByRole('form', { name: 'Investor enquiry' })).toHaveAttribute('id', 'enquiry')
   })
 
   it('names the company in bold and links to Facebook, Instagram and YouTube in a new tab', () => {

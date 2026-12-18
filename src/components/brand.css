@@ -189,10 +189,6 @@
   object-fit: contain;
 }
 
-.certs .certs__on-green {
-  background: var(--bestari-green);
-}
-
 /* ---------- Category tabs (Tabs, pill variant) on the home, products and cooking videos pages ---------- */
 .prod .tabs,
 .cv .tabs,

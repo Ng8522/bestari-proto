@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
+import { ENQUIRY_FORM_ID } from '../../../../content/ir-nav'
 import { IR_THANK_YOU } from '../../data'
 import { emailError } from '../../ui/validation'
 
@@ -78,7 +79,7 @@ export function EnquiryForm() {
   }
 
   return (
-    <form className="enquiry-form" onSubmit={handleSubmit} noValidate aria-label="Investor enquiry">
+    <form id={ENQUIRY_FORM_ID} className="enquiry-form" onSubmit={handleSubmit} noValidate aria-label="Investor enquiry">
       <Field id="ir-enquiry-name" label="Name" error={errors.name}>
         <input
           ref={nameRef}

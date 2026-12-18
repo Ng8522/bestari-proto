@@ -1,5 +1,16 @@
 /* Home: 1180px, 900px and 600px breakpoints. Must stay last. */
 
+/* ---------- 1181–1300px: the row is narrower than its 1200px cap, so the links pack a little closer ---------- */
+@media (min-width: 1181px) and (max-width: 1300px) {
+  .home .hdr .wrap {
+    gap: 14px;
+  }
+
+  .home .hdr ul a {
+    padding-inline: 8px;
+  }
+}
+
 /* ---------- ≤1180px: the header links still fit on one line until the menu folds at 900px ---------- */
 @media (max-width: 1180px) {
   .home {
@@ -19,8 +30,8 @@
   }
 }
 
-/* ---------- 901–1100px: six links beside the logo and the Shop button, as on the inner pages (theme.css) ---------- */
-@media (min-width: 901px) and (max-width: 1100px) {
+/* ---------- 901–1170px: seven links beside the logo and the Shop button, as on the inner pages (theme.css) ---------- */
+@media (min-width: 901px) and (max-width: 1170px) {
   .home {
     --hdr-logo-h: 52px;
   }
@@ -45,6 +56,27 @@
 
   .home .hdr .shop--bar .arr {
     display: none;
+  }
+}
+
+/* ---------- 901–1000px: the last pixels before the menu folds ---------- */
+@media (min-width: 901px) and (max-width: 1000px) {
+  .home {
+    --hdr-logo-h: 46px;
+  }
+
+  .home .hdr .wrap {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .home .hdr ul a {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+
+  .home .hdr .shop--bar {
+    padding-inline: 14px;
   }
 }
 

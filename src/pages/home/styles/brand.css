@@ -37,10 +37,8 @@
   z-index: 2;
 }
 
-/* Cooking videos (their sand ground) into the IPO band: Bestari Green. The margin keeps a hairline gap from showing
-   between the two at fractional zoom. */
-.home .wave--to-deep {
-  margin-bottom: -1px;
+/* Cooking videos (their sand ground) into the green footer. */
+.home .wave--to-foot {
   background: var(--videos-ground);
 }
 

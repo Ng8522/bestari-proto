@@ -15,6 +15,7 @@ export const HEADER_LINKS: NavItem[] = [
   { label: 'About Us', href: ROUTES.about },
   { label: 'Products', href: ROUTES.products },
   { label: 'Cooking Videos', href: ROUTES.cookingVideos },
+  { label: 'Distributors', href: ROUTES.distributors },
   { label: 'Investor Relations', href: ROUTES.investors, children: IR_MENU },
   { label: 'Halal Policy', href: ROUTES.halalPolicy },
 ]

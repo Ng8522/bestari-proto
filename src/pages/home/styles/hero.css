@@ -31,7 +31,7 @@
 .home .hdr .wrap {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   max-width: var(--wrap-wide);
 }
 
@@ -73,9 +73,10 @@
   justify-content: center;
 }
 
+/* Seven links: the padding keeps them, the logo and the Shop button inside the 1200px row. */
 .home .hdr ul a {
   display: block;
-  padding: 10px 16px;
+  padding: 10px 10px;
   border-radius: 999px;
   font-weight: 600;
   font-size: var(--fs-sans-sm);

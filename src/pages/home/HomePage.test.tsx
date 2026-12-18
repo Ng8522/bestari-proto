@@ -55,9 +55,9 @@ afterEach(() => {
 describe('Home page', () => {
   it('opens on the brand hero, with the skip link, footer and default title', () => {
     renderHome()
-    const hero = screen.getByRole('region', { name: 'Your Kitchen Solution' })
+    const hero = screen.getByRole('region', { name: 'Lorem ipsum dolor sit' })
     expect(hero).toHaveAttribute('id', 'top')
-    expect(within(hero).getByRole('heading', { level: 1, name: 'Your Kitchen Solution' })).toBeInTheDocument()
+    expect(within(hero).getByRole('heading', { level: 1, name: 'Lorem ipsum dolor sit' })).toBeInTheDocument()
     // The guideline's layout structure and nothing else, top to bottom: logo + tagline (its own lettering),
     // headline, supporting message, hero dish. No lists or links sit between them.
     const tagline = within(hero).getByRole('img', { name: 'mudah dan sedap!' })
@@ -67,7 +67,7 @@ describe('Home page', () => {
       within(hero).getByRole('img', { name: 'Bestari Food Berhad' }),
       tagline,
       within(hero).getByRole('heading', { level: 1 }),
-      within(hero).getByText('Good food brings people together'),
+      within(hero).getByText('Lorem ipsum dolor sit amet'),
       within(hero).getByRole('img', { name: /crispy fried chicken/ }),
     ]
     structure.slice(1).forEach((element, index) => {
@@ -84,17 +84,16 @@ describe('Home page', () => {
     expect(document.title).toBe('Bestari Food Berhad | Mudah dan Sedap!')
   })
 
-  it('has five sections, each with a headline and a supporting message, as in the layout structure', () => {
+  it('has four sections, each with a headline and a supporting message, as in the layout structure', () => {
     renderHome()
     const main = screen.getByRole('main')
     const sections = Array.from(main.children).filter((child) => child.tagName === 'SECTION')
-    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'videos', 'listing'])
+    expect(sections.map((section) => section.id)).toEqual(['top', 'about', 'products', 'videos'])
     expect(sections.map((section) => section.querySelector('h1, h2')?.textContent)).toEqual([
-      'Your Kitchen Solution',
+      'Lorem ipsum dolor sit',
       'Mudah & sedap since 2004.',
       'Our Products',
       'Cook along with Bestari.',
-      'Bestari Food Berhad is preparing for listing.',
     ])
     // No banner slider, news or careers any more.
     for (const gone of ['featured', 'latest', 'careers', 'catalogue']) expect(document.getElementById(gone)).toBeNull()
@@ -118,7 +117,7 @@ describe('Home page', () => {
 
     // The social post, as a card in the intro: the lockup, its line and the dish.
     const intro = document.getElementById('about') as HTMLElement
-    expect(within(intro).getByText(/Masak\s*lebih mudah,\s*lebih sedap/)).toHaveAttribute('lang', 'ms')
+    expect(within(intro).getByText(/Lorem\s*ipsum dolor,\s*sit amet/)).toHaveClass('masak__title')
     expect(within(intro).getByRole('img', { name: 'mudah dan sedap!' })).toBeInTheDocument()
     expect(within(intro).getByRole('img', { name: /crispy fried chicken/ })).toBeInTheDocument()
   })
@@ -274,23 +273,12 @@ describe('Home page', () => {
     expect(within(videos).getByTitle(`Bestari video: ${curry.title}`)).toBeInTheDocument()
   })
 
-  it('shows only the settled listing figures and one way into Investor Relations', () => {
+  it('has no listing band: the listing lives in Investor Relations', () => {
     renderHome()
-    const listing = document.getElementById('listing') as HTMLElement
-    expect(within(listing).getByText('133.32m shares')).toBeInTheDocument()
-    expect(within(listing).getByText('450.0m shares')).toBeInTheDocument()
-    expect(within(listing).getAllByText('Up to')).toHaveLength(2)
-    expect(within(listing).queryByText('TBA')).toBeNull()
-    expect(within(listing).getByRole('link', { name: /Go to Investor Relations/ })).toHaveAttribute('href', ROUTES.investors)
+    expect(document.getElementById('listing')).toBeNull()
+    expect(screen.queryByRole('heading', { name: /preparing for listing/i })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('main')).queryByRole('link', { name: /Go to Investor Relations/ })).not.toBeInTheDocument()
   })
-
-  it('does not mention the IPO or the SC approval in the listing banner', () => {
-    renderHome()
-    const listing = document.getElementById('listing') as HTMLElement
-    expect(within(listing).getByText('Proposed listing on the Main Market of Bursa Malaysia')).toBeInTheDocument()
-    expect(listing.textContent).not.toMatch(/\bIPO\b|SC approved/i)
-  })
-
 })
 
 describe('Home header', () => {
@@ -301,6 +289,7 @@ describe('Home header', () => {
     expect(within(nav).queryByRole('link', { name: 'Our Brands' })).not.toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'About Us' })).toHaveAttribute('href', ROUTES.about)
     expect(within(nav).getByRole('link', { name: 'Products' })).toHaveAttribute('href', ROUTES.products)
+    expect(within(nav).getByRole('link', { name: 'Distributors' })).toHaveAttribute('href', ROUTES.distributors)
     expect(within(nav).getByRole('link', { name: 'Investor Relations' })).toHaveAttribute('href', ROUTES.investors)
     expect(within(nav).getByRole('link', { name: 'Halal Policy' })).toHaveAttribute('href', ROUTES.halalPolicy)
     expect(within(nav).queryByRole('link', { name: 'Sustainability' })).not.toBeInTheDocument()

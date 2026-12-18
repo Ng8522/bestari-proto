@@ -27,12 +27,13 @@ export interface HistoryCard {
   /** The big serif word or year at the top of the card. */
   label: string
   title: string
-  body: string
-  /** Omitted for the dashed "future" card. */
-  background?: string
-  image?: string
+  body?: string
+  background: string
+  /** Packshots standing at the foot of the card, left to right. */
+  images?: readonly string[]
   tag?: string
-  isFuture?: boolean
+  /** A wider card, for a longer description, so its pack still has room at the foot. */
+  isWide?: boolean
 }
 
 export const HISTORY_CARDS: readonly HistoryCard[] = [
@@ -42,7 +43,7 @@ export const HISTORY_CARDS: readonly HistoryCard[] = [
     title: 'Once upon a coating mix…',
     body: 'The Bestari brand is established with its Crispy Fried Chicken Coating Mix, our multipurpose crispy frying flour mix.',
     background: '#E89A1C',
-    image: 'p-flour-original-1kg.png',
+    images: ['p-flour-original-1kg.png'],
   },
   {
     id: 'grow',
@@ -50,7 +51,8 @@ export const HISTORY_CARDS: readonly HistoryCard[] = [
     title: 'From one mix to a full pantry',
     body: 'Curry premixes, salted egg, tempura, chicken stock, batters, desserts and pantry staples join the family.',
     background: 'var(--brand)',
-    image: 'p-curry-meat.png',
+    // Goreng pisang, chicken stock and MSG; anchovy stock and fried rice powder join when their packshots arrive.
+    images: ['p-banana-1kg.png', 'p-chickenstock-1kg.png', 'p-msg.png'],
   },
   {
     id: 'superbrands',
@@ -63,29 +65,23 @@ export const HISTORY_CARDS: readonly HistoryCard[] = [
   {
     id: 'today',
     label: 'Today',
-    title: 'Category leader',
-    body: 'Our coating mix leads its category in Malaysia, and is a favourite with homes and the HORECA industry.',
+    title: 'Wide availability, in Malaysia and internationally',
+    body: 'Our products are available in more than 15,000 retail points in Malaysia. We also have presence in other countries like Brunei, Singapore, Cambodia, Australia, Saudi Arabia, and more!',
     background: 'var(--brand-deep)',
-    image: 'p-chickenstock-1kg.png',
+    // The fried chicken powder: the crispy frying flour mix.
+    images: ['p-flour-original-1kg.png'],
+    isWide: true,
   },
   {
     id: 'bursa',
-    label: '2026',
-    title: 'Preparing for listing',
-    body: 'In October 2026, Bestari received approval from the Securities Commission Malaysia for its proposed listing on the Main Market of Bursa Malaysia.',
+    label: '2027',
+    title: 'Coming soon…',
     background: 'var(--ink)',
     tag: 'Milestone',
   },
-  {
-    id: 'next',
-    label: 'Next',
-    title: 'And the story continues…',
-    body: 'A new production facility in Banting, ingredient processing, and new flavours to make more meals mudah dan sedap.',
-    isFuture: true,
-  },
 ]
 
-export const TRIO_WORDS: readonly string[] = ['Mudah.', 'Sedap.', 'Bersama.']
+export const TRIO_WORDS: readonly string[] = ['Mudah.', 'Sedap.']
 
 export interface LabelledText {
   label: string
@@ -95,7 +91,6 @@ export interface LabelledText {
 export const TRIO_ROWS: readonly LabelledText[] = [
   { label: 'Mudah', text: 'Quick, simple methods for tasty food with minimal effort.' },
   { label: 'Sedap', text: 'Passionate recipes that deliver the essence of a great meal.' },
-  { label: 'Bersama', text: 'Food that helps people spend time together. Let’s makan!' },
 ]
 
 export interface BusinessPanel {
@@ -115,18 +110,18 @@ export const BUSINESS_PANELS: readonly BusinessPanel[] = [
     id: 'premixes',
     number: '01',
     title: 'Food premixes',
-    body: 'Seasoned flour, seasoning and food base premixes, blended in precise proportions. Sold in retail packs and larger commercial packs.',
+    body: 'Various kinds of food premixes like batter mixes, seasoning mixes, single spices and cooking essentials.',
     background: 'var(--brand)',
-    images: ['p-flour-mala-520g.png'],
+    // A batter mix, a seasoning mix and a single spice, until Bestari sends its photos of the range.
+    images: ['p-tempura-500g.png', 'p-saltedegg-800g.png', 'p-spices.png'],
   },
   {
     id: 'ingredients',
     number: '02',
     title: 'Food ingredients',
-    body: 'Supply of food ingredients such as starches, spices, Himalayan rock salt and flavour enhancers.',
+    body: 'Supply of bulk functional ingredients and premixed ingredients to food manufacturing factories.',
     background: '#C8861A',
-    // The ingredients the copy names, until Bestari sends a food ingredients photo.
-    images: ['p-starch.png', 'p-salt.png', 'p-msg.png'],
+    photoPlaceholder: '[ bulk ingredients photo ]',
   },
   {
     id: 'equipment',
@@ -153,9 +148,9 @@ export interface Stat {
 
 export const HQ_STATS: readonly Stat[] = [
   { value: '67,465', label: 'sq ft built-up area' },
-  { value: '~10 acres', label: 'planned new site, Banting' },
+  { value: '~10 acres', label: 'planned new site' },
   { value: '2', label: 'channels: retail & commercial' },
-  { value: '100%', label: 'products JAKIM Halal' },
+  { value: '100%', label: 'of our products are certified Halal by JAKIM Malaysia' },
 ]
 
 /** "You may also like" card: `label` is the card title. */

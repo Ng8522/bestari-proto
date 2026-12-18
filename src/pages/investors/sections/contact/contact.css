@@ -42,6 +42,11 @@
   color: var(--bestari-cream);
 }
 
+/* A link to #enquiry (the footer's Contact) lands with the form clear of the sticky header. */
+.ir .enquiry-form {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
 .ir .enquiry-form label {
   font-size: var(--fs-sans-xs);
   font-weight: 600;

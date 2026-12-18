@@ -116,7 +116,7 @@ export function SiteHeader() {
 
 /**
  * Bestari Green footer, under a Signature Wave: the logo and the cream "mudah dan sedap!" lettering on one line
- * with "Good food brings people together.", then the address and three link columns, then the certifications.
+ * with "Conveniently Flavourful", then the address and three link columns, then the certifications.
  */
 export function SiteFooter() {
   return (
@@ -127,7 +127,7 @@ export function SiteFooter() {
             <img className="foot__logo" src={LOGO.src} alt={LOGO.alt} width={LOGO_SIZE.width} height={LOGO_SIZE.height} loading="lazy" />
             <img className="foot__tagline" src={TAGLINE_CREAM} alt={TAGLINE.alt} lang="ms" width={555} height={105} loading="lazy" />
           </div>
-          <p className="foot__line">Good food brings people together.</p>
+          <p className="foot__line">Conveniently Flavourful</p>
         </div>
         <div className="foot__grid">
           <div>

@@ -1,4 +1,4 @@
-/* About: 3 origin, 4 horizontal history and 5 Mudah. Sedap. Bersama. */
+/* About: 3 origin, 4 horizontal history and 5 Mudah. Sedap. */
 
 /* 3 Origin */
 .about .origin {
@@ -181,6 +181,10 @@
   color: var(--bestari-cream);
 }
 
+.about .yc--wide {
+  flex-basis: 560px;
+}
+
 .about .yc .y {
   font-family: var(--serif);
   font-weight: var(--display-weight);
@@ -205,22 +209,31 @@
   opacity: 0.92;
 }
 
-/* The pack takes the room left under the description, so it never covers the words. */
-.about .yc img {
-  align-self: flex-end;
+/* The packs take the room left under the description, so they never cover the words. Several stand in a row,
+   each overlapping the one before. */
+.about .yc__packs {
+  display: flex;
   flex: 1 1 0;
+  justify-content: flex-end;
+  align-items: flex-end;
   min-height: 0;
+  margin-top: 18px;
+}
+
+.about .yc__packs img {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: auto;
   max-width: 100%;
-  margin-block: 18px 0;
+  height: 100%;
   object-fit: contain;
+  object-position: bottom;
   rotate: 6deg;
   filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.3));
 }
 
-.about .yc.fut {
-  border: 2px dashed var(--brand);
-  background: transparent;
-  color: var(--brand);
+.about .yc__packs img + img {
+  margin-left: -18px;
 }
 
 .about .yc .tag {
@@ -256,7 +269,7 @@
   outline-offset: -3px;
 }
 
-/* 5 Mudah. Sedap. Bersama. */
+/* 5 Mudah. Sedap. */
 .about .trio {
   padding: 96px 0;
   overflow: hidden;
@@ -293,11 +306,6 @@
 
 .about .stack div:nth-child(2) {
   color: var(--bestari-cream);
-}
-
-.about .stack div:nth-child(3) {
-  color: transparent;
-  -webkit-text-stroke: 2px #fff;
 }
 
 .about .stack div:hover {

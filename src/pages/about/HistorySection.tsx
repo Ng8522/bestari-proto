@@ -78,14 +78,20 @@ interface HistoryCardViewProps {
 
 function HistoryCardView({ card }: HistoryCardViewProps) {
   return (
-    <article className={card.isFuture ? 'yc fut' : 'yc'} style={card.background ? { background: card.background } : undefined}>
+    <article className={card.isWide ? 'yc yc--wide' : 'yc'} style={{ background: card.background }}>
       {card.tag ? <span className="tag">{card.tag}</span> : null}
       <div className="y">{card.label}</div>
       <div className="yc-text">
         <h3>{card.title}</h3>
-        <p>{card.body}</p>
+        {card.body ? <p>{card.body}</p> : null}
       </div>
-      {card.image ? <img src={asset(card.image)} alt="" /> : null}
+      {card.images ? (
+        <div className="yc__packs">
+          {card.images.map((file) => (
+            <img key={file} src={asset(file)} alt="" />
+          ))}
+        </div>
+      ) : null}
     </article>
   )
 }

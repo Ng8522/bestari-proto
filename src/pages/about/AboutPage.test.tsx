@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppRoutes } from '../../App'
-import { ROUTES } from '../../content/site'
+import { asset, LOGO, ROUTES } from '../../content/site'
 import { BUSINESS_PANELS, HISTORY_CARDS } from './data'
 
 function renderPage() {
@@ -64,10 +64,12 @@ describe('About page', () => {
   it('tells the founding story', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 2, name: 'A crispy idea that changed fried chicken night.' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Psst… why “Bestari”?' })).toBeInTheDocument()
+    // The note stays as placeholder copy until Bestari confirms it.
+    expect(screen.getByRole('heading', { name: 'Lorem ipsum dolor?' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /why “Bestari”/ })).not.toBeInTheDocument()
   })
 
-  it('lists the six history cards on the pinned journey rail, ending with the dashed future card', () => {
+  it('lists the history cards on the pinned journey rail, ending with the 2027 milestone', () => {
     const { container } = renderPage()
     const journey = journeySection(container)
     expect(within(journey).getByRole('heading', { level: 2, name: 'The crispy history of Bestari.' })).toBeInTheDocument()
@@ -75,7 +77,13 @@ describe('About page', () => {
     const cards = within(journey).getAllByRole('article')
     expect(cards).toHaveLength(HISTORY_CARDS.length)
     HISTORY_CARDS.forEach((card, index) => expect(cards[index]).toHaveTextContent(card.title))
-    expect(cards[cards.length - 1]).toHaveClass('fut')
+    expect(cards.map((card) => card.querySelector('.y')?.textContent)).toEqual(['2004', 'Grow', '2020', 'Today', '2027'])
+    expect(cards[cards.length - 1]).toHaveTextContent('Coming soon…')
+    expect(journey).not.toHaveTextContent('And the story continues')
+    expect(within(cards[3]).getByRole('heading', { name: 'Wide availability, in Malaysia and internationally' })).toBeInTheDocument()
+    expect(cards[3]).toHaveTextContent('more than 15,000 retail points in Malaysia')
+    const growPacks = Array.from(cards[1].querySelectorAll('img')).map((image) => image.getAttribute('src'))
+    expect(growPacks).toEqual([asset('p-banana-1kg.png'), asset('p-chickenstock-1kg.png'), asset('p-msg.png')])
     expect(journey).not.toHaveClass('hist--static')
   })
 
@@ -123,15 +131,33 @@ describe('About page', () => {
       const text = card.querySelector('.y')?.nextElementSibling
       expect(text).toHaveClass('yc-text')
       expect(text?.querySelector('h3')).not.toBeNull()
-      expect(text?.querySelector('p')).not.toBeNull()
-      const pack = card.querySelector('img')
-      if (pack) expect(text?.nextElementSibling).toBe(pack)
+      const packs = card.querySelector('.yc__packs')
+      if (packs) expect(text?.nextElementSibling).toBe(packs)
     })
   })
 
-  it('shows the ingredients the copy names on the Food ingredients panel, not the chilli powder pack', () => {
+  it('shows several products on Food premixes and a photo place for bulk Food ingredients', () => {
+    const premixes = BUSINESS_PANELS.find((panel) => panel.id === 'premixes')
     const ingredients = BUSINESS_PANELS.find((panel) => panel.id === 'ingredients')
-    expect(ingredients?.images).toEqual(['p-starch.png', 'p-salt.png', 'p-msg.png'])
+    expect(premixes?.images?.length).toBeGreaterThan(1)
+    expect(premixes?.body).toMatch(/batter mixes, seasoning mixes, single spices and cooking essentials/)
+    expect(ingredients?.images).toBeUndefined()
+    expect(ingredients?.photoPlaceholder).toBeTruthy()
+    expect(ingredients?.body).toMatch(/bulk functional ingredients and premixed ingredients to food manufacturing factories/)
+  })
+
+  it('says “Mudah. Sedap.” without “Bersama.”', () => {
+    renderPage()
+    expect(screen.getByText('Mudah.')).toBeInTheDocument()
+    expect(screen.getByText('Sedap.')).toBeInTheDocument()
+    expect(screen.queryByText(/Bersama/)).not.toBeInTheDocument()
+  })
+
+  it('opens with the logo over the tagline', () => {
+    const { container } = renderPage()
+    const lockup = container.querySelector('.pg-hero__lockup')
+    expect(lockup?.querySelector('.pg-hero__logo')?.getAttribute('src')).toBe(LOGO.src)
+    expect(lockup?.lastElementChild).toHaveAccessibleName('mudah dan sedap!')
   })
 
   it('has no facts marquee and no leadership strip', () => {
@@ -146,6 +172,9 @@ describe('About page', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Where every pack is made.' })).toBeInTheDocument()
     expect(screen.getByText('67,465')).toBeInTheDocument()
     expect(screen.getByText('~10 acres')).toBeInTheDocument()
+    expect(screen.getByText('planned new site')).toBeInTheDocument()
+    expect(screen.queryByText(/Banting/)).not.toBeInTheDocument()
+    expect(screen.getByText('of our products are certified Halal by JAKIM Malaysia')).toBeInTheDocument()
     const certifications = within(screen.getByRole('main')).getByRole('list', { name: 'Certifications' })
     expect(within(certifications).getAllByRole('img')).toHaveLength(5)
   })
